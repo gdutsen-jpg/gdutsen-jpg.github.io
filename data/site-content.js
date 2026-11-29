@@ -37,7 +37,8 @@ globalThis.GomokuPublishedContent = {
     "日式料理",
     "韩式料理",
     "东南亚菜",
-    "西餐"
+    "西餐",
+    "潮汕特色"
   ],
   "ingredients": [
     "猪肉",
