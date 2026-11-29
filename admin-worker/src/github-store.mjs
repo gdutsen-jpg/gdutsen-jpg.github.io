@@ -53,6 +53,10 @@ function memoryCategory(value) {
   return value;
 }
 
+function memoryStory(value) {
+  return inputText(value, { label: '回忆内容', max: 10000, trim: false });
+}
+
 function identifier(value, label) {
   const id = inputText(value, { label, max: 150, trim: false, required: true });
   if (/\s|[\u0000-\u001f\u007f]/.test(id)) throw error(422, `${label}无效。`);
@@ -380,6 +384,7 @@ export function createGitHubStore({ token, repository, branch = 'main', fetcher 
     const memories = entries.map((entry) => ({
       id: entry.id,
       title: entry.title,
+      story: typeof entry.story === 'string' ? entry.story : '',
       location: typeof entry.location === 'string' ? entry.location : '',
       date: entry.date,
       category: entry.category,
@@ -483,7 +488,7 @@ export function createGitHubStore({ token, repository, branch = 'main', fetcher 
       id: targetId,
       date,
       title: inputText(title, { label: '回忆标题', max: 100 }),
-      story: inputText(story, { label: '回忆内容', max: 10000, trim: false }),
+      story: memoryStory(story),
       location: inputText(location, { label: '地点', max: 150 }),
       category: validCategory,
       favorite: false,
@@ -642,13 +647,14 @@ export function createGitHubStore({ token, repository, branch = 'main', fetcher 
   }
 
   async function updateMemory(input) {
-    const { operationId: operationInput, entryId: entryInput, title, location, category } = inputRecord(input);
+    const { operationId: operationInput, entryId: entryInput, title, location, category, story } = inputRecord(input);
     const operationId = operationKey(operationInput);
     const entryId = identifier(entryInput, '回忆编号');
     const details = {};
     if (title !== undefined) details.title = inputText(title, { label: '回忆标题', max: 100 });
     if (location !== undefined) details.location = inputText(location, { label: '地点', max: 150 });
     if (category !== undefined) details.category = memoryCategory(category);
+    if (story !== undefined) details.story = memoryStory(story);
     const changes = Object.entries(details);
     if (!changes.length) throw error(422, '请填写要修改的回忆信息。');
 

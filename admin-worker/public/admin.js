@@ -42,10 +42,12 @@ const memoryStoryNote = document.getElementById("memory-story-note");
 const newFields = document.getElementById("new-fields");
 const existingFields = document.getElementById("existing-fields");
 const memoryDetailsFields = document.getElementById("memory-details-fields");
+const editStoryLabel = document.getElementById("edit-story-label");
 const memoryDetailInputs = {
   title: memoryForm.elements.editTitle,
   category: memoryForm.elements.editCategory,
-  location: memoryForm.elements.editLocation
+  location: memoryForm.elements.editLocation,
+  story: memoryForm.elements.editStory
 };
 memoryDetailInputs.category.append(...Array.from(memoryCategory.options, option => option.cloneNode(true)));
 const memoryChoice = document.getElementById("memory-choice");
@@ -187,6 +189,7 @@ function syncControls() {
   retryContent.disabled = saving || readingContent;
   memoryChoice.required = existing;
   memoryStoryNote.textContent = messageWall ? "无照片时必填" : "选填";
+  editStoryLabel.textContent = memoryDetailInputs.category.value === MESSAGE_WALL ? "留言内容" : "正文";
   photoHelp.textContent = messageWall ? "照片选填，可一次选择多张。" : "可一次选择多张照片，网页会自动压缩。";
   const action = editing ? "保存修改" : existing ? "发布照片" : messageWall ? "发布留言" : "发布回忆";
   saveMemory.textContent = pendingPublication ? "重试发布" : action;
@@ -788,12 +791,18 @@ function renderMemoryDetails() {
   }
 }
 
+function memoryDetailValue(key, value) {
+  const text = value ?? "";
+  return key === "story" ? text : text.trim();
+}
+
 function memoryDetailsChanges(memory) {
   const draft = memoryDetailsDrafts.get(memory?.id);
   const changes = {};
   for (const [key, value] of Object.entries(draft ?? {})) {
-    if (value.trim() !== (memory[key] ?? "").trim()) {
-      changes[key] = value.trim();
+    const edited = memoryDetailValue(key, value);
+    if (edited !== memoryDetailValue(key, memory[key])) {
+      changes[key] = edited;
     }
   }
   return changes;
@@ -895,7 +904,7 @@ for (const [key, field] of Object.entries(memoryDetailInputs)) {
       return;
     }
     const draft = memoryDetailsDrafts.get(memory.id) ?? {};
-    if (field.value.trim() === (memory[key] ?? "").trim()) {
+    if (memoryDetailValue(key, field.value) === memoryDetailValue(key, memory[key])) {
       delete draft[key];
     } else {
       draft[key] = field.value;
