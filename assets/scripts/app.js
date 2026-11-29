@@ -42,6 +42,20 @@ const weekdayFormatter = new Intl.DateTimeFormat('en', {weekday:'short',timeZone
 function readableDate(date) { const value=new Date(date+'T12:00:00Z');return `${calendarFormatter.format(value)} · ${weekdayFormatter.format(value)}`; }
 function memoryTitle(entry) { return entry.title || 'A little memory'; }
 function photoSource(photo) { return photo.file ?? photo.dataUrl; }
+function photoThumbnail(photo, alt, artwork) {
+  const original = photoSource(photo);
+  const thumbnail = !artwork && photo.file?.match(/^assets\/photos\/([a-f0-9]{64})\./);
+  const source = artwork || (thumbnail ? `assets/thumbs/${thumbnail[1]}.webp` : original);
+  const fallback = thumbnail ? ` data-original-src="${h(original)}"` : '';
+  return `<img src="${h(source)}"${fallback} alt="${h(alt)}" loading="lazy" decoding="async">`;
+}
+
+$('records').addEventListener('error', ({ target }) => {
+  const original = target.dataset?.originalSrc;
+  if (!original) return;
+  delete target.dataset.originalSrc;
+  target.src = original;
+}, true);
 function coverIndex(entry) {
   const index = entry.photos.findIndex(photo => photo.id === entry.coverPhotoId);
   return index < 0 ? 0 : index;
@@ -150,12 +164,12 @@ function renderRecords() {
     const cards = memoriesWithPhotos.map(entry => {
       const index = coverIndex(entry);
       const illustrated = firstMeetingCover && entry.id === coverEntryId && !entry.coverPhotoId;
-      const thumbnail = illustrated ? firstMeetingCover : photoSource(entry.photos[index]);
+      const artwork = illustrated ? firstMeetingCover : null;
       const title = h(memoryTitle(entry));
       const extraPhotos = entry.photos.length - 1;
       return `<article class="wall-card">
         <button class="photo-button" data-action="photo" data-id="${h(entry.id)}" data-index="${index}" aria-label="View ${title}, photo ${index + 1}">
-          <img src="${h(thumbnail)}" alt="${title}" loading="lazy" decoding="async">
+          ${photoThumbnail(entry.photos[index], memoryTitle(entry), artwork)}
           ${extraPhotos ? `<span class="photo-more">+${extraPhotos}</span>` : ''}
         </button>
         <div class="wall-caption">${title}</div>
@@ -169,7 +183,7 @@ function renderRecords() {
       const currentYear = e.date.slice(0,4);
       if (currentYear !== year) { if (year) content += '</div>'; content += `<h3 class="year-heading">${currentYear}</h3><div class="timeline">`; year=currentYear; }
       const pictures = timelinePhotoIndexes(e);
-      content += `<article class="memory"><div class="memory-top"><div class="memory-meta"><time datetime="${e.date}">${readableDate(e.date)}</time><span class="tag">${h(categoryLabel(e.category))}</span></div></div><h3>${h(memoryTitle(e))}</h3>${e.story?`<p class="memory-text">${h(e.story)}</p>`:''}${e.location?`<div class="memory-location">${icon('pin')}${h(e.location)}</div>`:''}${pictures.length?`<div class="memory-pictures ${pictures.length===1?'single':''}">${pictures.map((i,position)=>`<button class="photo-button" data-action="photo" data-id="${h(e.id)}" data-index="${i}" aria-label="View ${h(memoryTitle(e))}, photo ${i+1}"><img src="${h(photoSource(e.photos[i]))}" alt="${h(memoryTitle(e))}, photo ${i+1}" loading="lazy" decoding="async">${position===pictures.length-1&&e.photos.length>pictures.length?`<span class="photo-more">+${e.photos.length-pictures.length}</span>`:''}</button>`).join('')}</div>`:''}</article>`;
+      content += `<article class="memory"><div class="memory-top"><div class="memory-meta"><time datetime="${e.date}">${readableDate(e.date)}</time><span class="tag">${h(categoryLabel(e.category))}</span></div></div><h3>${h(memoryTitle(e))}</h3>${e.story?`<p class="memory-text">${h(e.story)}</p>`:''}${e.location?`<div class="memory-location">${icon('pin')}${h(e.location)}</div>`:''}${pictures.length?`<div class="memory-pictures ${pictures.length===1?'single':''}">${pictures.map((i,position)=>`<button class="photo-button" data-action="photo" data-id="${h(e.id)}" data-index="${i}" aria-label="View ${h(memoryTitle(e))}, photo ${i+1}">${photoThumbnail(e.photos[i], `${memoryTitle(e)}, photo ${i+1}`)}${position===pictures.length-1&&e.photos.length>pictures.length?`<span class="photo-more">+${e.photos.length-pictures.length}</span>`:''}</button>`).join('')}</div>`:''}</article>`;
     }
     content += '</div>';
   }

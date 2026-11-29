@@ -4,7 +4,7 @@
   const photoFile = /^assets\/photos\/[a-f0-9]{64}\.(jpg|png|webp|gif|avif)$/;
   const scriptFiles = [
     'assets/scripts/core.js?v=20261127-message-wall',
-    'assets/scripts/app.js?v=20261127-message-wall',
+    'assets/scripts/app.js?v=20261129-photo-previews',
     'assets/scripts/daylight-theme.js?v=20261127-daylight-progress',
     'data/site-content.js?v=20261127-meat-types',
     'assets/scripts/browser-backup.js',
@@ -84,10 +84,9 @@
       Promise.all(scriptFiles.map(readText)),
       Promise.all(images.map(async image => {
         const file = image.getAttribute('src');
-        if (!file?.startsWith('assets/art/') || !file.endsWith('.png')) {
-          throw new Error('An album illustration has an unexpected path.');
-        }
-        image.setAttribute('src', await readDataUrl(file, 'image/png'));
+        const match = /^assets\/art\/[a-z0-9-]+\.(png|webp)$/.exec(file ?? '');
+        if (!match) throw new Error('An album illustration has an unexpected path.');
+        image.setAttribute('src', await readDataUrl(file, 'image/' + match[1]));
       })),
     ]);
 
