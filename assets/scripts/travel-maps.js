@@ -7,7 +7,7 @@
   const svgNamespace = 'http://www.w3.org/2000/svg';
   const collator = new Intl.Collator('zh-CN', { sensitivity: 'base' });
   const maps = globalThis.GomokuTravelMaps;
-  const publishedVisits = globalThis.GomokuPublishedContent?.visited;
+  const state = document.getElementById('embedded-state');
 
   function setupMap(panel) {
     const kind = panel.dataset.map;
@@ -16,47 +16,63 @@
     const summary = panel.querySelector('.travel-summary');
     const visitedList = panel.querySelector('.travel-visited');
     if (!svg || !summary || !visitedList) return;
-
     if (!Array.isArray(dataset?.regions) || !dataset.regions.length || !Array.isArray(dataset.viewBox)) {
       summary.textContent = 'This map is unavailable.';
       return;
     }
 
-    const regions = new Map(dataset.regions.map(region => [String(region.id), region]));
-    const configuredVisits = publishedVisits?.[kind];
-    const visited = new Set(Array.isArray(configuredVisits) ? configuredVisits.filter(id => regions.has(id)) : []);
-    const total = `${visited.size} ${visited.size === 1 ? 'place' : 'places'} visited.`;
-
     svg.setAttribute('viewBox', dataset.viewBox.join(' '));
-    const mapFragment = document.createDocumentFragment();
-    for (const [id, region] of regions) {
+    const paths = new Map();
+    for (const { id, name, path: coordinates } of dataset.regions) {
       const path = document.createElementNS(svgNamespace, 'path');
-      path.setAttribute('d', region.path);
+      path.setAttribute('d', coordinates);
       path.setAttribute('class', 'travel-region');
-      path.classList.toggle('is-visited', visited.has(id));
       path.dataset.region = id;
       const label = document.createElementNS(svgNamespace, 'title');
-      label.textContent = visited.has(id) ? `${region.name} · Visited` : region.name;
       path.append(label);
-      mapFragment.append(path);
+      svg.append(path);
+      paths.set(id, { path, label, name });
     }
-    svg.replaceChildren(mapFragment);
 
-    const names = [...visited].map(id => regions.get(id).name).sort(collator.compare);
-    const items = names.map(name => {
-      const item = document.createElement('li');
-      item.textContent = name;
-      return item;
-    });
-    visitedList.replaceChildren(...items);
-    visitedList.hidden = items.length === 0;
-    summary.textContent = total;
-
+    let total = '';
     svg.addEventListener('click', event => {
       const label = event.target.closest?.('path[data-region]')?.querySelector('title');
       if (label) summary.textContent = `${label.textContent}. ${total}`;
     });
+
+    return visits => {
+      const visited = new Set(visits[kind]);
+      const names = [];
+      for (const [id, { path, label, name }] of paths) {
+        const highlighted = visited.has(id);
+        path.classList.toggle('is-visited', highlighted);
+        label.textContent = highlighted ? `${name} · Visited` : name;
+        if (highlighted) names.push(name);
+      }
+      const items = names.sort(collator.compare).map(name => {
+        const item = document.createElement('li');
+        item.textContent = name;
+        return item;
+      });
+      visitedList.replaceChildren(...items);
+      visitedList.hidden = items.length === 0;
+      total = `${items.length} ${items.length === 1 ? 'place' : 'places'} visited.`;
+      summary.textContent = total;
+    };
   }
 
-  section.querySelectorAll('.travel-map-panel[data-map]').forEach(setupMap);
+  const updates = [...section.querySelectorAll('.travel-map-panel[data-map]')].map(setupMap).filter(Boolean);
+  function paint() {
+    let album;
+    try {
+      album = JSON.parse(state?.textContent ?? 'null');
+    } catch {
+      // The album loader handles invalid archive data.
+    }
+    const visits = globalThis.GomokuVisitedPlaces.resolve(album?.entries, globalThis.GomokuPublishedContent);
+    updates.forEach(update => update(visits));
+  }
+
+  if (state) new MutationObserver(paint).observe(state, { childList: true });
+  paint();
 })();

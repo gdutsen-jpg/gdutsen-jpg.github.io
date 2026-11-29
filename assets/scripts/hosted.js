@@ -10,7 +10,9 @@
     'assets/scripts/browser-backup.js',
     'assets/scripts/weekend-wheel.js?v=20261127-two-wheels',
     'assets/maps/travel-map-data.js',
-    'assets/scripts/travel-maps.js',
+    'assets/maps/regional-map-data.js?v=20261129-plog-maps',
+    'assets/scripts/visited-places.js?v=20261129-plog-maps',
+    'assets/scripts/travel-maps.js?v=20261129-plog-maps',
   ];
   const styleFiles = [
     'assets/styles/site.css?v=20261127-small-easel',
