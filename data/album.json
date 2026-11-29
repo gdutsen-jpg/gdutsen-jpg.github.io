@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "albumId": "gomoku-github-pages-shared",
-  "revision": "published-6e12d842-7174-4308-979c-e2ee7129236a",
+  "revision": "published-790538ce-8cfd-470b-8b77-93d45d92bb9d",
   "settings": {
     "nameOne": "森",
     "nameTwo": "芷",
@@ -42,9 +42,9 @@
     {
       "id": "published-8726bbb6-e6ce-4393-8818-204cab2a6030",
       "date": "2026-11-28",
-      "title": "",
+      "title": "叫我五子棋",
       "story": "“这个人好欠”˙³˙",
-      "location": "华侨城",
+      "location": "南山区华侨城",
       "category": "约会",
       "favorite": false,
       "photos": [
@@ -59,8 +59,8 @@
           "file": "assets/photos/a0d989a5b2492ef7ca9cfd0e3d7d913c4a8969012fc820be32f406bfaa99a750.jpg"
         }
       ],
-      "updatedAt": 1795882087737
+      "updatedAt": 1795917471382
     }
   ],
-  "updatedAt": 1795882087737
+  "updatedAt": 1795917471382
 }
