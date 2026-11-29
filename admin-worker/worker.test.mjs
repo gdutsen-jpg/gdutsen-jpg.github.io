@@ -148,7 +148,7 @@ test('OAuth PKCE, owner and repository restrictions, encrypted session, and same
   assert.equal((await request(worker, '/api/activities', makeWrite('https://elsewhere.example', '{}'))).status, 403);
   assert.equal((await request(worker, '/api/activities', makeWrite(base, '{}', 'text/plain'))).status, 415);
   assert.equal((await request(worker, '/api/activities', makeWrite(base, '[]'))).status, 400);
-  assert.equal((await request(worker, '/api/photos', makeWrite(base, 'x'.repeat(1_450_001)))).status, 413);
+  assert.equal((await request(worker, '/api/photos', makeWrite(base, 'x'.repeat(1_624_765)))).status, 413);
   assert.equal(mutations.length, 0);
   const activity = { name: '测试', operationId: 'browser-update-01' };
   assert.deepEqual(await (await request(worker, '/api/activities', makeWrite(base, JSON.stringify(activity)))).json(), { commit: 'abc', changed: true });

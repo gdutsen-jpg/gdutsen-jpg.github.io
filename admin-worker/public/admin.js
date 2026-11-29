@@ -1,7 +1,7 @@
 "use strict";
 
-const PHOTO_EDGE_LIMIT = 2400;
-const PHOTO_SIZE_LIMIT = 1024 * 1024;
+const ARCHIVE_PHOTO = { edge: 2400, byteLimit: 1024 * 1024, mimeType: "image/jpeg", qualities: [0.9, 0.8, 0.7] };
+const THUMBNAIL_PHOTO = { edge: 640, byteLimit: 128 * 1024, mimeType: "image/webp", qualities: [0.82, 0.72, 0.6] };
 const SOURCE_SIZE_LIMIT = 25 * 1024 * 1024;
 const PHOTO_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "image/gif", "image/avif"]);
 const REPOSITORY = "https://github.com/gdutsen-jpg/gdutsen-jpg.github.io";
@@ -425,7 +425,7 @@ async function confirmWheelRemoval() {
   }
 }
 
-function canvasBlob(canvas, quality) {
+function canvasBlob(canvas, mimeType, quality) {
   return new Promise((resolve, reject) => {
     canvas.toBlob((blob) => {
       if (blob) {
@@ -433,7 +433,7 @@ function canvasBlob(canvas, quality) {
       } else {
         reject(new Error("照片压缩失败。"));
       }
-    }, "image/jpeg", quality);
+    }, mimeType, quality);
   });
 }
 
@@ -444,6 +444,27 @@ function dataUrl(blob) {
     reader.addEventListener("error", () => reject(new Error("照片读取失败。")), { once: true });
     reader.readAsDataURL(blob);
   });
+}
+
+async function encodePhoto(image, canvas, context, { edge, byteLimit, mimeType, qualities }) {
+  const scale = Math.min(1, edge / Math.max(image.naturalWidth, image.naturalHeight));
+  for (const size of [scale, scale * 0.8, scale * 0.64]) {
+    canvas.width = Math.max(1, Math.round(image.naturalWidth * size));
+    canvas.height = Math.max(1, Math.round(image.naturalHeight * size));
+    context.fillStyle = "#fff";
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    context.drawImage(image, 0, 0, canvas.width, canvas.height);
+    for (const quality of qualities) {
+      const blob = await canvasBlob(canvas, mimeType, quality);
+      if (mimeType === THUMBNAIL_PHOTO.mimeType && blob.type !== mimeType) {
+        return null;
+      }
+      if (blob.size <= byteLimit) {
+        return blob;
+      }
+    }
+  }
+  return null;
 }
 
 async function preparePhoto(photo) {
@@ -457,21 +478,20 @@ async function preparePhoto(photo) {
   if (!context || !image.naturalWidth || !image.naturalHeight) {
     throw new Error("这张照片无法压缩。");
   }
-  const scale = Math.min(1, PHOTO_EDGE_LIMIT / Math.max(image.naturalWidth, image.naturalHeight));
-  for (const size of [scale, scale * 0.8, scale * 0.64]) {
-    canvas.width = Math.max(1, Math.round(image.naturalWidth * size));
-    canvas.height = Math.max(1, Math.round(image.naturalHeight * size));
-    context.fillStyle = "#fff";
-    context.fillRect(0, 0, canvas.width, canvas.height);
-    context.drawImage(image, 0, 0, canvas.width, canvas.height);
-    for (const quality of [0.9, 0.8, 0.7]) {
-      const blob = await canvasBlob(canvas, quality);
-      if (blob.size <= PHOTO_SIZE_LIMIT) {
-        return dataUrl(blob);
-      }
-    }
+  const original = await encodePhoto(image, canvas, context, ARCHIVE_PHOTO);
+  if (!original) {
+    throw new Error("压缩后仍超过单张照片大小限制。");
   }
-  throw new Error("压缩后仍超过单张照片大小限制。");
+  const encoded = { dataUrl: await dataUrl(original) };
+  try {
+    const thumbnail = await encodePhoto(image, canvas, context, THUMBNAIL_PHOTO);
+    if (thumbnail?.size) {
+      encoded.thumbnailDataUrl = await dataUrl(thumbnail);
+    }
+  } catch {
+    // Thumbnail encoding is optional for an archive photo.
+  }
+  return encoded;
 }
 
 function photoCard(photo, group, coverId) {
@@ -569,18 +589,18 @@ async function stagePhotos() {
     }
     setStatus(memoryStatus, `已准备 ${prepared}/${stagedPhotos.length} 张，正在处理 ${photo.name}…`);
     try {
-      photo.dataUrl ??= await preparePhoto(photo);
+      photo.encoded ??= await preparePhoto(photo);
     } catch (error) {
       photo.error = error.message;
       continue;
     }
-    const staged = await post("/api/photos", { operationId: photo.id, name: photo.name, dataUrl: photo.dataUrl });
+    const staged = await post("/api/photos", { operationId: photo.id, name: photo.name, ...photo.encoded });
     if (typeof staged.id !== "string" || typeof staged.receipt !== "string" || !staged.id || !staged.receipt) {
       throw new Error("暂时无法确认照片是否已准备，请重试。");
     }
     photo.stagedId = staged.id;
     photo.receipt = staged.receipt;
-    delete photo.dataUrl;
+    delete photo.encoded;
     prepared += 1;
   }
   return prepared;

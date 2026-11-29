@@ -3,6 +3,7 @@ const CONTENT_PATH = 'data/site-content.js';
 const CONTENT_ASSIGNMENT = 'globalThis.GomokuPublishedContent';
 const MAX_ENTRIES = 5000;
 const MAX_PHOTO_BYTES = 1024 * 1024;
+const MAX_THUMBNAIL_BYTES = 128 * 1024;
 const CATEGORIES = new Set(['日常', '约会', '旅行', '纪念日', '心动', '留言墙']);
 const SHA = /^[a-f0-9]{40}$/;
 const PHOTO_PATH = /^assets\/photos\/[a-f0-9]{64}\.(jpg|png|webp|gif|avif)$/;
@@ -120,6 +121,21 @@ const PHOTO_TYPES = {
   },
 };
 
+function decodeImage(base64, maxBytes, sizeError, encodingError) {
+  if (base64.length > Math.ceil(maxBytes / 3) * 4) throw error(413, sizeError);
+  if (base64.length % 4 !== 0 || !/^[A-Za-z0-9+/]+={0,2}$/.test(base64)) {
+    throw error(422, encodingError);
+  }
+  let bytes;
+  try {
+    bytes = photoBytes(base64);
+  } catch {
+    throw error(422, encodingError);
+  }
+  if (bytes.length > maxBytes) throw error(413, sizeError);
+  return bytes;
+}
+
 async function preparePhoto(value, operationId) {
   const { dataUrl, name: inputName } = inputRecord(value);
   const name = inputText(inputName, { label: '照片名称', max: 255 });
@@ -127,18 +143,7 @@ async function preparePhoto(value, operationId) {
   if (!match) throw error(422, '照片格式应为 JPG、PNG、WebP、GIF 或 AVIF。');
 
   const base64 = dataUrl.slice(match[0].length);
-  if (base64.length > Math.ceil(MAX_PHOTO_BYTES / 3) * 4) throw error(413, '单张照片最多 1 MiB。');
-  if (base64.length % 4 !== 0 || !/^[A-Za-z0-9+/]+={0,2}$/.test(base64)) {
-    throw error(422, '照片编码无效，请重新选择照片。');
-  }
-  let bytes;
-  try {
-    bytes = photoBytes(base64);
-  } catch {
-    throw error(422, '照片编码无效，请重新选择照片。');
-  }
-  if (bytes.length > MAX_PHOTO_BYTES) throw error(413, '单张照片最多 1 MiB。');
-
+  const bytes = decodeImage(base64, MAX_PHOTO_BYTES, '单张照片最多 1 MiB。', '照片编码无效，请重新选择照片。');
   const type = PHOTO_TYPES[match[1]];
   if (bytes.length < 12 || !type.matches(bytes)) throw error(422, '照片内容与文件格式不符。');
   const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
@@ -147,6 +152,26 @@ async function preparePhoto(value, operationId) {
     photo: { id: `published-${operationId}-1`, name, file: `assets/photos/${hash}.${type.extension}` },
     content: base64,
   };
+}
+
+function thumbnailContent(dataUrl) {
+  const prefix = 'data:image/webp;base64,';
+  if (typeof dataUrl !== 'string' || !dataUrl.startsWith(prefix)) throw error(422, '缩略图必须为 WebP 格式。');
+  const content = dataUrl.slice(prefix.length);
+  const bytes = decodeImage(content, MAX_THUMBNAIL_BYTES, '单张缩略图最多 128 KiB。', '缩略图编码无效。');
+  if (bytes.length < 20 || !PHOTO_TYPES.webp.matches(bytes)) throw error(422, '缩略图内容与 WebP 格式不符。');
+
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  if (view.getUint32(4, true) !== bytes.length - 8) throw error(422, '缩略图内容与 WebP 格式不符。');
+  let offset = 12;
+  let containsImage = false;
+  while (offset + 8 <= bytes.length) {
+    const chunkSize = view.getUint32(offset + 4, true);
+    if (chunkSize > 0 && (asciiMatch(bytes, 'VP8 ', offset) || asciiMatch(bytes, 'VP8L', offset))) containsImage = true;
+    offset += 8 + chunkSize + (chunkSize % 2);
+  }
+  if (!containsImage || offset !== bytes.length) throw error(422, '缩略图内容与 WebP 格式不符。');
+  return content;
 }
 
 function parseAlbum(source) {
@@ -301,13 +326,17 @@ export function createGitHubStore({ token, repository, branch = 'main', fetcher 
   async function writeFiles(fileChanges, message) {
     let head = await readHead();
     for (let attempt = 0; attempt < 4; attempt += 1) {
-      const files = await fileChanges(head);
+      let previousCommit;
+      const baseTree = async () => {
+        previousCommit ??= request(`/git/commits/${head}`);
+        return gitSha((await previousCommit)?.tree?.sha);
+      };
+      const files = await fileChanges(head, baseTree);
       if (!files.length) return { commit: head, changed: false };
 
-      const previousCommit = await request(`/git/commits/${head}`);
       const tree = await request('/git/trees', {
         method: 'POST',
-        body: { base_tree: gitSha(previousCommit?.tree?.sha), tree: files },
+        body: { base_tree: await baseTree(), tree: files },
       });
       const commit = await request('/git/commits', {
         method: 'POST',
@@ -464,10 +493,13 @@ export function createGitHubStore({ token, repository, branch = 'main', fetcher 
   }
 
   async function stageMemoryPhoto(input) {
-    const { operationId: operationInput } = inputRecord(input);
+    const { operationId: operationInput, thumbnailDataUrl } = inputRecord(input);
     const operationId = operationKey(operationInput);
+    const thumbContent = thumbnailDataUrl === undefined ? null : thumbnailContent(thumbnailDataUrl);
     const { photo, content } = await preparePhoto(input, operationId);
-    return { photo, blobSha: await uploadBlob(content) };
+    const blobSha = await uploadBlob(content);
+    const thumbnailBlobSha = thumbContent === null ? undefined : await uploadBlob(thumbContent);
+    return { photo, blobSha, ...(thumbnailBlobSha === undefined ? {} : { thumbnailBlobSha }) };
   }
 
   async function addMemoryPhotoBatch(input, stagedPhotos) {
@@ -480,14 +512,17 @@ export function createGitHubStore({ token, repository, branch = 'main', fetcher 
       if (!target.newEntry.story.trim()) throw error(422, '请填写留言内容。');
     }
     const candidates = stagedPhotos.map((candidate) => {
-      const { photo, blobSha } = inputRecord(candidate);
+      const { photo, blobSha, thumbnailBlobSha } = inputRecord(candidate);
       const { id, name, file } = inputRecord(photo);
       identifier(id, '照片编号');
       inputText(name, { label: '照片名称', max: 255 });
       if (typeof file !== 'string' || !PHOTO_PATH.test(file) || typeof blobSha !== 'string' || !SHA.test(blobSha)) {
         throw error(422, '照片凭据无效，请重新上传。');
       }
-      return { photo: { id, name, file }, getBlobSha: () => blobSha };
+      if (thumbnailBlobSha !== undefined && (typeof thumbnailBlobSha !== 'string' || !SHA.test(thumbnailBlobSha))) {
+        throw error(422, '缩略图凭据无效，请重新上传。');
+      }
+      return { photo: { id, name, file }, getBlobSha: () => blobSha, thumbnailBlobSha };
     });
     return publishMemory(target, candidates, coverPhotoId);
   }
@@ -506,8 +541,37 @@ export function createGitHubStore({ token, repository, branch = 'main', fetcher 
     return publishMemory(target, [{ photo, getBlobSha }], setAsCover ? photo.id : null);
   }
 
+  async function treeEntries(sha) {
+    const result = await request(`/git/trees/${sha}`);
+    if (!Array.isArray(result?.tree) || result.truncated) throw error(502, '无法读取 GitHub 上的缩略图目录。');
+    return result.tree;
+  }
+
+  async function thumbnailChanges(candidates, baseTree) {
+    const thumbs = new Map();
+    for (const { photo, thumbnailBlobSha } of candidates) {
+      if (!thumbnailBlobSha) continue;
+      const hash = photo.file.slice('assets/photos/'.length, 'assets/photos/'.length + 64);
+      const name = `${hash}.webp`;
+      if (!thumbs.has(name)) thumbs.set(name, thumbnailBlobSha);
+    }
+    if (!thumbs.size) return [];
+
+    const root = await treeEntries(await baseTree());
+    const assets = root.find(({ path }) => path === 'assets');
+    if (assets) {
+      const assetTree = await treeEntries(gitSha(assets.sha));
+      const folder = assetTree.find(({ path }) => path === 'thumbs');
+      if (folder) {
+        const existing = await treeEntries(gitSha(folder.sha));
+        for (const { path } of existing) thumbs.delete(path);
+      }
+    }
+    return [...thumbs].map(([name, sha]) => gitBlob(`assets/thumbs/${name}`, { sha }));
+  }
+
   async function publishMemory({ operationId, targetId, newEntry }, candidates, coverPhotoId) {
-    const result = await writeFiles(async (head) => {
+    const result = await writeFiles(async (head, baseTree) => {
       const album = parseAlbum(await readFile(ALBUM_PATH, head));
       const existing = album.entries.find((entry) => entry.id === targetId);
       if (!newEntry && !existing) throw error(404, '找不到这条回忆，请刷新后重试。');
@@ -546,7 +610,8 @@ export function createGitHubStore({ token, repository, branch = 'main', fetcher 
       }
 
       if (coverPhotoId && !selectedId) throw error(422, '封面必须是这条回忆中的照片。');
-      if (existing && entry.photos.length === beforeCount && (!selectedId || selectedId === previousCover)) return [];
+      files.push(...await thumbnailChanges(candidates, baseTree));
+      if (existing && entry.photos.length === beforeCount && (!selectedId || selectedId === previousCover)) return files;
       if (selectedId) entry.coverPhotoId = selectedId;
       if (!existing) album.entries.push(entry);
       files.push(albumChange(album, entry, operationId));

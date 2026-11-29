@@ -6,6 +6,7 @@ const OAUTH_COOKIE = '__Host-gomoku-oauth';
 const OAUTH_SECONDS = 600;
 const SESSION_SECONDS = 3600;
 const MAX_REQUEST_BYTES = 1_450_000;
+const MAX_PHOTO_STAGE_BYTES = MAX_REQUEST_BYTES + Math.ceil(128 * 1024 / 3) * 4;
 const MAX_BATCH_REQUEST_BYTES = 16 * 1024 * 1024;
 const PHOTO_STAGE_SECONDS = 24 * 3600;
 const encoder = new TextEncoder();
@@ -145,7 +146,11 @@ async function readPhotoReceipts(env, receipts) {
   if (staged.some((upload) => !upload)) {
     throw new RequestError(422, '照片暂存已过期，请重新选择照片。');
   }
-  return staged.map(({ photo, blobSha }) => ({ photo, blobSha }));
+  return staged.map(({ photo, blobSha, thumbnailBlobSha }) => ({
+    photo,
+    blobSha,
+    ...(thumbnailBlobSha === undefined ? {} : { thumbnailBlobSha }),
+  }));
 }
 
 
@@ -281,11 +286,12 @@ export function createAdminWorker({ fetcher = fetch, makeStore = createGitHubSto
       if (method === 'POST' && pathname === '/api/visited') return json(await store.updateVisited(await readJson(request)));
       if (method === 'POST' && pathname === '/api/activities/remove') return json(await store.removeActivity(await readJson(request)));
       if (method === 'POST' && pathname === '/api/photos') {
-        const { photo, blobSha } = await store.stageMemoryPhoto(await readJson(request));
+        const { photo, blobSha, thumbnailBlobSha } = await store.stageMemoryPhoto(await readJson(request, MAX_PHOTO_STAGE_BYTES));
         const receipt = await seal(env, {
           kind: 'photo',
           photo,
           blobSha,
+          ...(thumbnailBlobSha === undefined ? {} : { thumbnailBlobSha }),
           expiresAt: Date.now() + PHOTO_STAGE_SECONDS * 1000,
         });
         return json({ id: photo.id, receipt });
