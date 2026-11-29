@@ -1,13 +1,15 @@
 (() => {
   const root = document.documentElement;
-  // Local clock hours, with light paper and a slightly stronger accent tint.
-  const overnight = [[248, 247, 252], [221, 218, 239]];
+  // Local clock hours paired with paper, tint, and an accent of the same color family.
+  const overnight = [[248, 247, 252], [221, 218, 239], [89, 78, 119]];
   const palette = [
     [0, ...overnight],
-    [6, [251, 247, 249], [237, 217, 227]],
-    [10, [252, 250, 244], [238, 226, 207]],
-    [14, [246, 250, 247], [213, 231, 221]],
-    [18, [252, 247, 248], [238, 213, 223]],
+    [6, [251, 247, 249], [237, 217, 227], [125, 75, 97]],
+    [10, [252, 250, 244], [238, 226, 207], [119, 86, 51]],
+    [12, [249, 250, 245.5], [225.5, 228.5, 214], [76, 102, 76]],
+    [14, [246, 250, 247], [213, 231, 221], [62, 100, 77]],
+    [15.5, [248.25, 248.875, 247.375], [222.375, 224.25, 221.75], [66, 98, 76]],
+    [18, [252, 247, 248], [238, 213, 223], [121, 76, 98]],
     [22, ...overnight],
     [24, ...overnight],
   ];
@@ -47,11 +49,12 @@
     const now = new Date();
     const hour = now.getHours() + now.getMinutes() / 60 + now.getSeconds() / 3600;
     const nextIndex = palette.findIndex(([at]) => at > hour);
-    const [start, paper, tint] = palette[nextIndex - 1];
-    const [end, nextPaper, nextTint] = palette[nextIndex];
+    const [start, paper, tint, accent] = palette[nextIndex - 1];
+    const [end, nextPaper, nextTint, nextAccent] = palette[nextIndex];
     const fraction = (hour - start) / (end - start);
     root.style.setProperty('--daylight-paper', colorBetween(paper, nextPaper, fraction));
     root.style.setProperty('--daylight-tint', colorBetween(tint, nextTint, fraction));
+    root.style.setProperty('--daylight-accent', colorBetween(accent, nextAccent, fraction));
     showDaylightProgress(now, hour);
   }
 
