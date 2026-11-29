@@ -481,3 +481,33 @@ select {
 .stats .milestone-date {
   font-family: var(--stats-font);
 }
+
+.visitor-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+
+.visitor-stats-grid > div {
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--soft);
+}
+
+.visitor-stats-grid dt {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.visitor-stats-grid dd {
+  margin: 4px 0 0;
+  color: var(--accent-dark);
+  font-size: 20px;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 420px) {
+  .visitor-stats-grid { grid-template-columns: minmax(0, 1fr); }
+}

@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="light">
 <title>寻找我的玫瑰花</title>
 <link rel="icon" type="image/png" sizes="216x216" href="assets/art/botanical-logo.png">
-<link rel="stylesheet" href="assets/styles/site.css?v=20261127-small-easel">
+<link rel="stylesheet" href="assets/styles/site.css?v=20261129-visit-count">
 <link rel="stylesheet" href="assets/styles/wheels.css?v=20261127-two-wheels">
 <link rel="stylesheet" href="assets/styles/daylight-bar.css?v=20261127-daylight-progress">
 </head>
@@ -139,7 +139,20 @@
   </div>
   <p class="travel-source">Map data · <a href="https://www.naturalearthdata.com/">Natural Earth</a> · <a href="https://www.shengshixian.com/pages/d35ae5/">CTAmap</a> (Cheng, Xiao, Wang and Hu, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, simplified)</p>
 </section>
-</main><footer class="footer"><span lang="zh-Hans">「满地月光，可是月亮只有一个」 <span aria-hidden="true">♡</span></span><span class="save-status" id="save-status"><svg class="icon"><use href="#i-check"/></svg><span>Published archive</span></span><span class="footer-right"><button id="help-button">Help & saving</button></span></footer></div>
+</main><footer class="footer"><span lang="zh-Hans">「满地月光，可是月亮只有一个」 <span aria-hidden="true">♡</span></span><span class="save-status" id="save-status"><svg class="icon"><use href="#i-check"/></svg><span>Published archive</span></span><button id="visitor-stats-trigger" type="button" aria-haspopup="dialog" aria-controls="visitor-stats-dialog" hidden>Visitor Stats</button><span class="footer-right"><button id="help-button">Help & saving</button></span></footer></div>
+<dialog id="visitor-stats-dialog" aria-labelledby="visitor-stats-title">
+  <div class="modal-head">
+    <h2 id="visitor-stats-title">Visitor Stats</h2>
+    <form method="dialog"><button class="icon-btn" type="submit" aria-label="Close visitor stats" autofocus><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></form>
+  </div>
+  <div class="modal-body" aria-live="polite">
+    <p id="visitor-stats-status" class="dialog-intro">Loading visitor stats…</p>
+    <dl class="visitor-stats-grid" id="visitor-stats-values" hidden>
+      <div><dt>Page views</dt><dd id="visitor-page-views"></dd></div>
+      <div><dt>Unique IP addresses</dt><dd id="visitor-unique-ips"></dd></div>
+    </dl>
+  </div>
+</dialog>
 <dialog id="backup-dialog" aria-labelledby="backup-title">
   <div class="modal-head">
     <h2 id="backup-title">Save &amp; backup</h2>
@@ -171,7 +184,7 @@
 <template id="first-meeting-cover"><img src="assets/art/first-meeting-cover.webp" alt="" width="720" height="720"></template>
 <template id="embedded-font-license"><pre></pre></template>
 <script src="assets/scripts/core.js?v=20261127-message-wall" defer></script>
-<script src="assets/scripts/hosted.js?v=20261129-photo-previews" defer></script>
+<script src="assets/scripts/hosted.js?v=20261129-visit-count" defer></script>
 <script src="assets/scripts/daylight-theme.js?v=20261127-daylight-progress" defer></script>
 <script src="data/site-content.js?v=20261127-meat-types" defer></script>
 <script src="assets/scripts/browser-backup.js" defer></script>
@@ -180,4 +193,5 @@
 <script src="assets/maps/regional-map-data.js?v=20261129-plog-maps" defer></script>
 <script src="assets/scripts/visited-places.js?v=20261129-plog-maps" defer></script>
 <script src="assets/scripts/travel-maps.js?v=20261129-plog-maps" defer></script>
+<script src="assets/scripts/visit-count.js?v=20261129-visit-count" defer></script>
 </body></html>

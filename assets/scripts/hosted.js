@@ -15,7 +15,7 @@
     'assets/scripts/travel-maps.js?v=20261129-plog-maps',
   ];
   const styleFiles = [
-    'assets/styles/site.css?v=20261127-small-easel',
+    'assets/styles/site.css?v=20261129-visit-count',
     'assets/styles/wheels.css?v=20261127-two-wheels',
     'assets/styles/daylight-bar.css?v=20261127-daylight-progress',
   ];
@@ -73,6 +73,8 @@
 
   globalThis.buildAlbumStandaloneDocument = async function () {
     const copy = new DOMParser().parseFromString(pageTemplate, 'text/html');
+    copy.getElementById('visitor-stats-trigger')?.remove();
+    copy.getElementById('visitor-stats-dialog')?.remove();
     const cover = copy.getElementById('first-meeting-cover').content.querySelector('img');
     const images = [...copy.querySelectorAll('img[src]'), cover];
     const icon = copy.querySelector('link[rel="icon"]');
