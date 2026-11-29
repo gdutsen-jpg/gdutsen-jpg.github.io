@@ -14,7 +14,8 @@ globalThis.GomokuPublishedContent = {
     "打坐冥想",
     "台球",
     "下棋",
-    "滑雪"
+    "滑雪",
+    "地心公园"
   ],
   "visited": {
     "world": [],
