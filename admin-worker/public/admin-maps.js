@@ -14,10 +14,13 @@ globalThis.createGomokuMapEditor = (() => {
     const svg = panel.querySelector(".visited-map");
     const select = panel.querySelector(".visited-select");
     const toggle = panel.querySelector(".visited-toggle");
+    const restore = panel.querySelector(".visited-restore");
+    const source = panel.querySelector(".visited-source");
     const count = panel.querySelector(".visited-count");
     const paths = new Map();
     const updates = new Map();
-    let published = new Set();
+    const published = new Map();
+    let automatic = new Set();
     let locked = true;
 
     svg.setAttribute("viewBox", dataset.viewBox.join(" "));
@@ -40,16 +43,42 @@ globalThis.createGomokuMapEditor = (() => {
     }
     select.append(options);
 
+    function manualOverride(id) {
+      return updates.has(id) ? updates.get(id) : (published.get(id) ?? null);
+    }
+
     function isVisited(id) {
-      return updates.get(id) ?? published.has(id);
+      return manualOverride(id) ?? automatic.has(id);
+    }
+
+    function updateControls() {
+      const id = select.value;
+      const hasSelection = paths.has(id);
+      const override = manualOverride(id);
+      const visited = isVisited(id);
+      toggle.textContent = visited ? "取消标记" : "标记为去过";
+      toggle.disabled = locked || !hasSelection;
+      if (restore) {
+        restore.hidden = !hasSelection || override === null;
+        restore.disabled = locked || restore.hidden;
+      }
+      if (source) {
+        source.hidden = !hasSelection;
+        if (override === true) {
+          source.textContent = "手动标记为去过";
+        } else if (override === false) {
+          source.textContent = "手动取消标记";
+        } else {
+          source.textContent = visited ? "回忆地点已自动标记" : "回忆地点暂未匹配";
+        }
+      }
     }
 
     function updateSelection() {
       for (const [id, { path }] of paths) {
         path.classList.toggle("is-selected", select.value === id);
       }
-      toggle.textContent = isVisited(select.value) ? "取消标记" : "标记为去过";
-      toggle.disabled = locked || !paths.has(select.value);
+      updateControls();
     }
 
     function render() {
@@ -64,12 +93,11 @@ globalThis.createGomokuMapEditor = (() => {
       updateSelection();
     }
 
-    function toggleVisit(id) {
+    function changeOverride(id, visited) {
       if (locked || !paths.has(id)) {
         return;
       }
-      const visited = !isVisited(id);
-      if (visited === published.has(id)) {
+      if (visited === (published.get(id) ?? null)) {
         updates.delete(id);
       } else {
         updates.set(id, visited);
@@ -82,11 +110,16 @@ globalThis.createGomokuMapEditor = (() => {
     svg.addEventListener("click", (event) => {
       const region = event.target.closest("path[data-region]");
       if (region) {
-        toggleVisit(region.dataset.region);
+        const id = region.dataset.region;
+        changeOverride(id, !isVisited(id));
       }
     });
     select.addEventListener("change", updateSelection);
-    toggle.addEventListener("click", () => toggleVisit(select.value));
+    toggle.addEventListener("click", () => changeOverride(select.value, !isVisited(select.value)));
+    restore?.addEventListener("click", () => {
+      changeOverride(select.value, null);
+      toggle.focus();
+    });
     render();
 
     return {
@@ -95,10 +128,21 @@ globalThis.createGomokuMapEditor = (() => {
         return [...updates].sort(([first], [second]) => first.localeCompare(second))
           .map(([id, visited]) => ({ map: kind, id, visited }));
       },
-      setPublished(ids) {
-        published = new Set(ids.filter((id) => paths.has(id)));
+      setPublished(automaticIds, visitedIds, unvisitedIds) {
+        automatic = new Set(automaticIds);
+        published.clear();
+        for (const id of visitedIds) {
+          if (paths.has(id)) {
+            published.set(id, true);
+          }
+        }
+        for (const id of unvisitedIds) {
+          if (paths.has(id)) {
+            published.set(id, false);
+          }
+        }
         for (const [id, desired] of updates) {
-          if (desired === published.has(id)) {
+          if (desired === (published.get(id) ?? null)) {
             updates.delete(id);
           }
         }
@@ -107,12 +151,14 @@ globalThis.createGomokuMapEditor = (() => {
       markSaved(changes) {
         for (const { map, id, visited } of changes) {
           if (map === kind) {
-            if (visited) {
-              published.add(id);
-            } else {
+            if (visited === null) {
               published.delete(id);
+            } else {
+              published.set(id, visited);
             }
-            updates.delete(id);
+            if (updates.get(id) === visited) {
+              updates.delete(id);
+            }
           }
         }
         render();
@@ -121,7 +167,7 @@ globalThis.createGomokuMapEditor = (() => {
         locked = value;
         svg.classList.toggle("is-editable", !locked);
         select.disabled = locked;
-        toggle.disabled = locked || !paths.has(select.value);
+        updateControls();
       }
     };
   }
@@ -129,9 +175,14 @@ globalThis.createGomokuMapEditor = (() => {
   return (section, onEdit) => {
     const error = section.querySelector("#visited-map-error");
     const maps = section.querySelector(".visited-maps");
-    const panels = Array.from(section.querySelectorAll("[data-visit-map]"))
-      .map((panel) => makePanel(panel, onEdit));
-    const geometryAvailable = panels.length === 2 && panels.every(Boolean);
+    const mapPanels = Array.from(section.querySelectorAll("[data-visit-map]"));
+    const panels = mapPanels.map((panel) => {
+      const controller = makePanel(panel, onEdit);
+      panel.hidden = !controller;
+      return controller;
+    }).filter(Boolean);
+    const places = globalThis.GomokuVisitedPlaces;
+    const available = panels.length > 0 && typeof places?.infer === "function";
     let ready = false;
 
     function showError(message) {
@@ -139,32 +190,37 @@ globalThis.createGomokuMapEditor = (() => {
       error.hidden = !message;
     }
 
-    if (!geometryAvailable) {
+    if (!available) {
       maps.hidden = true;
       showError("地图加载失败。请刷新管理页。");
     }
 
     return {
       changes() {
-        return geometryAvailable ? panels.flatMap((panel) => panel.changes()) : [];
+        return panels.flatMap((panel) => panel.changes());
       },
-      receive(visited) {
-        if (!geometryAvailable) {
+      receive(content) {
+        if (!available) {
           return;
         }
-        ready = panels.every(({ kind }) => Array.isArray(visited?.[kind]));
-        showError(ready ? "" : "暂时无法读取已保存的足迹。");
-        if (ready) {
-          panels.forEach((panel) => panel.setPublished(visited[panel.kind]));
+        const { memories, visited, unvisited } = content ?? {};
+        ready = Array.isArray(memories) &&
+          panels.every(({ kind }) => Array.isArray(visited?.[kind]) && Array.isArray(unvisited?.[kind]));
+        if (!ready) {
+          showError("暂时无法读取已保存的足迹。");
+          return;
         }
+        showError(panels.length < mapPanels.length ? "部分地图未加载。请刷新管理页。" : "");
+        const inferred = places.infer(memories);
+        panels.forEach(({ kind, setPublished }) => {
+          setPublished(inferred[kind] ?? [], visited[kind], unvisited[kind]);
+        });
       },
       markSaved(changes) {
         panels.forEach((panel) => panel.markSaved(changes));
       },
       setLocked(locked) {
-        if (geometryAvailable) {
-          panels.forEach((panel) => panel.setLocked(locked || !ready));
-        }
+        panels.forEach((panel) => panel.setLocked(locked || !ready));
         return locked || !ready;
       }
     };

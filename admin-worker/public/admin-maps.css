@@ -54,6 +54,17 @@
   gap: 0.6rem;
 }
 
+.visited-override {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  column-gap: 0.55rem;
+}
+
+.visited-restore {
+  font-size: 0.875rem;
+}
+
 .visited-section .save-line {
   margin-top: 0;
 }

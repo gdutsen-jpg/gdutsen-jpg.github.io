@@ -296,6 +296,7 @@ export function createAdminWorker({ fetcher = fetch, makeStore = createGitHubSto
         return json(await store.addMemoryPhotoBatch(input, await readPhotoReceipts(env, input.photoReceipts)));
       }
       if (method === 'POST' && pathname === '/api/memories/cover') return json(await store.setMemoryCover(await readJson(request)));
+      if (method === 'POST' && pathname === '/api/memories/update') return json(await store.updateMemory(await readJson(request)));
       return json({ error: 'This route is unavailable.' }, 404);
     }
 

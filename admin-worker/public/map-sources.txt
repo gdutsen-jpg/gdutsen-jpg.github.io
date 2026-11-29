@@ -20,3 +20,9 @@ The 1:10 million Admin 0 – Countries dataset provides geometry for the Hong Ko
 Travel display
 The world map uses Equal Earth. The China map uses Albers Equal Area.
 Coordinates are reduced to suit a browser display. The simplified outlines follow Natural Earth's geographic depiction and are intended to label travel entries.
+
+Guangdong and Shenzhen maps
+R. Cheng, C. Xiao, Y. Wang, and Y. Hu, CTAmap v2.0, 2026 snapshot. The prefecture and district boundaries were projected and simplified for browser display.
+Dataset https://doi.org/10.5281/zenodo.22179207
+Project downloads https://www.shengshixian.com/pages/d35ae5/
+License CC BY 4.0 https://creativecommons.org/licenses/by/4.0/

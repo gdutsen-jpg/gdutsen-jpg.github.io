@@ -6,11 +6,13 @@
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#fbf7f9">
   <title>相册管理 · 寻找我的玫瑰花</title>
-  <link rel="stylesheet" href="/admin.css">
-  <link rel="stylesheet" href="/admin-maps.css">
+  <link rel="stylesheet" href="/admin.css?v=20261129-map-location">
+  <link rel="stylesheet" href="/admin-maps.css?v=20261129-map-location">
   <script src="/travel-map-data.js" defer></script>
-  <script src="/admin-maps.js" defer></script>
-  <script src="/admin.js?v=20261127-message-wall" defer></script>
+  <script src="/regional-map-data.js?v=20261129-map-location" defer></script>
+  <script src="/visited-places.js?v=20261129-map-location" defer></script>
+  <script src="/admin-maps.js?v=20261129-map-location" defer></script>
+  <script src="/admin.js?v=20261129-map-location" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -65,19 +67,24 @@
 
       <section class="editor-section" aria-labelledby="photos-heading">
         <div class="section-heading">
-          <h2 id="photos-heading">回忆照片</h2>
+          <h2 id="photos-heading">回忆与照片</h2>
         </div>
         <form id="memory-form">
           <fieldset class="mode-group">
             <legend class="visually-hidden">选择回忆</legend>
             <label><input type="radio" name="mode" value="new" checked><span>新建回忆</span></label>
             <label><input type="radio" name="mode" value="existing"><span>添加到已有回忆</span></label>
+            <label><input type="radio" name="mode" value="edit"><span>修改标题和地点</span></label>
           </fieldset>
           <div class="existing-fields" id="existing-fields" hidden>
             <label for="memory-choice">已有回忆</label>
             <select id="memory-choice" name="entryId" disabled>
               <option value="">选择一条回忆</option>
             </select>
+          </div>
+          <div class="field-pair memory-details-fields" id="memory-details-fields" hidden>
+            <label>标题 <span class="optional">选填</span><input type="text" name="editTitle" maxlength="100"></label>
+            <label>地点 <span class="optional">选填</span><input type="text" name="editLocation" maxlength="150" placeholder="例如，深圳市南山区"></label>
           </div>
           <div class="new-fields" id="new-fields">
             <div class="field-pair">
@@ -97,7 +104,7 @@
             <label>地点 <span class="optional">选填</span><input type="text" name="location" maxlength="150"></label>
             <label>想记下的话 <span class="optional" id="memory-story-note">选填</span><textarea name="story" rows="3" maxlength="10000"></textarea></label>
           </div>
-          <div class="upload">
+          <div class="upload" id="memory-photos">
             <div class="photo-picker">
               <input class="visually-hidden" id="photo-files" type="file" multiple accept="image/jpeg,image/png,image/webp,image/gif,image/avif,.jpg,.jpeg,.png,.webp,.gif,.avif" aria-describedby="photo-help">
               <label class="button secondary" for="photo-files">选择照片</label>
@@ -133,7 +140,7 @@
       <section class="editor-section visited-section" id="visited-section" aria-labelledby="visited-heading">
         <div class="section-heading">
           <h2 id="visited-heading">旅行足迹</h2>
-          <p class="field-help">点地图或选地区，保存后会更新公开相册。</p>
+          <p class="field-help">地图会按回忆地点自动标记。点地图或选地区可以手动调整，保存后更新公开相册。</p>
         </div>
         <p class="status error" id="visited-map-error" role="status" hidden></p>
         <div class="visited-maps">
@@ -148,6 +155,10 @@
               </label>
               <button class="button secondary visited-toggle" type="button" disabled>标记为去过</button>
             </div>
+            <div class="visited-override">
+              <p class="field-help visited-source" role="status" hidden></p>
+              <button class="text-button visited-restore" type="button" hidden>恢复自动</button>
+            </div>
             <p class="field-help visited-count"></p>
           </section>
           <section class="visited-panel" data-visit-map="china" aria-labelledby="visited-china-heading">
@@ -161,6 +172,44 @@
               </label>
               <button class="button secondary visited-toggle" type="button" disabled>标记为去过</button>
             </div>
+            <div class="visited-override">
+              <p class="field-help visited-source" role="status" hidden></p>
+              <button class="text-button visited-restore" type="button" hidden>恢复自动</button>
+            </div>
+            <p class="field-help visited-count"></p>
+          </section>
+          <section class="visited-panel" data-visit-map="guangdong" aria-labelledby="visited-guangdong-heading">
+            <h3 id="visited-guangdong-heading">广东地图</h3>
+            <svg class="visited-map" aria-hidden="true" focusable="false"></svg>
+            <div class="visited-controls">
+              <label>地级市
+                <select class="visited-select" disabled>
+                  <option value="">选择广东城市</option>
+                </select>
+              </label>
+              <button class="button secondary visited-toggle" type="button" disabled>标记为去过</button>
+            </div>
+            <div class="visited-override">
+              <p class="field-help visited-source" role="status" hidden></p>
+              <button class="text-button visited-restore" type="button" hidden>恢复自动</button>
+            </div>
+            <p class="field-help visited-count"></p>
+          </section>
+          <section class="visited-panel" data-visit-map="shenzhen" aria-labelledby="visited-shenzhen-heading">
+            <h3 id="visited-shenzhen-heading">深圳地图</h3>
+            <svg class="visited-map" aria-hidden="true" focusable="false"></svg>
+            <div class="visited-controls">
+              <label>深圳行政区
+                <select class="visited-select" disabled>
+                  <option value="">选择深圳行政区</option>
+                </select>
+              </label>
+              <button class="button secondary visited-toggle" type="button" disabled>标记为去过</button>
+            </div>
+            <div class="visited-override">
+              <p class="field-help visited-source" role="status" hidden></p>
+              <button class="text-button visited-restore" type="button" hidden>恢复自动</button>
+            </div>
             <p class="field-help visited-count"></p>
           </section>
         </div>
@@ -169,7 +218,7 @@
           <p class="status" id="visited-draft" role="status" hidden></p>
           <p class="status" id="visited-status" role="status" hidden></p>
         </div>
-        <p class="field-help"><a href="/map-sources.txt" target="_blank" rel="noopener noreferrer">地图数据来源</a></p>
+        <p class="field-help"><a href="/map-sources.txt?v=20261129-map-location" target="_blank" rel="noopener noreferrer">地图数据来源</a></p>
       </section>
     </div>
   </main>

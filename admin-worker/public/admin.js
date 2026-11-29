@@ -41,10 +41,16 @@ const memoryStory = memoryForm.elements.story;
 const memoryStoryNote = document.getElementById("memory-story-note");
 const newFields = document.getElementById("new-fields");
 const existingFields = document.getElementById("existing-fields");
+const memoryDetailsFields = document.getElementById("memory-details-fields");
+const memoryDetailInputs = {
+  title: memoryForm.elements.editTitle,
+  location: memoryForm.elements.editLocation
+};
 const memoryChoice = document.getElementById("memory-choice");
 const memoryStatus = document.getElementById("memory-status");
 const saveMemory = document.getElementById("save-memory");
 const photoInput = document.getElementById("photo-files");
+const memoryPhotos = document.getElementById("memory-photos");
 const photoHelp = document.getElementById("photo-help");
 const photoStatus = document.getElementById("photo-status");
 const photoList = document.getElementById("photo-list");
@@ -62,6 +68,7 @@ const visitedStatus = document.getElementById("visited-status");
 const pendingOperations = new Map();
 const stagedPhotos = [];
 const wheelDrafts = new Map();
+const memoryDetailsDrafts = new Map();
 
 let queuedCoverId = "";
 let pendingPublication = null;
@@ -143,8 +150,15 @@ function selectedMemory() {
 
 function syncControls() {
   const locked = editorLocked();
-  const existing = memoryForm.elements.mode.value === "existing";
+  const mode = memoryForm.elements.mode.value;
+  const editing = mode === "edit";
+  const existing = mode !== "new";
   const messageWall = !existing && memoryCategory.value === MESSAGE_WALL;
+  const editedMemory = editing ? selectedMemory() : null;
+  newFields.hidden = existing;
+  existingFields.hidden = !existing;
+  memoryDetailsFields.hidden = !editedMemory;
+  memoryPhotos.hidden = editing;
   wheelPicker.disabled = locked;
   const wheelLocked = locked || !Array.isArray(content?.[selectedWheel]);
   for (const field of wheelOptionForm.elements) {
@@ -157,11 +171,10 @@ function syncControls() {
     if (field instanceof HTMLFieldSetElement) {
       continue;
     }
-    const hiddenField = (existing && newFields.contains(field)) || (!existing && existingFields.contains(field));
-    field.disabled = locked || hiddenField || (pendingPublication !== null && field !== saveMemory);
+    const hiddenField = field.closest("[hidden]") !== null;
+    const noExistingMemory = field.name === "mode" && field.value !== "new" && !content?.memories.length;
+    field.disabled = locked || hiddenField || noExistingMemory || (pendingPublication !== null && field !== saveMemory);
   }
-  const existingOption = memoryForm.querySelector('[value="existing"]');
-  existingOption.disabled ||= !content?.memories.length;
   const editingCoverLocked = locked || pendingPublication !== null;
   for (const input of existingCoverList.querySelectorAll("input")) {
     input.disabled = editingCoverLocked;
@@ -170,13 +183,14 @@ function syncControls() {
   saveExistingCover.disabled = editingCoverLocked || !selectedExistingCoverId || selectedExistingCoverId === selectedMemory()?.coverPhotoId;
   logout.disabled = saving;
   retryContent.disabled = saving || readingContent;
-  newFields.hidden = existing;
-  existingFields.hidden = !existing;
   memoryChoice.required = existing;
   memoryStoryNote.textContent = messageWall ? "无照片时必填" : "选填";
   photoHelp.textContent = messageWall ? "照片选填，可一次选择多张。" : "可一次选择多张照片，网页会自动压缩。";
-  const action = existing ? "发布照片" : messageWall ? "发布留言" : "发布回忆";
+  const action = editing ? "保存修改" : existing ? "发布照片" : messageWall ? "发布留言" : "发布回忆";
   saveMemory.textContent = pendingPublication ? "重试发布" : action;
+  if (editing && !Object.keys(memoryDetailsChanges(editedMemory)).length) {
+    saveMemory.disabled = true;
+  }
   const mapsLocked = visitMapEditor?.setLocked(locked || Boolean(pendingVisitSave));
   const visitCount = (pendingVisitSave?.changes ?? visitMapEditor?.changes())?.length ?? 0;
   saveVisited.disabled = locked || !visitCount || (!pendingVisitSave && mapsLocked);
@@ -250,7 +264,8 @@ function renderContent() {
     memoryForm.elements.mode.value = "new";
   }
   renderExistingCover();
-  visitMapEditor?.receive(content.visited);
+  renderMemoryDetails();
+  visitMapEditor?.receive(content);
 }
 
 async function refreshContent() {
@@ -576,6 +591,10 @@ async function publishMemory(event) {
   if (editorLocked()) {
     return;
   }
+  if (memoryForm.elements.mode.value === "edit") {
+    await updateMemoryDetails();
+    return;
+  }
   const fields = new FormData(memoryForm);
   const details = pendingPublication ?? (fields.get("mode") === "existing"
     ? { entryId: fields.get("entryId") }
@@ -729,7 +748,62 @@ async function updateExistingCover(event) {
 function updateMemoryDestination() {
   setStatus(memoryStatus, "");
   renderExistingCover();
+  renderMemoryDetails();
   syncControls();
+}
+
+function renderMemoryDetails() {
+  if (memoryForm.elements.mode.value !== "edit") {
+    return;
+  }
+  const memory = selectedMemory();
+  const draft = memoryDetailsDrafts.get(memory?.id);
+  for (const [key, field] of Object.entries(memoryDetailInputs)) {
+    field.value = draft?.[key] ?? memory?.[key] ?? "";
+  }
+}
+
+function memoryDetailsChanges(memory) {
+  const draft = memoryDetailsDrafts.get(memory?.id);
+  const changes = {};
+  for (const [key, value] of Object.entries(draft ?? {})) {
+    if (value.trim() !== (memory[key] ?? "").trim()) {
+      changes[key] = value.trim();
+    }
+  }
+  return changes;
+}
+
+async function updateMemoryDetails() {
+  const memory = selectedMemory();
+  if (!memory || pendingPublication) {
+    return;
+  }
+  const changes = memoryDetailsChanges(memory);
+  if (!Object.keys(changes).length) {
+    return;
+  }
+  const payload = { entryId: memory.id, ...changes };
+  saving = true;
+  syncControls();
+  setStatus(memoryStatus, "正在提交回忆修改…");
+  try {
+    const result = await save("/api/memories/update", payload, `metadata:${JSON.stringify(payload)}`);
+    Object.assign(memory, changes);
+    memoryDetailsDrafts.delete(memory.id);
+    renderContent();
+    showCommit(
+      memoryStatus,
+      result,
+      result.changed ? "已提交修改。公开相册将在部署后更新。" : "回忆资料已是最新。"
+    );
+    await refreshContent();
+  } catch (error) {
+    showRequestError(memoryStatus, error);
+  } finally {
+    saving = false;
+    syncControls();
+  }
 }
 
 async function publishVisited() {
@@ -789,6 +863,23 @@ memoryForm.querySelectorAll('input[name="mode"]').forEach((radio) => {
 });
 memoryChoice.addEventListener("change", updateMemoryDestination);
 memoryCategory.addEventListener("change", updateMemoryDestination);
+for (const [key, field] of Object.entries(memoryDetailInputs)) {
+  field.addEventListener("input", () => {
+    const memory = selectedMemory();
+    if (!memory || editorLocked()) {
+      return;
+    }
+    const draft = memoryDetailsDrafts.get(memory.id) ?? {};
+    if (field.value.trim() === (memory[key] ?? "").trim()) {
+      delete draft[key];
+    } else {
+      draft[key] = field.value;
+    }
+    memoryDetailsDrafts.set(memory.id, draft);
+    setStatus(memoryStatus, "");
+    syncControls();
+  });
+}
 photoInput.addEventListener("change", selectPhotos);
 queueCoverPicker.querySelector('input[value=""]').addEventListener("change", () => {
   queuedCoverId = "";

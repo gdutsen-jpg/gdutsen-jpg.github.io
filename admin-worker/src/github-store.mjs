@@ -6,7 +6,13 @@ const MAX_PHOTO_BYTES = 1024 * 1024;
 const CATEGORIES = new Set(['日常', '约会', '旅行', '纪念日', '心动', '留言墙']);
 const SHA = /^[a-f0-9]{40}$/;
 const PHOTO_PATH = /^assets\/photos\/[a-f0-9]{64}\.(jpg|png|webp|gif|avif)$/;
-const REGION_FORMATS = { world: /^[A-Z]{3}$/, china: /^CN-[A-Z]{2}$/ };
+const REGION_FORMATS = {
+  world: /^[A-Z]{3}$/,
+  china: /^CN-[A-Z]{2}$/,
+  guangdong: /^CN-GD-\d{6}$/,
+  shenzhen: /^CN-SZ-\d{6}$/,
+};
+const REGION_MAPS = Object.keys(REGION_FORMATS);
 const WHEELS = {
   activities: { label: '活动名称', commitName: 'activity' },
   cuisines: { label: '菜系名称', commitName: 'cuisine' },
@@ -200,6 +206,19 @@ function visitedList(visited, map) {
   return Array.isArray(visited?.[map]) ? visited[map] : [];
 }
 
+function changedVisitList(previous, edits, preference) {
+  const ids = new Set(previous);
+  let changed = false;
+  for (const [id, visited] of edits) {
+    const included = visited === preference;
+    if (included === ids.has(id)) continue;
+    if (included) ids.add(id);
+    else ids.delete(id);
+    changed = true;
+  }
+  return changed ? [...ids] : null;
+}
+
 function regionSet(ids) {
   if (ids instanceof Set) return ids;
   return Array.isArray(ids) ? new Set(ids) : null;
@@ -225,7 +244,8 @@ export function createGitHubStore({ token, repository, branch = 'main', fetcher 
   }
   const repoUrl = `https://api.github.com/repos/${repository}`;
   const branchPath = `heads/${branch.split('/').map(encodeURIComponent).join('/')}`;
-  const regions = { world: regionSet(regionIds?.world), china: regionSet(regionIds?.china) };
+  const regions = Object.fromEntries(REGION_MAPS.map((map) => [map, regionSet(regionIds?.[map])]));
+  const maxVisitChanges = Object.values(regions).reduce((total, ids) => total + (ids?.size ?? 0), 0);
   const wheelFallback = {
     cuisines: wheelList(wheelDefaults?.cuisines) ? wheelDefaults.cuisines : [],
   };
@@ -316,17 +336,19 @@ export function createGitHubStore({ token, repository, branch = 'main', fetcher 
       readFile(ALBUM_PATH, head),
       readFile(CONTENT_PATH, head),
     ]);
-    const { activities, cuisines = wheelFallback.cuisines,
-      visited: configuredVisits } = parseContent(contentSource);
-    const filterVisits = (map) => [...new Set(visitedList(configuredVisits, map))].filter((id) =>
-      typeof id === 'string' && REGION_FORMATS[map].test(id) && (!regions[map] || regions[map].has(id)));
-    const visited = { world: filterVisits('world'), china: filterVisits('china') };
+    const { activities, cuisines = wheelFallback.cuisines, visited, unvisited } = parseContent(contentSource);
+    const visitSummary = (configured) => Object.fromEntries(REGION_MAPS.map((map) => [map,
+      [...new Set(visitedList(configured, map))].filter((id) => typeof id === 'string' &&
+        REGION_FORMATS[map].test(id) && (!regions[map] || regions[map].has(id))),
+    ]));
     const { entries } = parseAlbum(albumSource);
     const rawRoot = `https://raw.githubusercontent.com/${repository.split('/').map(encodeURIComponent).join('/')}/${head}`;
     const memories = entries.map((entry) => ({
       id: entry.id,
       title: entry.title,
+      location: typeof entry.location === 'string' ? entry.location : '',
       date: entry.date,
+      category: entry.category,
       photoCount: entry.photos.length,
       coverPhotoId: explicitCoverId(entry),
       photos: entry.photos.map(({ id, name, file }) => ({
@@ -336,7 +358,7 @@ export function createGitHubStore({ token, repository, branch = 'main', fetcher 
       })),
     }));
     memories.sort((left, right) => right.date.localeCompare(left.date));
-    return { activities, cuisines, memories, visited };
+    return { activities, cuisines, memories, visited: visitSummary(visited), unvisited: visitSummary(unvisited) };
   }
 
   async function changeWheelOptions(input) {
@@ -371,43 +393,44 @@ export function createGitHubStore({ token, repository, branch = 'main', fetcher 
   async function updateVisited(input) {
     const { operationId: operationInput, changes } = inputRecord(input);
     const operationId = operationKey(operationInput);
-    if (!regions.world?.size || !regions.china?.size) throw error(503, '地图地区数据尚未配置。');
-    if (!Array.isArray(changes) || changes.length > regions.world.size + regions.china.size) {
+    if (!maxVisitChanges) throw error(503, '地图地区数据尚未配置。');
+    if (!Array.isArray(changes) || changes.length > maxVisitChanges) {
       throw error(422, '请提交有效的地图修改。');
     }
-    const requested = { world: new Map(), china: new Map() };
+    const requested = new Map();
     for (const rawChange of changes) {
       const { map, id, visited } = inputRecord(rawChange);
-      if ((map !== 'world' && map !== 'china') || typeof id !== 'string' || !REGION_FORMATS[map].test(id) ||
-          !regions[map].has(id) || typeof visited !== 'boolean') {
+      if (typeof map !== 'string' || !Object.hasOwn(REGION_FORMATS, map) || typeof id !== 'string' ||
+          !REGION_FORMATS[map].test(id) || (typeof visited !== 'boolean' && visited !== null)) {
         throw error(422, '地图或地区编号无效。');
       }
-      const edits = requested[map];
+      if (!regions[map]?.size) throw error(503, '地图地区数据尚未配置。');
+      if (!regions[map].has(id)) throw error(422, '地图或地区编号无效。');
+      if (!requested.has(map)) requested.set(map, new Map());
+      const edits = requested.get(map);
       if (edits.has(id) && edits.get(id) !== visited) throw error(422, '同一个地区存在互相冲突的修改。');
       edits.set(id, visited);
     }
 
     return writeFiles(async (head) => {
       const content = parseContent(await readFile(CONTENT_PATH, head));
-      const previous = record(content.visited) ? content.visited : {};
-      const next = { world: [], china: [], ...previous };
       let changed = false;
-      for (const [map, edits] of Object.entries(requested)) {
-        const ids = new Set(visitedList(previous, map));
-        let mapChanged = false;
-        for (const [id, visited] of edits) {
-          if (visited === ids.has(id)) continue;
-          if (visited) ids.add(id);
-          else ids.delete(id);
-          mapChanged = true;
+      for (const [field, preference] of [['visited', true], ['unvisited', false]]) {
+        const previous = record(content[field]) ? content[field] : {};
+        const next = { ...previous };
+        let listChanged = false;
+        for (const [map, edits] of requested) {
+          const ids = changedVisitList(visitedList(previous, map), edits, preference);
+          if (ids === null) continue;
+          next[map] = ids;
+          listChanged = true;
         }
-        if (mapChanged) {
-          next[map] = [...ids];
+        if (listChanged) {
+          content[field] = next;
           changed = true;
         }
       }
       if (!changed) return [];
-      content.visited = next;
       return [siteContentChange(content)];
     }, `Update visited regions from album admin\n\nOperation: ${operationId}`);
   }
@@ -548,6 +571,26 @@ export function createGitHubStore({ token, repository, branch = 'main', fetcher 
     }, `Change memory cover from album admin\n\nOperation: ${operationId}`);
   }
 
+  async function updateMemory(input) {
+    const { operationId: operationInput, entryId: entryInput, title, location } = inputRecord(input);
+    const operationId = operationKey(operationInput);
+    const entryId = identifier(entryInput, '回忆编号');
+    const details = {};
+    if (title !== undefined) details.title = inputText(title, { label: '回忆标题', max: 100 });
+    if (location !== undefined) details.location = inputText(location, { label: '地点', max: 150 });
+    const changes = Object.entries(details);
+    if (!changes.length) throw error(422, '请填写要修改的回忆信息。');
+
+    return writeFiles(async (head) => {
+      const album = parseAlbum(await readFile(ALBUM_PATH, head));
+      const entry = album.entries.find((item) => item.id === entryId);
+      if (!entry) throw error(404, '找不到这条回忆，请刷新后重试。');
+      if (changes.every(([field, value]) => (entry[field] ?? '') === value)) return [];
+      Object.assign(entry, details);
+      return [albumChange(album, entry, operationId)];
+    }, `Edit memory details from album admin\n\nOperation: ${operationId}`);
+  }
+
   return { getContent, changeWheelOptions, addActivity, removeActivity, updateVisited,
-    stageMemoryPhoto, addMemoryPhotoBatch, addMemoryPhotos, setMemoryCover };
+    stageMemoryPhoto, addMemoryPhotoBatch, addMemoryPhotos, updateMemory, setMemoryCover };
 }
