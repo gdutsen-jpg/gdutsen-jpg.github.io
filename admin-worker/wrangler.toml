@@ -16,3 +16,12 @@ GITHUB_OWNER_ID = "360918283"
 GITHUB_BRANCH = "main"
 ALBUM_URL = "http://www.wzqls.online/"
 ADMIN_ORIGIN = "https://gomoku-album-admin.gomoku-admin-sync-29856e6495364ba9b60860d816411c48.workers.dev"
+VISIT_ORIGINS = "http://www.wzqls.online,https://www.wzqls.online,https://gdutsen-jpg.github.io"
+
+[[durable_objects.bindings]]
+name = "VISITS"
+class_name = "VisitCounter"
+
+[[migrations]]
+tag = "visit-counter-v1"
+new_sqlite_classes = ["VisitCounter"]

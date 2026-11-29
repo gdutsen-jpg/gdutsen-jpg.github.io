@@ -1,5 +1,8 @@
 import { createGitHubStore } from './github-store.mjs';
 import { regionIds } from './region-ids.mjs';
+import { handleVisit } from './visits.mjs';
+
+export { VisitCounter } from './visits.mjs';
 
 const SESSION_COOKIE = '__Host-gomoku-session';
 const OAUTH_COOKIE = '__Host-gomoku-oauth';
@@ -258,6 +261,7 @@ export function createAdminWorker({ fetcher = fetch, makeStore = createGitHubSto
     const url = new URL(request.url);
     const { pathname } = url;
     const method = request.method;
+    if (pathname === '/api/visits') return handleVisit(request, env);
     const ready = isReady(env, url);
 
     if (method === 'GET' && pathname === '/auth/login') {
