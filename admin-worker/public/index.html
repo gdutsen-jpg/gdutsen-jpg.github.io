@@ -12,7 +12,7 @@
   <script src="/regional-map-data.js?v=20261129-map-location" defer></script>
   <script src="/visited-places.js?v=20261129-map-location" defer></script>
   <script src="/admin-maps.js?v=20261129-map-location" defer></script>
-  <script src="/admin.js?v=20261129-edit-memory-content" defer></script>
+  <script src="/admin.js?v=20261129-visit-ip-lookup" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -227,6 +227,20 @@
           <p class="status" id="visited-status" role="status" hidden></p>
         </div>
         <p class="field-help"><a href="/map-sources.txt?v=20261129-map-location" target="_blank" rel="noopener noreferrer">地图数据来源</a></p>
+      </section>
+
+      <section class="editor-section" aria-labelledby="visit-lookup-heading">
+        <div class="section-heading">
+          <h2 id="visit-lookup-heading">访问记录</h2>
+        </div>
+        <form id="visit-lookup-form" autocomplete="off">
+          <label for="visit-lookup-ip">IP 地址</label>
+          <div class="form-line">
+            <input id="visit-lookup-ip" type="text" maxlength="45" placeholder="IPv4 或 IPv6" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+            <button id="visit-lookup-submit" class="button primary" type="submit">查询</button>
+          </div>
+          <p id="visit-lookup-status" class="status" role="status" hidden></p>
+        </form>
       </section>
     </div>
   </main>

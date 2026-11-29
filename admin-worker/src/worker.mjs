@@ -1,6 +1,6 @@
 import { createGitHubStore } from './github-store.mjs';
 import { regionIds } from './region-ids.mjs';
-import { handleVisit } from './visits.mjs';
+import { handleVisit, handleVisitLookup } from './visits.mjs';
 
 export { VisitCounter } from './visits.mjs';
 
@@ -283,6 +283,10 @@ export function createAdminWorker({ fetcher = fetch, makeStore = createGitHubSto
         return json({ ready, user: authorized ? { login: session.login } : null, albumUrl: env.ALBUM_URL });
       }
       if (!authorized) return json({ error: 'Sign in with GitHub to continue.' }, 401);
+      if (pathname === '/api/visits/lookup') {
+        if (method !== 'POST') return new Response(null, { status: 405, headers: { Allow: 'POST' } });
+        return handleVisitLookup(await readJson(request), env);
+      }
       const store = makeStore({ token: session.token, repository: env.GITHUB_REPOSITORY, branch: env.GITHUB_BRANCH, fetcher, regionIds, wheelDefaults });
       if (method === 'GET' && pathname === '/api/content') return json(await store.getContent());
       if (method === 'POST' && pathname === '/api/activities') return json(await store.addActivity(await readJson(request)));

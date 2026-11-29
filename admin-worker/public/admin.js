@@ -69,6 +69,10 @@ const visitedSection = document.getElementById("visited-section");
 const saveVisited = document.getElementById("save-visited");
 const visitedDraft = document.getElementById("visited-draft");
 const visitedStatus = document.getElementById("visited-status");
+const visitLookupForm = document.getElementById("visit-lookup-form");
+const visitLookupIp = document.getElementById("visit-lookup-ip");
+const visitLookupSubmit = document.getElementById("visit-lookup-submit");
+const visitLookupStatus = document.getElementById("visit-lookup-status");
 const pendingOperations = new Map();
 const stagedPhotos = [];
 const wheelDrafts = new Map();
@@ -873,6 +877,41 @@ async function publishVisited() {
   }
 }
 
+async function lookupVisitCount(event) {
+  event.preventDefault();
+  if (editor.hidden || visitLookupSubmit.disabled) {
+    return;
+  }
+  const ip = visitLookupIp.value.trim();
+  if (!ip) {
+    setStatus(visitLookupStatus, "请输入 IP 地址。", { error: true });
+    visitLookupIp.focus();
+    return;
+  }
+
+  visitLookupIp.disabled = true;
+  visitLookupSubmit.disabled = true;
+  setStatus(visitLookupStatus, "正在查询访问记录…");
+  try {
+    const { visits } = await post("/api/visits/lookup", { ip });
+    if (!Number.isSafeInteger(visits) || visits < 0) {
+      throw new Error("Invalid visit count");
+    }
+    const count = new Intl.NumberFormat("zh-CN").format(visits);
+    setStatus(visitLookupStatus, `累计访问 ${count} 次`);
+  } catch (error) {
+    if (error.status === 401) {
+      showRequestError(visitLookupStatus, error);
+    } else {
+      const message = error.status === 422 ? "请输入有效的 IPv4 或 IPv6 地址。" : "暂时无法查询访问记录，请稍后重试。";
+      setStatus(visitLookupStatus, message, { error: true });
+    }
+  } finally {
+    visitLookupIp.disabled = false;
+    visitLookupSubmit.disabled = false;
+  }
+}
+
 logout.addEventListener("click", async () => {
   logout.disabled = true;
   try {
@@ -880,6 +919,8 @@ logout.addEventListener("click", async () => {
     if (!response.ok) {
       throw new Error("退出登录失败，请稍后重试。");
     }
+    visitLookupForm.reset();
+    setStatus(visitLookupStatus, "");
     location.reload();
   } catch {
     logout.disabled = false;
@@ -921,6 +962,8 @@ queueCoverPicker.querySelector('input[value=""]').addEventListener("change", () 
 toggleExistingCover.addEventListener("click", changeExistingCoverVisibility);
 existingCoverForm.addEventListener("submit", updateExistingCover);
 saveVisited.addEventListener("click", publishVisited);
+visitLookupForm.addEventListener("submit", lookupVisitCount);
+visitLookupIp.addEventListener("input", () => setStatus(visitLookupStatus, ""));
 syncControls();
 showAuthFeedback();
 checkSession();

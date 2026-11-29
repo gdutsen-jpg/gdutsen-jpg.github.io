@@ -2,7 +2,8 @@ const encoder = new TextEncoder();
 const unavailable = { error: 'Visit statistics are temporarily unavailable.' };
 
 function normalizedIp(value) {
-  const address = value?.trim();
+  if (typeof value !== 'string') return null;
+  const address = value.trim();
   if (!address || address.length > 45 || !/^[0-9a-f:.]+$/i.test(address)) return null;
   if (address.includes(':')) {
     try {
@@ -22,6 +23,20 @@ async function visitorIdentity(secret, ip) {
   return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, '0')).join('');
 }
 
+function visitSecret(env) {
+  const secret = env.VISIT_KEY ?? env.SESSION_KEY;
+  return typeof secret === 'string' && secret.length >= 32 && env.VISITS ? secret : null;
+}
+
+async function counterData(env, path, secret, ip) {
+  const identity = await visitorIdentity(secret, ip);
+  const response = await env.VISITS.getByName('album').fetch(`https://counter.internal${path}`, {
+    method: 'POST',
+    body: identity,
+  });
+  return response.ok ? response.json() : null;
+}
+
 export async function handleVisit(request, env) {
   const responseHeaders = { 'Cache-Control': 'no-store', Vary: 'Origin' };
   const reply = (body, status = 200, extra = {}) => Response.json(body, {
@@ -36,25 +51,34 @@ export async function handleVisit(request, env) {
   responseHeaders['Access-Control-Allow-Origin'] = origin;
   if (request.method !== 'POST') return reply({ error: 'Use POST for visits.' }, 405, { Allow: 'POST' });
 
-  const secret = env.VISIT_KEY ?? env.SESSION_KEY;
-  if (typeof secret !== 'string' || secret.length < 32 || !env.VISITS) return reply(unavailable, 503);
+  const secret = visitSecret(env);
+  if (!secret) return reply(unavailable, 503);
   const ip = normalizedIp(request.headers.get('CF-Connecting-IP'));
   if (!ip) return reply(unavailable, 400);
 
   try {
-    const identity = await visitorIdentity(secret, ip);
-    const response = await env.VISITS.getByName('album').fetch('https://counter.internal/record', {
-      method: 'POST',
-      body: identity,
-    });
-    if (!response.ok) return reply(unavailable, 503);
-    const stats = await response.json();
+    const stats = await counterData(env, '/record', secret, ip);
     if (!Number.isSafeInteger(stats?.visits) || !Number.isSafeInteger(stats?.uniqueIps) ||
         stats.uniqueIps < 1 || stats.uniqueIps > stats.visits) return reply(unavailable, 503);
     return reply({ visits: stats.visits, uniqueIps: stats.uniqueIps });
   } catch {
     return reply(unavailable, 503);
   }
+}
+
+export async function handleVisitLookup(input, env) {
+  const ip = normalizedIp(input.ip);
+  if (!ip) return Response.json({ error: '请输入有效的 IPv4 或 IPv6 地址。' }, { status: 422 });
+  const secret = visitSecret(env);
+  if (!secret) return Response.json(unavailable, { status: 503 });
+
+  try {
+    const data = await counterData(env, '/lookup', secret, ip);
+    if (Number.isSafeInteger(data?.visits) && data.visits >= 0) return Response.json({ visits: data.visits });
+  } catch {
+    // Keep storage errors and visitor identities out of the response.
+  }
+  return Response.json(unavailable, { status: 503 });
 }
 
 export class VisitCounter {
@@ -75,11 +99,18 @@ export class VisitCounter {
   }
 
   async fetch(request) {
-    if (request.method !== 'POST' || new URL(request.url).pathname !== '/record') return new Response(null, { status: 404 });
+    const { pathname } = new URL(request.url);
+    if (request.method !== 'POST' || (pathname !== '/record' && pathname !== '/lookup')) {
+      return new Response(null, { status: 404 });
+    }
     const visitorId = await request.text();
     if (!/^[a-f0-9]{64}$/.test(visitorId)) return new Response(null, { status: 400 });
 
     const { storage } = this;
+    if (pathname === '/lookup') {
+      const [match] = storage.sql.exec('SELECT visits FROM visitor_ids WHERE id = ?', visitorId).toArray();
+      return Response.json({ visits: match?.visits ?? 0 });
+    }
     const totals = storage.transactionSync(() => {
       const visitor = storage.sql.exec(`
         INSERT INTO visitor_ids (id) VALUES (?)
