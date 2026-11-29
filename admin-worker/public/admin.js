@@ -44,8 +44,10 @@ const existingFields = document.getElementById("existing-fields");
 const memoryDetailsFields = document.getElementById("memory-details-fields");
 const memoryDetailInputs = {
   title: memoryForm.elements.editTitle,
+  category: memoryForm.elements.editCategory,
   location: memoryForm.elements.editLocation
 };
+memoryDetailInputs.category.append(...Array.from(memoryCategory.options, option => option.cloneNode(true)));
 const memoryChoice = document.getElementById("memory-choice");
 const memoryStatus = document.getElementById("memory-status");
 const saveMemory = document.getElementById("save-memory");
@@ -781,6 +783,9 @@ function renderMemoryDetails() {
   for (const [key, field] of Object.entries(memoryDetailInputs)) {
     field.value = draft?.[key] ?? memory?.[key] ?? "";
   }
+  if (memoryDetailInputs.category.selectedIndex === -1) {
+    memoryDetailInputs.category.value = "";
+  }
 }
 
 function memoryDetailsChanges(memory) {
@@ -884,7 +889,7 @@ memoryForm.querySelectorAll('input[name="mode"]').forEach((radio) => {
 memoryChoice.addEventListener("change", updateMemoryDestination);
 memoryCategory.addEventListener("change", updateMemoryDestination);
 for (const [key, field] of Object.entries(memoryDetailInputs)) {
-  field.addEventListener("input", () => {
+  field.addEventListener(key === "category" ? "change" : "input", () => {
     const memory = selectedMemory();
     if (!memory || editorLocked()) {
       return;

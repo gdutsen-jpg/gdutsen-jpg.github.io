@@ -12,7 +12,7 @@
   <script src="/regional-map-data.js?v=20261129-map-location" defer></script>
   <script src="/visited-places.js?v=20261129-map-location" defer></script>
   <script src="/admin-maps.js?v=20261129-map-location" defer></script>
-  <script src="/admin.js?v=20261129-photo-thumbnails" defer></script>
+  <script src="/admin.js?v=20261129-edit-category" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -74,7 +74,7 @@
             <legend class="visually-hidden">选择回忆</legend>
             <label><input type="radio" name="mode" value="new" checked><span>新建回忆</span></label>
             <label><input type="radio" name="mode" value="existing"><span>添加到已有回忆</span></label>
-            <label><input type="radio" name="mode" value="edit"><span>修改标题和地点</span></label>
+            <label><input type="radio" name="mode" value="edit"><span>修改回忆</span></label>
           </fieldset>
           <div class="existing-fields" id="existing-fields" hidden>
             <label for="memory-choice">已有回忆</label>
@@ -82,9 +82,16 @@
               <option value="">选择一条回忆</option>
             </select>
           </div>
-          <div class="field-pair memory-details-fields" id="memory-details-fields" hidden>
+          <div class="new-fields memory-details-fields" id="memory-details-fields" hidden>
             <label>标题 <span class="optional">选填</span><input type="text" name="editTitle" maxlength="100"></label>
-            <label>地点 <span class="optional">选填</span><input type="text" name="editLocation" maxlength="150" placeholder="例如，深圳市南山区"></label>
+            <div class="field-pair">
+              <label>分类
+                <select name="editCategory">
+                  <option value="" disabled>选择分类</option>
+                </select>
+              </label>
+              <label>地点 <span class="optional">选填</span><input type="text" name="editLocation" maxlength="150" placeholder="例如，深圳市南山区"></label>
+            </div>
           </div>
           <div class="new-fields" id="new-fields">
             <div class="field-pair">
