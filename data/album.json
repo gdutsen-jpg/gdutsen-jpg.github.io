@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "albumId": "gomoku-github-pages-shared",
-  "revision": "published-9fb30690-12ca-475c-95bf-c42d2247767a",
+  "revision": "published-ff7744ba-9782-42c8-8623-f1aa623fa146",
   "settings": {
     "nameOne": "森",
     "nameTwo": "芷",
@@ -34,10 +34,10 @@
       "title": "你怎么像光一样啊",
       "story": "“你先挂电话”\n“女人(头油油地摇晃两下，邪魅一笑)，我可能爱上你了”",
       "location": "",
-      "category": "日常",
+      "category": "心动",
       "favorite": false,
       "photos": [],
-      "updatedAt": 1795678463876
+      "updatedAt": 1795923999009
     },
     {
       "id": "published-8726bbb6-e6ce-4393-8818-204cab2a6030",
@@ -73,5 +73,5 @@
       "updatedAt": 1795923689697
     }
   ],
-  "updatedAt": 1795923689697
+  "updatedAt": 1795923999009
 }
