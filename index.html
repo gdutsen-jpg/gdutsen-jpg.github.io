@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="assets/styles/site.css?v=20261130-birthday-switch">
 <link rel="stylesheet" href="assets/styles/wheels.css?v=20261127-two-wheels">
 <link rel="stylesheet" href="assets/styles/daylight-bar.css?v=20261127-daylight-progress">
-<link rel="stylesheet" href="assets/styles/album-games.css?v=20261130-album-notebooks">
+<link rel="stylesheet" href="assets/styles/album-games.css?v=20261130-game-invites">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><defs>
@@ -179,6 +179,17 @@
       <p>One draws a word and the other guesses. Swap roles each round.</p>
       <button type="button" class="btn primary" data-game-create="draw">Start Draw &amp; Guess</button>
     </article>
+    <form class="album-game-choice album-game-join" id="album-game-join-form">
+      <h3>Join a Room</h3>
+      <label for="album-game-join-input">Invitation link or room code</label>
+      <div class="album-game-form-line">
+        <input type="text" id="album-game-join-input" maxlength="800" autocomplete="off" autocapitalize="off"
+          spellcheck="false" aria-describedby="album-game-join-help" required>
+        <button type="submit" class="btn primary" id="album-game-join-submit">Join room</button>
+      </div>
+      <p id="album-game-join-help" lang="zh-Hans">邀请链接打不开时，可以把房间码粘贴到这里加入。</p>
+      <p id="album-game-join-status" role="status" hidden></p>
+    </form>
   </div>
   <p class="album-game-error" id="album-game-message" role="status" hidden></p>
   <div class="album-game-room" id="album-game-room" hidden>
@@ -193,7 +204,12 @@
       <label for="album-game-link">Invitation link</label>
       <div class="album-game-form-line">
         <input type="text" id="album-game-link" readonly>
-        <button type="button" class="btn" id="album-game-copy">Copy link</button>
+        <button type="button" class="btn" id="album-game-copy">Copy invite link</button>
+      </div>
+      <label for="album-game-code">Room code</label>
+      <div class="album-game-form-line">
+        <input type="text" id="album-game-code" readonly>
+        <button type="button" class="btn" id="album-game-copy-code">Copy code</button>
       </div>
     </div>
     <div class="album-game-board" id="album-gomoku-board" role="group" aria-label="15 by 15 Gomoku board" hidden></div>
@@ -274,5 +290,5 @@
 <script src="assets/scripts/visited-places.js?v=20261129-plog-maps" defer></script>
 <script src="assets/scripts/travel-maps.js?v=20261129-plog-maps" defer></script>
 <script src="assets/scripts/visit-count.js?v=20261129-visit-count" defer></script>
-<script src="assets/scripts/album-games.js?v=20261130-album-notebooks" defer></script>
+<script src="assets/scripts/album-games.js?v=20261130-game-invites" defer></script>
 </body></html>

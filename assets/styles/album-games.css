@@ -38,6 +38,15 @@
 
 .album-game-choice button { justify-self: start; }
 
+.album-game-join { grid-column: 1 / -1; }
+
+.album-game-join label { font-size: .9em; }
+
+#album-game-join-status {
+  color: var(--game-accent);
+  overflow-wrap: anywhere;
+}
+
 #album-game-message {
   margin: 8px 0;
   color: var(--game-accent);
@@ -63,6 +72,8 @@
   width: 100%;
   gap: 4px;
 }
+
+.album-game-invite label:not(:first-child) { margin-top: 6px; }
 
 .album-game-form-line {
   display: flex;

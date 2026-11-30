@@ -12,13 +12,19 @@
   const secretPattern = /^[0-9a-f]{48}$/;
 
   const entrance = byId('album-game-start');
+  const joinForm = byId('album-game-join-form');
+  const joinInput = byId('album-game-join-input');
+  const joinSubmit = byId('album-game-join-submit');
+  const joinStatus = byId('album-game-join-status');
   const message = byId('album-game-message');
   const roomPanel = byId('album-game-room');
   const roomTitle = byId('album-game-name');
   const note = byId('album-game-status');
   const invitePanel = byId('album-game-invite');
   const inviteLink = byId('album-game-link');
+  const inviteCode = byId('album-game-code');
   const copy = byId('album-game-copy');
+  const copyCode = byId('album-game-copy-code');
   const board = byId('album-gomoku-board');
   const drawing = byId('album-draw-game');
   const word = byId('album-draw-word');
@@ -29,6 +35,7 @@
   const guesses = byId('album-draw-guesses');
   const next = byId('album-game-next');
   const startButtons = Array.from(root.querySelectorAll('[data-game-create]'));
+  const startLabels = startButtons.map(button => button.textContent);
   const drawButtons = Array.from(drawTools.querySelectorAll('button'));
   const canvasContext = canvas.getContext('2d');
   const points = [];
@@ -36,7 +43,7 @@
   const center = 112;
   let room;
   let state;
-  let starting = false;
+  let starting;
   let busy = false;
   let timer;
   let pollSession;
@@ -49,6 +56,11 @@
   function setMessage(text = '') {
     message.hidden = !text;
     message.textContent = text;
+  }
+
+  function setJoinStatus(text = '') {
+    joinStatus.hidden = !text;
+    joinStatus.textContent = text;
   }
 
   function stored(key) {
@@ -70,6 +82,8 @@
 
   if (!publishedOrigins.has(location.origin)) {
     startButtons.forEach(button => { button.disabled = true; });
+    joinSubmit.disabled = true;
+    joinInput.disabled = true;
     setMessage('Online rooms are available on the published album.');
     return;
   }
@@ -79,32 +93,53 @@
   }
 
   async function send(operation, payload) {
-    const result = await fetch(apiOrigin + '/api/games/' + operation, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
-      body: JSON.stringify(payload),
-      credentials: 'omit',
-      cache: 'no-store',
-      signal: AbortSignal.timeout(12_000),
-    });
-    const packet = await result.json();
-    if (!result.ok) {
-      const error = new Error(packet.error || 'The game room is unavailable.');
-      error.status = result.status;
-      throw error;
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 12_000);
+    try {
+      const result = await fetch(apiOrigin + '/api/games/' + operation, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+        body: JSON.stringify(payload),
+        credentials: 'omit',
+        cache: 'no-store',
+        signal: controller.signal,
+      });
+      const packet = await result.json().catch(() => null);
+      if (!result.ok) {
+        const error = new Error(packet?.error || 'The game room is unavailable.');
+        error.status = result.status;
+        throw error;
+      }
+      if (!packet) throw new Error('Invalid game server response.');
+      return packet;
+    } finally {
+      clearTimeout(timeout);
     }
-    return packet;
+  }
+
+  function roomCode(link) {
+    return link.room + '.' + link.invite;
   }
 
   function inviteURL() {
-    const url = new URL(location.href);
-    url.hash = 'games=' + room.room + '.' + room.invite;
+    const url = new URL(location.pathname, location.origin);
+    url.hash = 'games=' + roomCode(room);
     return url.toString();
   }
 
-  function invitation() {
-    const match = /^#games=([0-9a-f]{24})\.([0-9a-f]{48})$/.exec(location.hash);
-    return match ? { room: match[1], invite: match[2] } : null;
+  function invitation(text = location.hash) {
+    const pattern = /^(?:#?games=)?([0-9a-f]{24})\.([0-9a-f]{48})$/i;
+    const value = text.trim();
+    let match = pattern.exec(value);
+    if (!match) {
+      try {
+        const url = new URL(value);
+        if (url.protocol === 'http:' || url.protocol === 'https:') match = pattern.exec(url.hash);
+      } catch {
+        return null;
+      }
+    }
+    return match ? { room: match[1].toLowerCase(), invite: match[2].toLowerCase() } : null;
   }
 
   function handleError(error) {
@@ -127,6 +162,7 @@
     if (invitation()) history.replaceState(null, '', '#album-games');
     render();
     setMessage();
+    setJoinStatus();
   }
 
   function schedulePoll() {
@@ -182,7 +218,7 @@
 
   async function create(game) {
     if (starting) return;
-    starting = true;
+    starting = game;
     setMessage('Creating room…');
     render();
     try {
@@ -190,9 +226,9 @@
       setRoom({ room: id, token, invite }, initial, false);
       setMessage();
     } catch (error) {
-      setMessage(error.status ? error.message : 'Could not create a room. Please try again.');
+      setMessage(error.status ? error.message : 'Could not connect to the game server. Tap Start again to retry.');
     } finally {
-      starting = false;
+      starting = null;
       render();
     }
   }
@@ -202,14 +238,18 @@
     if (room?.room === link.room) {
       history.replaceState(null, '', '#album-games');
       root.scrollIntoView({ block: 'start' });
+      setMessage('This is your current room. Share its link or code with your partner.');
       return;
     }
     const previous = stored(pendingKey);
     const token = previous?.room === link.room && secretPattern.test(previous.token)
       ? previous.token
       : randomSecret();
-    starting = true;
+    starting = 'join';
     remember(pendingKey, { room: link.room, token });
+    joinInput.value = roomCode(link);
+    joinInput.removeAttribute('aria-invalid');
+    setJoinStatus('Joining…');
     setMessage('Joining your partner’s room…');
     root.scrollIntoView({ block: 'start' });
     render();
@@ -218,14 +258,16 @@
       remember(pendingKey, null);
       setRoom({ room: link.room, token }, initial, true);
       setMessage();
+      setJoinStatus();
+      joinInput.value = '';
     } catch (error) {
-      if (error.status) {
-        remember(pendingKey, null);
-        history.replaceState(null, '', '#album-games');
-      }
-      setMessage(error.status ? error.message : 'Could not join. Reload this invitation to retry.');
+      const retry = !error.status || error.status >= 500 || [408, 425, 429].includes(error.status);
+      if (!retry) remember(pendingKey, null);
+      const message = retry ? 'Could not join right now. Tap Join room to retry.' : error.message;
+      setMessage(message);
+      setJoinStatus(message);
     } finally {
-      starting = false;
+      starting = null;
       render();
     }
   }
@@ -358,7 +400,13 @@
   }
 
   function render() {
-    startButtons.forEach(button => { button.disabled = starting; });
+    startButtons.forEach((button, index) => {
+      button.disabled = Boolean(starting);
+      button.textContent = starting === button.dataset.gameCreate ? 'Creating room…' : startLabels[index];
+    });
+    joinSubmit.disabled = Boolean(starting);
+    joinSubmit.textContent = starting === 'join' ? 'Joining…' : 'Join room';
+    joinInput.disabled = Boolean(starting);
     entrance.hidden = Boolean(room && state);
     roomPanel.hidden = !room || !state;
     if (!room || !state) return;
@@ -369,6 +417,8 @@
     if (!invitePanel.hidden) {
       const url = inviteURL();
       if (inviteLink.value !== url) inviteLink.value = url;
+      const code = roomCode(room);
+      if (inviteCode.value !== code) inviteCode.value = code;
     }
     board.hidden = state.game !== 'gomoku';
     drawing.hidden = state.game !== 'draw';
@@ -401,17 +451,42 @@
   startButtons.forEach(button => {
     button.addEventListener('click', () => create(button.dataset.gameCreate));
   });
-  byId('album-game-leave').addEventListener('click', leave);
-  copy.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(inviteLink.value);
-      setMessage('Invitation link copied.');
-    } catch {
-      inviteLink.focus();
-      inviteLink.select();
-      setMessage('Invitation link selected. Copy it to invite your partner.');
+  joinForm.addEventListener('submit', event => {
+    event.preventDefault();
+    const link = invitation(joinInput.value);
+    if (link) {
+      openInvitation(link);
+    } else {
+      setJoinStatus('Enter the complete invitation link or ask your partner to copy the room code.');
+      joinInput.setAttribute('aria-invalid', 'true');
+      joinInput.focus();
     }
   });
+  joinInput.addEventListener('input', () => {
+    joinInput.removeAttribute('aria-invalid');
+    setJoinStatus();
+  });
+  byId('album-game-leave').addEventListener('click', leave);
+
+  async function copyValue(input, label) {
+    if (navigator.clipboard?.writeText) {
+      try {
+        await navigator.clipboard.writeText(input.value);
+        setMessage(label + ' copied.');
+        return;
+      } catch {
+        // Use the selected field when the browser denies clipboard access.
+      }
+    }
+    input.focus();
+    input.select();
+    let copied = false;
+    try { copied = document.execCommand('copy'); } catch { /* Selection remains available. */ }
+    setMessage(copied ? label + ' copied.' : label + ' selected. Copy it to invite your partner.');
+  }
+
+  copy.addEventListener('click', () => copyValue(inviteLink, 'Invitation link'));
+  copyCode.addEventListener('click', () => copyValue(inviteCode, 'Room code'));
 
   root.querySelectorAll('[data-game-action]').forEach(button => {
     button.addEventListener('click', () => action(button.dataset.gameAction));
@@ -493,7 +568,10 @@
   if (previousRoom && roomPattern.test(previousRoom.room) && secretPattern.test(previousRoom.token) &&
       (!link || link.room === previousRoom.room)) {
     room = previousRoom;
-    if (link) history.replaceState(null, '', '#album-games');
+    if (link) {
+      history.replaceState(null, '', '#album-games');
+      setMessage('This is your current room. Share its link or code with your partner.');
+    }
     refresh();
   } else if (link) {
     openInvitation(link);
