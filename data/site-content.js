@@ -15,7 +15,8 @@ globalThis.GomokuPublishedContent = {
     "台球",
     "下棋",
     "滑雪",
-    "地心公园"
+    "地心公园",
+    "cooking!!"
   ],
   "visited": {
     "world": [],
