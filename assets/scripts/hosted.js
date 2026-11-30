@@ -7,7 +7,7 @@
     'assets/scripts/core.js?v=20261127-message-wall',
     'data/notebook.js?v=20261130-album-notebooks',
     'assets/scripts/notebook.js?v=20261130-album-notebooks',
-    'assets/scripts/birthday.js?v=20261130-album-notebooks',
+    'assets/scripts/birthday.js?v=20261130-birthday-switch',
     appScript,
     'assets/scripts/daylight-theme.js?v=20261129-daylight-palette',
     'data/site-content.js?v=20261127-meat-types',
@@ -19,7 +19,7 @@
     'assets/scripts/travel-maps.js?v=20261129-plog-maps',
   ];
   const styleFiles = [
-    'assets/styles/site.css?v=20261130-album-notebooks',
+    'assets/styles/site.css?v=20261130-birthday-switch',
     'assets/styles/wheels.css?v=20261127-two-wheels',
     'assets/styles/daylight-bar.css?v=20261127-daylight-progress',
   ];

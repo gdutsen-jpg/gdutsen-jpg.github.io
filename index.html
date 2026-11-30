@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="light">
 <title>寻找我的玫瑰花</title>
 <link rel="icon" type="image/png" sizes="216x216" href="assets/art/botanical-logo.png">
-<link rel="stylesheet" href="assets/styles/site.css?v=20261130-album-notebooks">
+<link rel="stylesheet" href="assets/styles/site.css?v=20261130-birthday-switch">
 <link rel="stylesheet" href="assets/styles/wheels.css?v=20261127-two-wheels">
 <link rel="stylesheet" href="assets/styles/daylight-bar.css?v=20261127-daylight-progress">
 <link rel="stylesheet" href="assets/styles/album-games.css?v=20261130-album-notebooks">
@@ -50,7 +50,12 @@
 <section class="hero" aria-labelledby="hero-title"><div><div class="eyebrow" id="couple-eyebrow" lang="zh-Hans">在森林里</div><h1 id="hero-title" lang="zh-Hans">寻找我的<em>“玫瑰花”</em></h1><p class="hero-description hero-flower-names" id="hero-description" lang="zh-Hans">原来是白芷和琼花</p><div class="birthday-countdown" aria-labelledby="birthday-title">
   <span class="birthday-icon" aria-hidden="true">🎂</span>
   <div>
-    <div class="birthday-title" id="birthday-title">Birthday Countdown</div>
+    <div class="birthday-label-row">
+      <div class="birthday-title" id="birthday-title">Birthday Countdown</div>
+      <button class="birthday-switch" id="birthday-switch" type="button" lang="zh-Hans" aria-label="当前显示女生生日，切换到男生生日">
+        <span id="birthday-person">女生</span><span aria-hidden="true">↔</span>
+      </button>
+    </div>
     <p id="birthday-days" aria-live="polite"></p>
     <time id="birthday-date" datetime="2026-12-17">Dec 17</time>
   </div>
@@ -260,8 +265,8 @@
 <script src="assets/scripts/core.js?v=20261127-message-wall" defer></script>
 <script src="data/notebook.js?v=20261130-album-notebooks" defer></script>
 <script src="assets/scripts/notebook.js?v=20261130-album-notebooks" defer></script>
-<script src="assets/scripts/birthday.js?v=20261130-album-notebooks" defer></script>
-<script src="assets/scripts/hosted.js?v=20261130-album-notebooks" defer></script>
+<script src="assets/scripts/birthday.js?v=20261130-birthday-switch" defer></script>
+<script src="assets/scripts/hosted.js?v=20261130-birthday-switch" defer></script>
 <script src="assets/scripts/daylight-theme.js?v=20261129-daylight-palette" defer></script>
 <script src="data/site-content.js?v=20261127-meat-types" defer></script>
 <script src="assets/scripts/browser-backup.js" defer></script>

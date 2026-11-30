@@ -565,6 +565,32 @@ select {
   color: var(--muted);
 }
 
+.birthday-label-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 9px;
+}
+
+.birthday-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 30px;
+  padding: 3px 7px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--accent-dark);
+  font-size: 12px;
+  line-height: 1.25;
+}
+
+.birthday-switch:hover {
+  border-color: var(--accent-line);
+  background: var(--bg);
+}
+
 .birthday-countdown #birthday-days {
   margin: 1px 0;
   color: var(--accent-dark);

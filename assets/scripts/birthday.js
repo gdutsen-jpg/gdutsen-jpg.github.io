@@ -3,7 +3,15 @@
 
   const countdown = document.getElementById('birthday-days');
   const dateLabel = document.getElementById('birthday-date');
-  if (!countdown || !dateLabel) return;
+  const switchButton = document.getElementById('birthday-switch');
+  const personLabel = document.getElementById('birthday-person');
+  if (!countdown || !dateLabel || !switchButton || !personLabel) return;
+
+  const birthdays = [
+    { person: '女生', month: 12, day: 17 },
+    { person: '男生', month: 4, day: 25 },
+  ];
+  let selected = 0;
 
   const localDate = new Intl.DateTimeFormat('en-CA', {
     timeZone: 'Asia/Shanghai', year: 'numeric', month: 'numeric', day: 'numeric',
@@ -18,9 +26,10 @@
 
   function renderBirthday() {
     const { year, month, day } = dateFields(localDate, new Date());
+    const birthday = birthdays[selected];
     const today = Date.UTC(Number(year), Number(month) - 1, Number(day));
-    let target = Date.UTC(Number(year), 11, 17);
-    if (target < today) target = Date.UTC(Number(year) + 1, 11, 17);
+    let target = Date.UTC(Number(year), birthday.month - 1, birthday.day);
+    if (target < today) target = Date.UTC(Number(year) + 1, birthday.month - 1, birthday.day);
 
     const remaining = (target - today) / 86_400_000;
     const date = dateFields(birthdayDate, target);
@@ -30,6 +39,15 @@
     if (dateLabel.textContent !== label) dateLabel.textContent = label;
     dateLabel.dateTime = new Date(target).toISOString().slice(0, 10);
   }
+
+  switchButton.addEventListener('click', () => {
+    selected = 1 - selected;
+    const current = birthdays[selected].person;
+    const other = birthdays[1 - selected].person;
+    personLabel.textContent = current;
+    switchButton.setAttribute('aria-label', '当前显示' + current + '生日，切换到' + other + '生日');
+    renderBirthday();
+  });
 
   renderBirthday();
   setInterval(renderBirthday, 60_000);
