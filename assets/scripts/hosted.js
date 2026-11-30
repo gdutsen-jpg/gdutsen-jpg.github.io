@@ -4,7 +4,7 @@
   const photoFile = /^assets\/photos\/[a-f0-9]{64}\.(jpg|png|webp|gif|avif)$/;
   const scriptFiles = [
     'assets/scripts/core.js?v=20261127-message-wall',
-    'assets/scripts/app.js?v=20261129-photo-previews',
+    'assets/scripts/app.js?v=20261130-photo-count-caption',
     'assets/scripts/daylight-theme.js?v=20261129-daylight-palette',
     'data/site-content.js?v=20261127-meat-types',
     'assets/scripts/browser-backup.js',
@@ -15,7 +15,7 @@
     'assets/scripts/travel-maps.js?v=20261129-plog-maps',
   ];
   const styleFiles = [
-    'assets/styles/site.css?v=20261129-daylight-palette',
+    'assets/styles/site.css?v=20261130-photo-count-caption',
     'assets/styles/wheels.css?v=20261127-two-wheels',
     'assets/styles/daylight-bar.css?v=20261127-daylight-progress',
   ];

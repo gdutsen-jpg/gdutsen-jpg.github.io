@@ -166,13 +166,16 @@ function renderRecords() {
       const illustrated = firstMeetingCover && entry.id === coverEntryId && !entry.coverPhotoId;
       const artwork = illustrated ? firstMeetingCover : null;
       const title = h(memoryTitle(entry));
-      const extraPhotos = entry.photos.length - 1;
+      const photoCount = entry.photos.length;
+      const photoCountLabel = categoryLanguage === 'zh' ? `${photoCount} 张照片` : countLabel(photoCount, 'photo');
       return `<article class="wall-card">
         <button class="photo-button" data-action="photo" data-id="${h(entry.id)}" data-index="${index}" aria-label="View ${title}, photo ${index + 1}">
           ${photoThumbnail(entry.photos[index], memoryTitle(entry), artwork)}
-          ${extraPhotos ? `<span class="photo-more">+${extraPhotos}</span>` : ''}
         </button>
-        <div class="wall-caption">${title}</div>
+        <div class="wall-caption">
+          <span class="wall-title">${title}</span>
+          ${photoCount > 1 ? `<span class="wall-photo-count">${photoCountLabel}</span>` : ''}
+        </div>
         <p class="wall-date">${readableDate(entry.date)} · ${h(categoryLabel(entry.category))}</p>
       </article>`;
     });
