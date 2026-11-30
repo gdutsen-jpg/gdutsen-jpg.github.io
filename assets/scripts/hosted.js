@@ -7,7 +7,7 @@
     'assets/scripts/core.js?v=20261127-message-wall',
     'data/notebook.js?v=20261130-album-notebooks',
     'assets/scripts/notebook.js?v=20261130-album-notebooks',
-    'assets/scripts/birthday.js?v=20261130-birthday-switch',
+    'assets/scripts/birthday.js?v=20261130-birthday-switch-label',
     appScript,
     'assets/scripts/daylight-theme.js?v=20261129-daylight-palette',
     'data/site-content.js?v=20261127-meat-types',

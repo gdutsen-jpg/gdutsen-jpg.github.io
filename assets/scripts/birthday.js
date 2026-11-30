@@ -4,12 +4,11 @@
   const countdown = document.getElementById('birthday-days');
   const dateLabel = document.getElementById('birthday-date');
   const switchButton = document.getElementById('birthday-switch');
-  const personLabel = document.getElementById('birthday-person');
-  if (!countdown || !dateLabel || !switchButton || !personLabel) return;
+  if (!countdown || !dateLabel || !switchButton) return;
 
   const birthdays = [
-    { person: '女生', month: 12, day: 17 },
-    { person: '男生', month: 4, day: 25 },
+    { month: 12, day: 17 },
+    { month: 4, day: 25 },
   ];
   let selected = 0;
 
@@ -42,10 +41,6 @@
 
   switchButton.addEventListener('click', () => {
     selected = 1 - selected;
-    const current = birthdays[selected].person;
-    const other = birthdays[1 - selected].person;
-    personLabel.textContent = current;
-    switchButton.setAttribute('aria-label', '当前显示' + current + '生日，切换到' + other + '生日');
     renderBirthday();
   });
 
