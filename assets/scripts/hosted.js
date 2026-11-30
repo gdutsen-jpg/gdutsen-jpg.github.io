@@ -2,9 +2,13 @@
   'use strict';
 
   const photoFile = /^assets\/photos\/[a-f0-9]{64}\.(jpg|png|webp|gif|avif)$/;
+  const appScript = 'assets/scripts/app.js?v=20261130-album-notebooks';
   const scriptFiles = [
     'assets/scripts/core.js?v=20261127-message-wall',
-    'assets/scripts/app.js?v=20261130-photo-count-caption',
+    'data/notebook.js?v=20261130-album-notebooks',
+    'assets/scripts/notebook.js?v=20261130-album-notebooks',
+    'assets/scripts/birthday.js?v=20261130-album-notebooks',
+    appScript,
     'assets/scripts/daylight-theme.js?v=20261129-daylight-palette',
     'data/site-content.js?v=20261127-meat-types',
     'assets/scripts/browser-backup.js',
@@ -15,7 +19,7 @@
     'assets/scripts/travel-maps.js?v=20261129-plog-maps',
   ];
   const styleFiles = [
-    'assets/styles/site.css?v=20261130-photo-count-caption',
+    'assets/styles/site.css?v=20261130-album-notebooks',
     'assets/styles/wheels.css?v=20261127-two-wheels',
     'assets/styles/daylight-bar.css?v=20261127-daylight-progress',
   ];
@@ -75,6 +79,8 @@
     const copy = new DOMParser().parseFromString(pageTemplate, 'text/html');
     copy.getElementById('visitor-stats-trigger')?.remove();
     copy.getElementById('visitor-stats-dialog')?.remove();
+    copy.getElementById('album-games')?.remove();
+    copy.querySelector('link[href^="assets/styles/album-games.css"]')?.remove();
     const cover = copy.getElementById('first-meeting-cover').content.querySelector('img');
     const images = [...copy.querySelectorAll('img[src]'), cover];
     const icon = copy.querySelector('link[rel="icon"]');
@@ -123,7 +129,7 @@
   function loadApp() {
     return new Promise((resolve, reject) => {
       const script = document.createElement('script');
-      script.src = scriptFiles[1];
+      script.src = appScript;
       script.onload = resolve;
       script.onerror = () => reject(new Error('Could not load the album script.'));
       document.body.append(script);

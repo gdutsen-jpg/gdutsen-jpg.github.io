@@ -18,14 +18,17 @@ let lightboxPhotos = [], lightboxIndex = 0, toastTimer;
 // Keep the original category keys so existing records and backups stay compatible.
 const categoryLabels = Object.freeze({
   '全部': 'All', '日常': 'Daily', '约会': 'Dates', '旅行': 'Trips',
-  '纪念日': 'Anniversaries', '心动': 'Little Sparks', '留言墙': 'Message Wall', '收藏': 'Favorites'
+  '纪念日': 'Anniversaries', '心动': 'Little Sparks', '留言墙': 'Our Notes', '收藏': 'Favorites'
 });
 const categoryLanguageKey = 'our-days-category-language';
 let categoryLanguage = 'en';
 try {
   if (localStorage.getItem(categoryLanguageKey) === 'zh') categoryLanguage = 'zh';
 } catch { /* This preference also works without browser storage. */ }
-const categoryLabel = key => categoryLanguage === 'zh' ? key : (categoryLabels[key] || key);
+function categoryLabel(key) {
+  if (categoryLanguage === 'zh') return key === '留言墙' ? '共同笔记' : key;
+  return categoryLabels[key] || key;
+}
 const countLabel = (count, singular, plural = singular + 's') => `${count} ${count === 1 ? singular : plural}`;
 
 function toast(message, error = false) {
@@ -77,6 +80,7 @@ function closeDialog(id) {
 }
 function renderCategoryControls() {
   const isChinese = categoryLanguage === 'zh';
+  globalThis.GomokuNotebookView?.setLanguage(categoryLanguage);
   $('category-language-toggle').setAttribute('aria-pressed', String(isChinese));
   document.querySelectorAll('[data-filter]').forEach(button => {
     const key = button.dataset.filter;
@@ -142,10 +146,11 @@ function filteredEntries() {
 }
 function renderRecords() {
   const entries = filteredEntries();
+  const isNotes = filter === '留言墙';
+  globalThis.GomokuNotebookView?.showNotes(isNotes, query);
   if (!entries.length) {
-    if (filter === '留言墙' && !query.trim()) {
-      const message = categoryLanguage === 'zh' ? '还没有留言。' : 'No messages yet.';
-      $('records').innerHTML = `<div class="empty">${icon('book')}<h3>${message}</h3></div>`;
+    if (isNotes) {
+      $('records').replaceChildren();
       return;
     }
     const emptyAll = !state.entries.length;

@@ -7,9 +7,10 @@
 <meta name="color-scheme" content="light">
 <title>寻找我的玫瑰花</title>
 <link rel="icon" type="image/png" sizes="216x216" href="assets/art/botanical-logo.png">
-<link rel="stylesheet" href="assets/styles/site.css?v=20261130-photo-count-caption">
+<link rel="stylesheet" href="assets/styles/site.css?v=20261130-album-notebooks">
 <link rel="stylesheet" href="assets/styles/wheels.css?v=20261127-two-wheels">
 <link rel="stylesheet" href="assets/styles/daylight-bar.css?v=20261127-daylight-progress">
+<link rel="stylesheet" href="assets/styles/album-games.css?v=20261130-album-notebooks">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><defs>
@@ -46,7 +47,15 @@
     <div class="daylight-ticks" aria-hidden="true"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
   </div>
 </section>
-<section class="hero" aria-labelledby="hero-title"><div><div class="eyebrow" id="couple-eyebrow" lang="zh-Hans">在森林里</div><h1 id="hero-title" lang="zh-Hans">寻找我的<em>“玫瑰花”</em></h1><p class="hero-description hero-flower-names" id="hero-description" lang="zh-Hans">原来是白芷和琼花</p><div class="hero-actions"><button class="btn primary" id="browse-button">Browse our story</button></div></div>
+<section class="hero" aria-labelledby="hero-title"><div><div class="eyebrow" id="couple-eyebrow" lang="zh-Hans">在森林里</div><h1 id="hero-title" lang="zh-Hans">寻找我的<em>“玫瑰花”</em></h1><p class="hero-description hero-flower-names" id="hero-description" lang="zh-Hans">原来是白芷和琼花</p><div class="birthday-countdown" aria-labelledby="birthday-title">
+  <span class="birthday-icon" aria-hidden="true">🎂</span>
+  <div>
+    <div class="birthday-title" id="birthday-title">Birthday Countdown</div>
+    <p id="birthday-days" aria-live="polite"></p>
+    <time id="birthday-date" datetime="2026-12-17">Dec 17</time>
+  </div>
+</div>
+<div class="hero-actions"><button class="btn primary" id="browse-button">Browse our story</button></div></div>
 <figure class="hero-illustration">
 <div class="hero-art botanical-art" aria-hidden="true"><img src="assets/art/hero-botanical.webp" alt="" width="1536" height="1024" decoding="async" fetchpriority="high"></div>
 </figure></section>
@@ -64,7 +73,12 @@
     </div>
     <div class="tabs" role="tablist" aria-label="View memories"><button class="tab active" id="wall-tab" role="tab" aria-selected="true" aria-controls="records"><svg class="icon"><use href="#i-grid"/></svg>Photo wall</button><button class="tab" id="timeline-tab" role="tab" aria-selected="false" aria-controls="records"><svg class="icon"><use href="#i-list"/></svg>Timeline</button></div>
   </div>
-<div class="toolbar"><div class="filters" role="group" aria-label="Filter memories by category"><button class="chip active" data-filter="全部" aria-pressed="true">All</button><button class="chip" data-filter="日常" aria-pressed="false">Daily</button><button class="chip" data-filter="约会" aria-pressed="false">Dates</button><button class="chip" data-filter="旅行" aria-pressed="false">Trips</button><button class="chip" data-filter="纪念日" aria-pressed="false">Anniversaries</button><button class="chip" data-filter="心动" aria-pressed="false">Little Sparks</button><button class="chip" data-filter="留言墙" aria-pressed="false">Message Wall</button><button class="chip" data-filter="收藏" aria-pressed="false">♡ Favorites</button><button class="category-language" id="category-language-toggle" type="button" aria-pressed="false" aria-label="Show categories in Chinese"><span class="category-language-zh" lang="zh-Hans" aria-hidden="true">中</span><span class="category-language-divider" aria-hidden="true"> / </span><span class="category-language-en" lang="en" aria-hidden="true">EN</span></button></div><div class="tools"><label class="search-box"><svg class="icon"><use href="#i-search"/></svg><input type="search" id="search" placeholder="Find a memory…" aria-label="Search titles, stories, and places"></label><select id="sort-order" aria-label="Sort by date"><option value="desc">Newest first</option><option value="asc">Oldest first</option></select></div></div>
+<div class="toolbar"><div class="filters" role="group" aria-label="Filter memories by category"><button class="chip active" data-filter="全部" aria-pressed="true">All</button><button class="chip" data-filter="日常" aria-pressed="false">Daily</button><button class="chip" data-filter="约会" aria-pressed="false">Dates</button><button class="chip" data-filter="旅行" aria-pressed="false">Trips</button><button class="chip" data-filter="纪念日" aria-pressed="false">Anniversaries</button><button class="chip" data-filter="心动" aria-pressed="false">Little Sparks</button><button class="chip" data-filter="留言墙" aria-pressed="false">Our Notes</button><button class="chip" data-filter="收藏" aria-pressed="false">♡ Favorites</button><button class="category-language" id="category-language-toggle" type="button" aria-pressed="false" aria-label="Show categories in Chinese"><span class="category-language-zh" lang="zh-Hans" aria-hidden="true">中</span><span class="category-language-divider" aria-hidden="true"> / </span><span class="category-language-en" lang="en" aria-hidden="true">EN</span></button></div><div class="tools"><label class="search-box"><svg class="icon"><use href="#i-search"/></svg><input type="search" id="search" placeholder="Find a memory…" aria-label="Search titles, stories, and places"></label><select id="sort-order" aria-label="Sort by date"><option value="desc">Newest first</option><option value="asc">Oldest first</option></select></div></div>
+<section class="notebook" id="our-notes" data-notebook="notes" aria-labelledby="notebook-notes-title" hidden>
+  <h3 id="notebook-notes-title" data-notebook-title>Our Notes</h3>
+  <div class="notebook-types" role="group" aria-labelledby="notebook-notes-title" data-notebook-types></div>
+  <div class="notebook-entries" data-notebook-entries></div>
+</section>
 <div id="records" class="content" role="tabpanel" aria-labelledby="wall-tab"><div class="empty"><svg class="icon"><use href="#i-photo"/></svg><h3>No memories yet.</h3></div></div></section>
 <section class="album-module" aria-labelledby="wheels-title">
   <h2 id="wheels-title">Spin the Wheel</h2>
@@ -138,6 +152,66 @@
     </section>
   </div>
   <p class="travel-source">Map data · <a href="https://www.naturalearthdata.com/">Natural Earth</a> · <a href="https://www.shengshixian.com/pages/d35ae5/">CTAmap</a> (Cheng, Xiao, Wang and Hu, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, simplified)</p>
+<section class="notebook notebook-by-maps" id="travel-notebook" data-notebook="travel" aria-labelledby="notebook-travel-title">
+  <h2 id="notebook-travel-title" data-notebook-title>Travel Notebook</h2>
+  <div class="notebook-types" role="group" aria-labelledby="notebook-travel-title" data-notebook-types></div>
+  <div class="notebook-entries" data-notebook-entries></div>
+</section>
+</section>
+<section class="album-module notebook" id="home-ideas" data-notebook="home" aria-labelledby="notebook-home-title">
+  <h2 id="notebook-home-title" data-notebook-title>Home Ideas</h2>
+  <div class="notebook-types" role="group" aria-labelledby="notebook-home-title" data-notebook-types></div>
+  <div class="notebook-entries" data-notebook-entries></div>
+</section>
+<section class="album-module album-games" id="album-games" aria-labelledby="album-games-title">
+  <h2 id="album-games-title">Play Together</h2>
+  <div class="album-game-start" id="album-game-start">
+    <article class="album-game-choice">
+      <h3>Gomoku</h3>
+      <p>Take turns placing stones. Five in a row wins.</p>
+      <button type="button" class="btn primary" data-game-create="gomoku">Start Gomoku</button>
+    </article>
+    <article class="album-game-choice">
+      <h3>Draw &amp; Guess</h3>
+      <p>One draws a word and the other guesses. Swap roles each round.</p>
+      <button type="button" class="btn primary" data-game-create="draw">Start Draw &amp; Guess</button>
+    </article>
+  </div>
+  <p class="album-game-error" id="album-game-message" role="status" hidden></p>
+  <div class="album-game-room" id="album-game-room" hidden>
+    <div class="album-game-room-header">
+      <div>
+        <h3 id="album-game-name"></h3>
+        <p id="album-game-status" role="status"></p>
+      </div>
+      <button type="button" class="btn ghost" id="album-game-leave">Leave room</button>
+    </div>
+    <div class="album-game-invite" id="album-game-invite" hidden>
+      <label for="album-game-link">Invitation link</label>
+      <div class="album-game-form-line">
+        <input type="text" id="album-game-link" readonly>
+        <button type="button" class="btn" id="album-game-copy">Copy link</button>
+      </div>
+    </div>
+    <div class="album-game-board" id="album-gomoku-board" role="group" aria-label="15 by 15 Gomoku board" hidden></div>
+    <div class="album-draw-game" id="album-draw-game" hidden>
+      <p id="album-draw-word" class="album-draw-word" hidden></p>
+      <canvas id="album-draw-canvas" width="900" height="600" aria-label="Shared drawing canvas"></canvas>
+      <div class="album-draw-tools" id="album-draw-tools" hidden>
+        <button type="button" class="btn" data-game-action="clear">Clear canvas</button>
+        <button type="button" class="btn ghost" data-game-action="skip">Skip word</button>
+      </div>
+      <form id="album-draw-form" hidden>
+        <label for="album-draw-guess">Your guess</label>
+        <div class="album-game-form-line">
+          <input type="text" id="album-draw-guess" maxlength="48" autocomplete="off" required>
+          <button type="submit" class="btn primary">Guess</button>
+        </div>
+      </form>
+      <ol class="album-draw-guesses" id="album-draw-guesses" aria-label="Recent guesses" hidden></ol>
+    </div>
+    <button type="button" class="btn primary" id="album-game-next" data-game-action="next" hidden>Next round</button>
+  </div>
 </section>
 </main><footer class="footer"><span lang="zh-Hans">「满地月光，可是月亮只有一个」 <span aria-hidden="true">♡</span></span><span class="save-status" id="save-status"><svg class="icon"><use href="#i-check"/></svg><span>Published archive</span></span><button id="visitor-stats-trigger" type="button" aria-haspopup="dialog" aria-controls="visitor-stats-dialog" hidden>Visitor Stats</button><span class="footer-right"><button id="help-button">Help & saving</button></span></footer></div>
 <dialog id="visitor-stats-dialog" aria-labelledby="visitor-stats-title">
@@ -184,7 +258,10 @@
 <template id="first-meeting-cover"><img src="assets/art/first-meeting-cover.webp" alt="" width="720" height="720"></template>
 <template id="embedded-font-license"><pre></pre></template>
 <script src="assets/scripts/core.js?v=20261127-message-wall" defer></script>
-<script src="assets/scripts/hosted.js?v=20261130-photo-count-caption" defer></script>
+<script src="data/notebook.js?v=20261130-album-notebooks" defer></script>
+<script src="assets/scripts/notebook.js?v=20261130-album-notebooks" defer></script>
+<script src="assets/scripts/birthday.js?v=20261130-album-notebooks" defer></script>
+<script src="assets/scripts/hosted.js?v=20261130-album-notebooks" defer></script>
 <script src="assets/scripts/daylight-theme.js?v=20261129-daylight-palette" defer></script>
 <script src="data/site-content.js?v=20261127-meat-types" defer></script>
 <script src="assets/scripts/browser-backup.js" defer></script>
@@ -194,4 +271,5 @@
 <script src="assets/scripts/visited-places.js?v=20261129-plog-maps" defer></script>
 <script src="assets/scripts/travel-maps.js?v=20261129-plog-maps" defer></script>
 <script src="assets/scripts/visit-count.js?v=20261129-visit-count" defer></script>
+<script src="assets/scripts/album-games.js?v=20261130-album-notebooks" defer></script>
 </body></html>
