@@ -1,6 +1,13 @@
 const ALBUM_PATH = 'data/album.json';
 const CONTENT_PATH = 'data/site-content.js';
 const CONTENT_ASSIGNMENT = 'globalThis.GomokuPublishedContent';
+const NOTEBOOK_PATH = 'data/notebook.js';
+const NOTEBOOK_ASSIGNMENT = 'globalThis.GomokuNotebook';
+const NOTEBOOK_TYPES = {
+  notes: new Set(['chat', 'idea', 'decision']),
+  travel: new Set(['wishlist', 'visited', 'travel-guide', 'food-guide']),
+  home: new Set(['living', 'kitchen', 'bedroom', 'other']),
+};
 const MAX_ENTRIES = 5000;
 const MAX_PHOTO_BYTES = 1024 * 1024;
 const MAX_THUMBNAIL_BYTES = 128 * 1024;
@@ -236,6 +243,42 @@ function siteContentChange(content) {
   return gitBlob(CONTENT_PATH, { content: source });
 }
 
+function parseNotebook(source) {
+  if (source === null) return { entries: [] };
+  const message = 'GitHub 上的手帐数据格式有误。';
+  const match = /^\s*globalThis\.GomokuNotebook\s*=\s*(\{[\s\S]*\})\s*;\s*$/.exec(source);
+  if (!match) throw error(502, message);
+  let notebook;
+  try {
+    notebook = JSON.parse(match[1]);
+  } catch {
+    throw error(502, message);
+  }
+  if (!record(notebook) || !Array.isArray(notebook.entries) || !notebook.entries.every((entry) =>
+    record(entry) && typeof entry.id === 'string')) throw error(502, message);
+  return notebook;
+}
+
+function notebookChange(notebook) {
+  const source = `${NOTEBOOK_ASSIGNMENT} = ${JSON.stringify(notebook, null, 2)};\n`;
+  return gitBlob(NOTEBOOK_PATH, { content: source });
+}
+
+function notebookLink(value) {
+  const link = inputText(value, { label: '链接', max: 2048 });
+  if (!link) return '';
+  const message = '请输入有效的 HTTP 或 HTTPS 链接。';
+  if (!/^https?:\/\//i.test(link) || /[\u0000-\u001f\u007f]/.test(link)) throw error(422, message);
+  let address;
+  try {
+    address = new URL(link);
+  } catch {
+    throw error(422, message);
+  }
+  if (!address.hostname || address.username || address.password || address.href.length > 2048) throw error(422, message);
+  return address.href;
+}
+
 function visitedList(visited, map) {
   return Array.isArray(visited?.[map]) ? visited[map] : [];
 }
@@ -284,7 +327,7 @@ export function createGitHubStore({ token, repository, branch = 'main', fetcher 
     cuisines: wheelList(wheelDefaults?.cuisines) ? wheelDefaults.cuisines : [],
   };
 
-  async function request(path, { method = 'GET', body, raw = false, conflict = false } = {}) {
+  async function request(path, { method = 'GET', body, raw = false, conflict = false, allowMissing = false } = {}) {
     const headers = {
       Accept: raw ? RAW_MEDIA_TYPE : 'application/vnd.github+json',
       Authorization: `Bearer ${token}`,
@@ -306,6 +349,7 @@ export function createGitHubStore({ token, repository, branch = 'main', fetcher 
     }
     if (!response.ok) {
       await response.body?.cancel().catch(() => {});
+      if (allowMissing && response.status === 404) return null;
       if (conflict && (response.status === 409 || response.status === 422)) return null;
       if (response.status === 429 || response.headers.get('X-RateLimit-Remaining') === '0' ||
           response.headers.has('Retry-After')) {
@@ -330,6 +374,10 @@ export function createGitHubStore({ token, repository, branch = 'main', fetcher 
 
   async function readFile(path, head) {
     return request(`/contents/${path}?ref=${head}`, { raw: true });
+  }
+
+  async function readNotebook(head) {
+    return parseNotebook(await request(`/contents/${NOTEBOOK_PATH}?ref=${head}`, { raw: true, allowMissing: true }));
   }
 
   async function writeFiles(fileChanges, message) {
@@ -668,6 +716,73 @@ export function createGitHubStore({ token, repository, branch = 'main', fetcher 
     }, `Edit memory details from album admin\n\nOperation: ${operationId}`);
   }
 
+  async function getNotebook() {
+    const { entries } = await readNotebook(await readHead());
+    return { entries };
+  }
+
+  async function saveNotebookEntry(input) {
+    const { operationId: operationInput, entryId: entryInput, section, type, title, body, place, link } = inputRecord(input);
+    const operationId = operationKey(operationInput);
+    if (typeof section !== 'string' || !Object.hasOwn(NOTEBOOK_TYPES, section) || !NOTEBOOK_TYPES[section].has(type)) {
+      throw error(422, '请选择手帐中有效的分类。');
+    }
+    const editing = entryInput !== undefined;
+    const entryId = editing ? identifier(entryInput, '笔记编号') : `notebook-${operationId}`;
+    const details = {
+      section,
+      type,
+      title: inputText(title, { label: '标题', max: 100 }),
+      body: inputText(body, { label: '正文', max: 10000, trim: false }),
+    };
+    if (place !== undefined) details.place = inputText(place, { label: '地点', max: 150 });
+    if (link !== undefined) details.link = notebookLink(link);
+
+    const result = await writeFiles(async (head) => {
+      const notebook = await readNotebook(head);
+      const entry = notebook.entries.find((item) => item.id === entryId);
+      if (editing && !entry) throw error(404, '找不到这条笔记，请刷新后重试。');
+      if (!editing && entry) return [];
+
+      const finalPlace = details.place ?? entry?.place ?? '';
+      const finalLink = details.link ?? entry?.link ?? '';
+      if (!details.title && !details.body.trim() && !finalPlace && !finalLink) {
+        throw error(422, '请至少填写标题、正文、地点或链接。');
+      }
+      if (entry && Object.entries(details).every(([field, value]) => (entry[field] ?? '') === value)) return [];
+      const now = Math.max(Date.now(), timestamp(entry?.updatedAt) ? entry.updatedAt + 1 : 0);
+      if (entry) {
+        Object.assign(entry, details, { updatedAt: now });
+      } else {
+        notebook.entries.push({
+          id: entryId,
+          ...details,
+          place: finalPlace,
+          link: finalLink,
+          createdAt: now,
+          updatedAt: now,
+        });
+      }
+      return [notebookChange(notebook)];
+    }, `${editing ? 'Edit' : 'Add'} notebook entry from album admin\n\nOperation: ${operationId}`);
+    return { ...result, entryId };
+  }
+
+  async function removeNotebookEntry(input) {
+    const { operationId: operationInput, entryId: entryInput } = inputRecord(input);
+    const operationId = operationKey(operationInput);
+    const entryId = identifier(entryInput, '笔记编号');
+    const result = await writeFiles(async (head) => {
+      const notebook = await readNotebook(head);
+      const index = notebook.entries.findIndex((entry) => entry.id === entryId);
+      if (index < 0) return [];
+      notebook.entries.splice(index, 1);
+      return [notebookChange(notebook)];
+    }, `Remove notebook entry from album admin\n\nOperation: ${operationId}`);
+    return { ...result, entryId };
+  }
+
   return { getContent, changeWheelOptions, addActivity, removeActivity, updateVisited,
-    stageMemoryPhoto, addMemoryPhotoBatch, addMemoryPhotos, updateMemory, setMemoryCover };
+    stageMemoryPhoto, addMemoryPhotoBatch, addMemoryPhotos, updateMemory, setMemoryCover,
+    getNotebook, saveNotebookEntry, removeNotebookEntry };
 }

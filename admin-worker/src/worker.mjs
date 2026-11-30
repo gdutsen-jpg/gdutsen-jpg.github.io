@@ -1,8 +1,10 @@
 import { createGitHubStore } from './github-store.mjs';
 import { regionIds } from './region-ids.mjs';
 import { handleVisit, handleVisitLookup } from './visits.mjs';
+import { handleGame } from './games.mjs';
 
 export { VisitCounter } from './visits.mjs';
+export { GameRoom } from './games.mjs';
 
 const SESSION_COOKIE = '__Host-gomoku-session';
 const OAUTH_COOKIE = '__Host-gomoku-oauth';
@@ -262,6 +264,7 @@ export function createAdminWorker({ fetcher = fetch, makeStore = createGitHubSto
     const { pathname } = url;
     const method = request.method;
     if (pathname === '/api/visits') return handleVisit(request, env);
+    if (pathname.startsWith('/api/games/')) return handleGame(request, env);
     const ready = isReady(env, url);
 
     if (method === 'GET' && pathname === '/auth/login') {
@@ -288,6 +291,9 @@ export function createAdminWorker({ fetcher = fetch, makeStore = createGitHubSto
         return handleVisitLookup(await readJson(request), env);
       }
       const store = makeStore({ token: session.token, repository: env.GITHUB_REPOSITORY, branch: env.GITHUB_BRANCH, fetcher, regionIds, wheelDefaults });
+      if (method === 'GET' && pathname === '/api/notebook') return json(await store.getNotebook());
+      if (method === 'POST' && pathname === '/api/notebook/save') return json(await store.saveNotebookEntry(await readJson(request)));
+      if (method === 'POST' && pathname === '/api/notebook/remove') return json(await store.removeNotebookEntry(await readJson(request)));
       if (method === 'GET' && pathname === '/api/content') return json(await store.getContent());
       if (method === 'POST' && pathname === '/api/activities') return json(await store.addActivity(await readJson(request)));
       if (method === 'POST' && pathname === '/api/wheel-options') return json(await store.changeWheelOptions(await readJson(request)));

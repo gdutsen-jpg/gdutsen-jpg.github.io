@@ -6,13 +6,14 @@
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#fbf7f9">
   <title>相册管理 · 寻找我的玫瑰花</title>
-  <link rel="stylesheet" href="/admin.css?v=20261129-map-location">
+  <link rel="stylesheet" href="/admin.css?v=20261130-notebook">
   <link rel="stylesheet" href="/admin-maps.css?v=20261129-map-location">
   <script src="/travel-map-data.js" defer></script>
   <script src="/regional-map-data.js?v=20261129-map-location" defer></script>
   <script src="/visited-places.js?v=20261129-map-location" defer></script>
   <script src="/admin-maps.js?v=20261129-map-location" defer></script>
-  <script src="/admin.js?v=20261129-visit-ip-lookup" defer></script>
+  <script src="/admin-notebook.js?v=20261130-notebook" defer></script>
+  <script src="/admin.js?v=20261130-notebook" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -104,7 +105,7 @@
                   <option value="旅行">旅行</option>
                   <option value="纪念日">纪念日</option>
                   <option value="心动">心动</option>
-                  <option value="留言墙">留言墙</option>
+                  <option value="留言墙">共同笔记</option>
                 </select>
               </label>
             </div>
@@ -142,6 +143,44 @@
               <p class="status" id="existing-cover-status" role="status" hidden></p>
             </div>
           </form>
+        </div>
+      </section>
+
+      <section class="editor-section" id="notebook-section" aria-labelledby="notebook-heading">
+        <div class="section-heading">
+          <h2 id="notebook-heading">记录管理</h2>
+          <p class="field-help">保存后会在公开相册显示。</p>
+        </div>
+        <div class="notebook-editor">
+          <fieldset class="mode-group notebook-picker" id="notebook-picker" disabled>
+            <legend class="visually-hidden">选择记录栏目</legend>
+            <label><input type="radio" name="notebook-section" value="notes" checked><span>共同笔记</span></label>
+            <label><input type="radio" name="notebook-section" value="travel"><span>旅行手账</span></label>
+            <label><input type="radio" name="notebook-section" value="home"><span>装修灵感</span></label>
+          </fieldset>
+          <p class="status" id="notebook-load-status" role="status" hidden></p>
+          <button class="text-button" id="notebook-reload" type="button" hidden>重新读取记录</button>
+          <form id="notebook-form">
+            <h3 id="notebook-form-title">新建记录</h3>
+            <fieldset class="notebook-fields" id="notebook-fields" aria-labelledby="notebook-form-title" disabled>
+              <div class="field-pair">
+                <label>类型<select name="type"></select></label>
+                <label>标题<input type="text" name="title" maxlength="100"></label>
+              </div>
+              <label>正文<textarea name="body" rows="3" maxlength="10000"></textarea></label>
+              <div class="field-pair">
+                <label>地点<input type="text" name="place" maxlength="150"></label>
+                <label>链接<input type="url" name="link" maxlength="2048"></label>
+              </div>
+              <div class="save-line">
+                <button class="button primary" type="submit">保存记录</button>
+                <button class="text-button" id="notebook-cancel" type="button" hidden>取消编辑</button>
+              </div>
+            </fieldset>
+            <p class="status" id="notebook-save-status" role="status" hidden></p>
+          </form>
+          <p class="field-help" id="notebook-empty" hidden>暂无记录。</p>
+          <ul class="notebook-list" id="notebook-list" hidden></ul>
         </div>
       </section>
 
@@ -248,6 +287,16 @@
     <form method="dialog">
       <h2 id="wheel-remove-title">删除选项</h2>
       <p id="wheel-remove-detail"></p>
+      <div class="dialog-actions">
+        <button class="button secondary" type="submit" value="cancel" autofocus>取消</button>
+        <button class="button primary" type="submit" value="remove">确认删除</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog class="confirm-dialog" id="notebook-remove-dialog" aria-labelledby="notebook-remove-heading" aria-describedby="notebook-remove-text">
+    <form method="dialog">
+      <h2 id="notebook-remove-heading">删除记录</h2>
+      <p id="notebook-remove-text"></p>
       <div class="dialog-actions">
         <button class="button secondary" type="submit" value="cancel" autofocus>取消</button>
         <button class="button primary" type="submit" value="remove">确认删除</button>

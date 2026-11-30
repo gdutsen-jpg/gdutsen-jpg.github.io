@@ -93,6 +93,7 @@ const visitMapEditor = globalThis.createGomokuMapEditor?.(visitedSection, () => 
   setStatus(visitedStatus, "");
   syncControls();
 });
+const notebookEditor = globalThis.createGomokuNotebookEditor?.({ request, save, setStatus, showCommit, showRequestError });
 
 class ApiError extends Error {
   constructor(message, status) {
@@ -337,7 +338,7 @@ async function checkSession() {
     account.hidden = false;
     document.getElementById("account-name").textContent = session.user.login;
     setStatus(sessionError, "");
-    await refreshContent();
+    await Promise.all([refreshContent(), notebookEditor?.load()]);
   } catch (error) {
     accessStatus.textContent = error.message;
     retrySession.hidden = false;
