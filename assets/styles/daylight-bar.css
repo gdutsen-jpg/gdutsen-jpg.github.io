@@ -31,8 +31,8 @@
 
 .daylight-progress {
   position: relative;
-  height: .48rem;
-  margin: .23rem .35rem 0;
+  height: .62rem;
+  margin: .16rem .35rem 0;
   border-radius: 999px;
   background-color: var(--soft);
   background-image: var(--daylight-cycle, none);
@@ -44,8 +44,8 @@
   position: absolute;
   top: 50%;
   left: clamp(0%, var(--daylight-position, 0%), 100%);
-  width: .62rem;
-  height: .62rem;
+  width: .72rem;
+  height: .72rem;
   box-sizing: border-box;
   transform: translate(-50%, -50%);
   border: 2px solid var(--paper);
