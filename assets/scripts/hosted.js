@@ -9,10 +9,10 @@
     'assets/scripts/notebook.js?v=20261130-album-notebooks',
     'assets/scripts/birthday.js?v=20261130-birthday-switch-label',
     appScript,
-    'assets/scripts/daylight-theme.js?v=20261129-daylight-palette',
-    'data/site-content.js?v=20261127-meat-types',
+    'assets/scripts/daylight-theme.js?v=20261210-petal-daylight',
+    'data/site-content.js?v=20261211-cafeteria-wheel',
     'assets/scripts/browser-backup.js',
-    'assets/scripts/weekend-wheel.js?v=20261127-two-wheels',
+    'assets/scripts/weekend-wheel.js?v=20261211-cafeteria-wheel',
     'assets/maps/travel-map-data.js',
     'assets/maps/regional-map-data.js?v=20261129-plog-maps',
     'assets/scripts/visited-places.js?v=20261129-plog-maps',
@@ -20,8 +20,8 @@
   ];
   const styleFiles = [
     'assets/styles/site.css?v=20261130-birthday-switch',
-    'assets/styles/wheels.css?v=20261127-two-wheels',
-    'assets/styles/daylight-bar.css?v=20261127-daylight-progress',
+    'assets/styles/wheels.css?v=20261211-cafeteria-wheel',
+    'assets/styles/daylight-bar.css?v=20261210-petal-daylight',
   ];
   const fonts = [
     { file: 'gomoku-pixel.woff2', license: 'OFL.txt' },

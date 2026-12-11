@@ -41,6 +41,11 @@
         '烧烤烤肉', '海鲜', '小吃简餐', '自助餐', '日式料理', '韩式料理', '东南亚菜', '西餐',
       ],
     },
+    cafeterias: {
+      name: 'Campus cafeteria wheel',
+      empty: 'No cafeterias yet.',
+      fallback: [],
+    },
   };
 
   function setupWheel(wheel) {

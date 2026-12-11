@@ -42,6 +42,11 @@ globalThis.GomokuPublishedContent = {
     "西餐",
     "潮汕特色"
   ],
+  "cafeterias": [
+    "均园",
+    "柳园",
+    "格物园"
+  ],
   "ingredients": [
     "猪肉",
     "牛肉",

@@ -1,6 +1,6 @@
 .album-wheels {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0 clamp(1.25rem, 4vw, 3rem);
   --wheel-tint: var(--daylight-tint, #e9ddef);
   --wheel-base: #f3eef3;
@@ -43,13 +43,15 @@
   box-shadow: none;
 }
 
-#cuisine-spin:disabled {
+#cuisine-spin:disabled,
+#cafeteria-spin:disabled {
   opacity: .55;
   cursor: not-allowed;
   transform: none;
 }
 
-#cuisine-result {
+#cuisine-result,
+#cafeteria-result {
   width: 100%;
   min-height: 1.5em;
   margin: 12px 0 0;
@@ -65,7 +67,8 @@
 }
 
 @media (max-width: 520px) {
-  .album-wheels #weekend-wheel .weekend-dial {
+  .album-wheels #weekend-wheel .weekend-dial,
+  .album-wheels #cafeteria-wheel .weekend-dial {
     width: min(100%, 210px);
   }
 
@@ -73,7 +76,8 @@
     width: min(100%, 280px);
   }
 
-  #cuisine-spin {
+  #cuisine-spin,
+  #cafeteria-spin {
     max-width: 100%;
     min-height: 35px;
     padding: 6px 9px;
@@ -81,7 +85,8 @@
     white-space: normal;
   }
 
-  #cuisine-result {
+  #cuisine-result,
+  #cafeteria-result {
     margin-top: 7px;
     font-size: 13px;
   }
