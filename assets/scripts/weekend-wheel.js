@@ -48,6 +48,84 @@
     },
   };
 
+  function setupSpinPower(button, meter, spin) {
+    const maxHold = meter.max;
+    let charge;
+
+    function powerAt(time) {
+      return Math.min(1, Math.max(0, (time - charge.startedAt) / maxHold));
+    }
+
+    function update(time) {
+      if (!charge) return;
+      meter.value = powerAt(time) * maxHold;
+      charge.frame = requestAnimationFrame(update);
+    }
+
+    function finish(power) {
+      if (!charge) return;
+      const { frame, timer } = charge;
+      charge = null;
+      cancelAnimationFrame(frame);
+      clearTimeout(timer);
+      meter.value = (power ?? 0) * maxHold;
+      if (power !== null) spin(power);
+    }
+
+    function start(kind, id) {
+      if (charge || button.disabled) return false;
+      meter.value = 0;
+      charge = { kind, id, startedAt: performance.now() };
+      charge.frame = requestAnimationFrame(update);
+      charge.timer = setTimeout(() => finish(1), maxHold);
+      return true;
+    }
+
+    function matches(kind, id) {
+      return charge?.kind === kind && charge.id === id;
+    }
+
+    button.addEventListener('pointerdown', event => {
+      if (event.isPrimary && event.button === 0 && start('pointer', event.pointerId)) {
+        button.setPointerCapture(event.pointerId);
+      }
+    });
+    button.addEventListener('pointerup', event => {
+      if (matches('pointer', event.pointerId)) finish(powerAt(performance.now()));
+    });
+    function cancelPointer(event) {
+      if (matches('pointer', event.pointerId)) finish(null);
+    }
+    button.addEventListener('pointercancel', cancelPointer);
+    button.addEventListener('lostpointercapture', cancelPointer);
+    button.addEventListener('contextmenu', event => {
+      if (charge?.kind === 'pointer') event.preventDefault();
+    });
+
+    const isSpinKey = event => event.key === ' ' || event.key === 'Enter';
+    button.addEventListener('keydown', event => {
+      if (!isSpinKey(event)) return;
+      event.preventDefault();
+      if (!event.repeat) start('key', event.key);
+    });
+    button.addEventListener('keyup', event => {
+      if (!isSpinKey(event)) return;
+      event.preventDefault();
+      if (matches('key', event.key)) finish(powerAt(performance.now()));
+    });
+    button.addEventListener('blur', () => finish(null));
+    window.addEventListener('blur', () => finish(null));
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) finish(null);
+    });
+    button.addEventListener('click', event => {
+      // Assistive technology can send a click without a pointer or held key.
+      if (event.detail !== 0 || charge) return;
+      meter.value = 0;
+      spin(0);
+    });
+  }
+
   function setupWheel(wheel) {
     const kind = wheel.dataset.wheel || 'activities';
     const settings = wheelSettings[kind];
@@ -153,7 +231,7 @@
       result.textContent = `Selected: ${option}`;
     }
 
-    function spinWheel() {
+    function spinWheel(power) {
       if (animation || !sectors.length) return;
       const roll = Math.random();
       const { label, start, end } = sectors.find(sector => roll < sector.end);
@@ -165,10 +243,12 @@
       }
 
       const distance = (destination - rotation + 360) % 360;
+      const turns = power === undefined ? 4 : 2 + Math.round(power * 5);
+      const duration = power === undefined ? 3000 : 1500 + Math.round(power * 2600);
       const currentSpin = disc.animate([
         { transform: `rotate(${rotation}deg)` },
-        { transform: `rotate(${rotation + 4 * 360 + distance}deg)` },
-      ], { duration: 3000, easing: 'cubic-bezier(.16,.72,.18,1)', fill: 'forwards' });
+        { transform: `rotate(${rotation + turns * 360 + distance}deg)` },
+      ], { duration, easing: 'cubic-bezier(.16,.72,.18,1)', fill: 'forwards' });
       animation = currentSpin;
       spin.disabled = true;
       result.textContent = 'Spinning…';
@@ -196,7 +276,9 @@
     }
     spin.disabled = sectors.length === 0;
     result.textContent = sectors.length ? '' : settings.empty;
-    spin.addEventListener('click', spinWheel);
+    const meter = wheel.querySelector('#cafeteria-power');
+    if (meter) setupSpinPower(spin, meter, spinWheel);
+    else spin.addEventListener('click', () => spinWheel());
     drawWheel();
     if (document.fonts) document.fonts.ready.then(drawWheel);
     if (typeof ResizeObserver === 'function') {

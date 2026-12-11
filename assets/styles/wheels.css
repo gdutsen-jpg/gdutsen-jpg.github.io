@@ -43,6 +43,48 @@
   box-shadow: none;
 }
 
+#cafeteria-spin {
+  touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+#cafeteria-power {
+  display: block;
+  width: min(100%, 10rem);
+  height: .55rem;
+  margin: 10px auto 0;
+  overflow: hidden;
+  appearance: none;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--wheel-base);
+  color: var(--accent);
+}
+
+#cafeteria-power::-webkit-progress-bar {
+  border-radius: inherit;
+  background: var(--wheel-base);
+}
+
+#cafeteria-power::-webkit-progress-value {
+  border-radius: inherit;
+  background: var(--accent);
+}
+
+#cafeteria-power::-moz-progress-bar {
+  border-radius: inherit;
+  background: var(--accent);
+}
+
+#cafeteria-power-help {
+  max-width: 15rem;
+  margin: 6px auto 0;
+  color: var(--muted);
+  font-size: .75rem;
+  line-height: 1.4;
+}
+
 #cuisine-spin:disabled,
 #cafeteria-spin:disabled {
   opacity: .55;
@@ -83,6 +125,10 @@
     padding: 6px 9px;
     font-size: 12px;
     white-space: normal;
+  }
+
+  #cafeteria-spin {
+    min-height: 44px;
   }
 
   #cuisine-result,

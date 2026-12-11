@@ -12,7 +12,7 @@
     'assets/scripts/daylight-theme.js?v=20261211-reverse-daylight',
     'data/site-content.js?v=20261211-weighted-cafeteria',
     'assets/scripts/browser-backup.js',
-    'assets/scripts/weekend-wheel.js?v=20261211-weighted-cafeteria',
+    'assets/scripts/weekend-wheel.js?v=20261211-cafeteria-power',
     'assets/maps/travel-map-data.js',
     'assets/maps/regional-map-data.js?v=20261129-plog-maps',
     'assets/scripts/visited-places.js?v=20261129-plog-maps',
@@ -20,7 +20,7 @@
   ];
   const styleFiles = [
     'assets/styles/site.css?v=20261130-birthday-switch',
-    'assets/styles/wheels.css?v=20261211-cafeteria-wheel',
+    'assets/styles/wheels.css?v=20261211-cafeteria-power',
     'assets/styles/daylight-bar.css?v=20261210-petal-daylight',
   ];
   const fonts = [

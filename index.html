@@ -8,7 +8,7 @@
 <title>寻找我的玫瑰花</title>
 <link rel="icon" type="image/png" sizes="216x216" href="assets/art/botanical-logo.png">
 <link rel="stylesheet" href="assets/styles/site.css?v=20261130-birthday-switch">
-<link rel="stylesheet" href="assets/styles/wheels.css?v=20261211-cafeteria-wheel">
+<link rel="stylesheet" href="assets/styles/wheels.css?v=20261211-cafeteria-power">
 <link rel="stylesheet" href="assets/styles/daylight-bar.css?v=20261210-petal-daylight">
 <link rel="stylesheet" href="assets/styles/album-games.css?v=20261130-game-invites">
 </head>
@@ -129,7 +129,9 @@
         <span class="weekend-pointer"></span>
         <span class="weekend-hub"></span>
       </div>
-      <button class="btn primary" id="cafeteria-spin" type="button" aria-label="Spin cafeteria wheel">Spin the wheel</button>
+      <button class="btn primary" id="cafeteria-spin" type="button" aria-label="Spin cafeteria wheel" aria-describedby="cafeteria-power-help">Spin the wheel</button>
+      <progress id="cafeteria-power" max="5000" value="0" aria-label="Spin power"></progress>
+      <p id="cafeteria-power-help">Hold to charge, then release to spin. At 5 seconds, it spins automatically.</p>
       <p id="cafeteria-result" role="status" aria-atomic="true"></p>
     </div>
   </div>
@@ -296,11 +298,11 @@
 <script src="data/notebook.js?v=20261130-album-notebooks" defer></script>
 <script src="assets/scripts/notebook.js?v=20261130-album-notebooks" defer></script>
 <script src="assets/scripts/birthday.js?v=20261130-birthday-switch-label" defer></script>
-<script src="assets/scripts/hosted.js?v=20261211-weighted-cafeteria" defer></script>
+<script src="assets/scripts/hosted.js?v=20261211-cafeteria-power" defer></script>
 <script src="assets/scripts/daylight-theme.js?v=20261211-reverse-daylight" defer></script>
 <script src="data/site-content.js?v=20261211-weighted-cafeteria" defer></script>
 <script src="assets/scripts/browser-backup.js" defer></script>
-<script src="assets/scripts/weekend-wheel.js?v=20261211-weighted-cafeteria" defer></script>
+<script src="assets/scripts/weekend-wheel.js?v=20261211-cafeteria-power" defer></script>
 <script src="assets/maps/travel-map-data.js" defer></script>
 <script src="assets/maps/regional-map-data.js?v=20261129-plog-maps" defer></script>
 <script src="assets/scripts/visited-places.js?v=20261129-plog-maps" defer></script>
