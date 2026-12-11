@@ -43,9 +43,10 @@ globalThis.GomokuPublishedContent = {
     "潮汕特色"
   ],
   "cafeterias": [
-    "均园",
-    "柳园",
-    "格物园"
+    { "label": "均园", "weight": 3 },
+    { "label": "柳园", "weight": 3 },
+    { "label": "格物园", "weight": 3 },
+    { "label": "出去吃", "weight": 1 }
   ],
   "ingredients": [
     "猪肉",

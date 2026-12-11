@@ -58,9 +58,20 @@
 
     const context = disc.getContext('2d');
     const configured = globalThis.GomokuPublishedContent?.[kind];
-    const options = Array.isArray(configured)
-      ? configured.filter(option => typeof option === 'string').map(option => option.trim()).filter(Boolean)
-      : settings.fallback;
+    const entries = (Array.isArray(configured) ? configured : settings.fallback).flatMap(option => {
+      const label = typeof option === 'string' ? option : option?.label;
+      const weight = typeof option === 'string' ? 1 : option?.weight;
+      if (typeof label !== 'string' || !label.trim() || !Number.isSafeInteger(weight) || weight < 1) return [];
+      return [{ label: label.trim(), weight }];
+    });
+    const totalWeight = entries.reduce((sum, entry) => sum + entry.weight, 0);
+    let weightSoFar = 0;
+    // The same boundaries determine the slice sizes, odds, and stopping angle.
+    const sectors = entries.map(({ label, weight }) => {
+      const start = weightSoFar / totalWeight;
+      weightSoFar += weight;
+      return { label, start, end: weightSoFar / totalWeight, chance: weight / totalWeight };
+    });
     let rotation = 0;
     let animation = null;
 
@@ -100,28 +111,27 @@
       context.fillStyle = colors.base;
       context.fill();
 
-      const slice = fullTurn / Math.max(1, options.length);
       const fontSize = Math.max(11, Math.min(17, radius * 0.105));
-      const hasLabelSpace = options.length <= 1 || slice * radius * 0.57 >= fontSize + 2;
 
-      options.forEach((option, index) => {
-        const start = -Math.PI / 2 + slice * index;
+      sectors.forEach((sector, index) => {
+        const start = -Math.PI / 2 + fullTurn * sector.start;
+        const end = -Math.PI / 2 + fullTurn * sector.end;
         context.beginPath();
         context.moveTo(center, center);
-        context.arc(center, center, radius, start, start + slice);
+        context.arc(center, center, radius, start, end);
         context.closePath();
         context.fillStyle = colors.sectors[index % colors.sectors.length];
         context.fill();
 
-        if (options.length > 1) {
+        if (sectors.length > 1) {
           context.lineWidth = 1;
           context.strokeStyle = colors.divider;
           context.stroke();
         }
 
-        if (!hasLabelSpace) return;
+        if (sectors.length > 1 && (end - start) * radius * 0.57 < fontSize + 2) return;
 
-        const mid = start + slice / 2;
+        const mid = (start + end) / 2;
         const upsideDown = Math.cos(mid) < 0;
         context.save();
         context.translate(center, center);
@@ -130,7 +140,7 @@
         context.textAlign = upsideDown ? 'left' : 'right';
         context.textBaseline = 'middle';
         const inset = radius * 0.88 * (upsideDown ? -1 : 1);
-        const label = fitLabel(option, radius * 0.66, fontSize);
+        const label = fitLabel(sector.label, radius * 0.66, fontSize);
         context.fillText(label, inset, 0);
         context.restore();
       });
@@ -144,13 +154,13 @@
     }
 
     function spinWheel() {
-      if (animation || !options.length) return;
-      const index = Math.floor(Math.random() * options.length);
-      const option = options[index];
+      if (animation || !sectors.length) return;
+      const roll = Math.random();
+      const { label, start, end } = sectors.find(sector => roll < sector.end);
       // Bring the selected sector's midpoint to the stationary top pointer.
-      const destination = 360 - (index + 0.5) * (360 / options.length);
+      const destination = 360 - (start + end) * 180;
       if (motionPreference.matches || typeof disc.animate !== 'function') {
-        showSelection(option, destination);
+        showSelection(label, destination);
         return;
       }
 
@@ -166,7 +176,7 @@
       currentSpin.finished.then(() => {
         if (animation !== currentSpin) return;
         animation = null;
-        showSelection(option, destination);
+        showSelection(label, destination);
         currentSpin.cancel();
       }, () => {
         if (animation !== currentSpin) return;
@@ -176,9 +186,16 @@
       });
     }
 
-    if (options.length) disc.setAttribute('aria-label', `${settings.name}: ${options.join(', ')}`);
-    spin.disabled = options.length === 0;
-    result.textContent = options.length ? '' : settings.empty;
+    if (sectors.length) {
+      const hasUnequalOdds = entries.some(entry => entry.weight !== entries[0].weight);
+      const percent = new Intl.NumberFormat('en', { style: 'percent', maximumFractionDigits: 1 });
+      const labels = sectors.map(({ label, chance }) => (
+        hasUnequalOdds ? label + ' (' + percent.format(chance) + ')' : label
+      ));
+      disc.setAttribute('aria-label', settings.name + ': ' + labels.join(', '));
+    }
+    spin.disabled = sectors.length === 0;
+    result.textContent = sectors.length ? '' : settings.empty;
     spin.addEventListener('click', spinWheel);
     drawWheel();
     if (document.fonts) document.fonts.ready.then(drawWheel);
