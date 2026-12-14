@@ -19,7 +19,7 @@
     'assets/scripts/travel-maps.js?v=20261129-plog-maps',
   ];
   const styleFiles = [
-    'assets/styles/site.css?v=20261130-birthday-switch',
+    'assets/styles/site.css?v=20261214-plain-hero',
     'assets/styles/wheels.css?v=20261211-cafeteria-power',
     'assets/styles/daylight-bar.css?v=20261210-petal-daylight',
   ];

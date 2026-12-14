@@ -6,8 +6,7 @@
 <meta name="description" content="An offline scrapbook for two. Keep your relationship timeline, photos, and everyday moments close to your heart.">
 <meta name="color-scheme" content="light">
 <title>寻找我的玫瑰花</title>
-<link rel="icon" type="image/png" sizes="216x216" href="assets/art/botanical-logo.png">
-<link rel="stylesheet" href="assets/styles/site.css?v=20261130-birthday-switch">
+<link rel="stylesheet" href="assets/styles/site.css?v=20261214-plain-hero">
 <link rel="stylesheet" href="assets/styles/wheels.css?v=20261211-cafeteria-power">
 <link rel="stylesheet" href="assets/styles/daylight-bar.css?v=20261210-petal-daylight">
 <link rel="stylesheet" href="assets/styles/album-games.css?v=20261130-game-invites">
@@ -34,7 +33,7 @@
 <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H5v20h14V7ZM14 2v6h5M8 13h8M8 17h5"/></symbol>
 </defs></svg>
 <div class="wrap">
-<header class="topbar"><a class="brand" href="#" aria-labelledby="brand-title"><span class="brand-icon botanical-logo" aria-hidden="true"><img src="assets/art/botanical-logo.png" alt="" width="216" height="216"></span><span><span class="brand-title" id="brand-title" lang="zh-Hans">「金铁若有花语,<span class="brand-title-ending">其意亘古不渝」</span></span></span></a><div class="top-actions"><button class="btn" id="backup-button" aria-label="Save & backup"><svg class="icon"><use href="#i-download"/></svg><span class="label">Save & backup</span></button></div></header>
+<header class="topbar"><a class="brand" href="#" aria-labelledby="brand-title"><span><span class="brand-title" id="brand-title" lang="zh-Hans">「金铁若有花语,<span class="brand-title-ending">其意亘古不渝」</span></span></span></a><div class="top-actions"><button class="btn" id="backup-button" aria-label="Save & backup"><svg class="icon"><use href="#i-download"/></svg><span class="label">Save & backup</span></button></div></header>
 <div id="storage-notice" class="notice" hidden role="status"></div>
 <main>
 <section class="daylight-bar" id="daylight-bar" aria-labelledby="daylight-title">
@@ -47,7 +46,7 @@
     <div class="daylight-ticks" aria-hidden="true"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
   </div>
 </section>
-<section class="hero" aria-labelledby="hero-title"><div><div class="eyebrow" id="couple-eyebrow" lang="zh-Hans">在森林里</div><h1 id="hero-title" lang="zh-Hans">寻找我的<em>“玫瑰花”</em></h1><p class="hero-description hero-flower-names" id="hero-description" lang="zh-Hans">原来是白芷和琼花</p><div class="birthday-countdown" aria-labelledby="birthday-title">
+<section class="hero" aria-labelledby="hero-title"><div><div class="eyebrow" id="couple-eyebrow" lang="zh-Hans">在森林里</div><h1 id="hero-title" lang="zh-Hans">寻找我的<em>“玫瑰花”</em></h1><p class="hero-description" id="hero-description"></p><div class="birthday-countdown" aria-labelledby="birthday-title">
   <span class="birthday-icon" aria-hidden="true">🎂</span>
   <div>
     <div class="birthday-label-row">
@@ -59,9 +58,7 @@
   </div>
 </div>
 <div class="hero-actions"><button class="btn primary" id="browse-button">Browse our story</button></div></div>
-<figure class="hero-illustration">
-<div class="hero-art botanical-art" aria-hidden="true"><img src="assets/art/hero-botanical.webp" alt="" width="1536" height="1024" decoding="async" fetchpriority="high"></div>
-</figure></section>
+</section>
 <section class="stats" aria-label="Our memories at a glance"><div class="stat relationship-stat"><span class="stat-icon"><svg class="icon"><use href="#i-heart"/></svg></span><div><div class="stat-value" id="days-value">—<small>days</small></div><div class="stat-label" id="days-label">Together · Not set yet</div></div></div><div class="stat"><span class="stat-icon green"><svg class="icon"><use href="#i-book"/></svg></span><div><div class="stat-value" id="memory-count">0<small>memories</small></div><div class="stat-label">Little moments, kept forever</div></div></div><div class="stat"><span class="stat-icon gold"><svg class="icon"><use href="#i-photo"/></svg></span><div><div class="stat-value" id="photo-count">0<small>photos</small></div><div class="stat-label">Snapshots of our favorite days</div></div></div><div class="stat milestone-stat"><div class="milestone-details"><div class="milestone-row"><span class="milestone-label" id="contact-label">Contact</span><span class="milestone-date" id="contact-value">Nov 14, 2026 · Sat</span></div><div class="milestone-row"><span class="milestone-label">First met</span><span class="milestone-date" id="first-met-value">Nov 22, 2026 · Sun</span></div><div class="anniversary-summary" id="anniversary-summary" hidden><div class="stat-value small-value" id="anniversary-value"></div><div class="stat-label" id="anniversary-label"></div></div></div></div></section>
 <section id="stories" aria-labelledby="stories-title">
   <div class="story-heading">
@@ -298,7 +295,7 @@
 <script src="data/notebook.js?v=20261130-album-notebooks" defer></script>
 <script src="assets/scripts/notebook.js?v=20261130-album-notebooks" defer></script>
 <script src="assets/scripts/birthday.js?v=20261130-birthday-switch-label" defer></script>
-<script src="assets/scripts/hosted.js?v=20261211-cafeteria-power" defer></script>
+<script src="assets/scripts/hosted.js?v=20261214-plain-hero" defer></script>
 <script src="assets/scripts/daylight-theme.js?v=20261211-reverse-daylight" defer></script>
 <script src="data/site-content.js?v=20261211-weighted-cafeteria" defer></script>
 <script src="assets/scripts/browser-backup.js" defer></script>
