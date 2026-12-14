@@ -3,14 +3,9 @@
 
   const countdown = document.getElementById('birthday-days');
   const dateLabel = document.getElementById('birthday-date');
-  const switchButton = document.getElementById('birthday-switch');
-  if (!countdown || !dateLabel || !switchButton) return;
+  if (!countdown || !dateLabel) return;
 
-  const birthdays = [
-    { month: 12, day: 17 },
-    { month: 4, day: 25 },
-  ];
-  let selected = 0;
+  const birthday = { month: 4, day: 25 };
 
   const localDate = new Intl.DateTimeFormat('en-CA', {
     timeZone: 'Asia/Shanghai', year: 'numeric', month: 'numeric', day: 'numeric',
@@ -25,7 +20,6 @@
 
   function renderBirthday() {
     const { year, month, day } = dateFields(localDate, new Date());
-    const birthday = birthdays[selected];
     const today = Date.UTC(Number(year), Number(month) - 1, Number(day));
     let target = Date.UTC(Number(year), birthday.month - 1, birthday.day);
     if (target < today) target = Date.UTC(Number(year) + 1, birthday.month - 1, birthday.day);
@@ -38,11 +32,6 @@
     if (dateLabel.textContent !== label) dateLabel.textContent = label;
     dateLabel.dateTime = new Date(target).toISOString().slice(0, 10);
   }
-
-  switchButton.addEventListener('click', () => {
-    selected = 1 - selected;
-    renderBirthday();
-  });
 
   renderBirthday();
   setInterval(renderBirthday, 60_000);

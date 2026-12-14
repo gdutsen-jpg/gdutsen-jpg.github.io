@@ -2,12 +2,12 @@
   'use strict';
 
   const photoFile = /^assets\/photos\/[a-f0-9]{64}\.(jpg|png|webp|gif|avif)$/;
-  const appScript = 'assets/scripts/app.js?v=20261130-album-notebooks';
+  const appScript = 'assets/scripts/app.js?v=20261214-simpler-dates';
   const scriptFiles = [
     'assets/scripts/core.js?v=20261127-message-wall',
     'data/notebook.js?v=20261130-album-notebooks',
     'assets/scripts/notebook.js?v=20261130-album-notebooks',
-    'assets/scripts/birthday.js?v=20261130-birthday-switch-label',
+    'assets/scripts/birthday.js?v=20261214-simpler-dates',
     appScript,
     'assets/scripts/daylight-theme.js?v=20261211-reverse-daylight',
     'data/site-content.js?v=20261211-weighted-cafeteria',
@@ -19,7 +19,7 @@
     'assets/scripts/travel-maps.js?v=20261129-plog-maps',
   ];
   const styleFiles = [
-    'assets/styles/site.css?v=20261214-plain-hero',
+    'assets/styles/site.css?v=20261214-simpler-dates',
     'assets/styles/wheels.css?v=20261211-cafeteria-power',
     'assets/styles/daylight-bar.css?v=20261210-petal-daylight',
   ];

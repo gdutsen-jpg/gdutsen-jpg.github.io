@@ -120,8 +120,6 @@ function render() {
     $('days-value').innerHTML = '—<small>days</small>';
     $('days-label').textContent = 'Together · Not set yet';
   }
-  $('first-met-value').textContent = s.firstMetDate ? readableDate(s.firstMetDate) : 'Not set yet';
-  $('contact-value').textContent = s.contactDate ? readableDate(s.contactDate) : 'Not set yet';
   $('anniversary-summary').hidden = !s.startDate;
   if (s.startDate) {
     const days = C.daysBetween(s.startDate,C.today());
