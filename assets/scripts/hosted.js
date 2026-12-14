@@ -2,7 +2,7 @@
   'use strict';
 
   const photoFile = /^assets\/photos\/[a-f0-9]{64}\.(jpg|png|webp|gif|avif)$/;
-  const appScript = 'assets/scripts/app.js?v=20261214-simpler-dates';
+  const appScript = 'assets/scripts/app.js?v=20261214-english-categories';
   const scriptFiles = [
     'assets/scripts/core.js?v=20261127-message-wall',
     'data/notebook.js?v=20261130-album-notebooks',

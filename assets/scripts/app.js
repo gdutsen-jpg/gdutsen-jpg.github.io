@@ -20,11 +20,7 @@ const categoryLabels = Object.freeze({
   '全部': 'All', '日常': 'Daily', '约会': 'Dates', '旅行': 'Trips',
   '纪念日': 'Anniversaries', '心动': 'Little Sparks', '留言墙': 'Our Notes', '收藏': 'Favorites'
 });
-const categoryLanguageKey = 'our-days-category-language';
 let categoryLanguage = 'en';
-try {
-  if (localStorage.getItem(categoryLanguageKey) === 'zh') categoryLanguage = 'zh';
-} catch { /* This preference also works without browser storage. */ }
 function categoryLabel(key) {
   if (categoryLanguage === 'zh') return key === '留言墙' ? '共同笔记' : key;
   return categoryLabels[key] || key;
@@ -92,9 +88,6 @@ function renderCategoryControls() {
 }
 $('category-language-toggle').addEventListener('click', () => {
   categoryLanguage = categoryLanguage === 'en' ? 'zh' : 'en';
-  try {
-    localStorage.setItem(categoryLanguageKey, categoryLanguage);
-  } catch { /* Keep the selection in memory when storage is unavailable. */ }
   renderCategoryControls();
   renderRecords();
 });
