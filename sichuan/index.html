@@ -6,33 +6,38 @@
   <meta name="description" content="从三星堆、都江堰到蜀汉、川峡四路和今天的四川，沿时间轴读蜀地历史、名著和民间传说。">
   <meta name="color-scheme" content="light">
   <title>四川历史时间轴 | Life Coach</title>
-  <link rel="stylesheet" href="../assets/styles/site.css?v=20261215-china-map-legend">
-  <link rel="stylesheet" href="../assets/styles/chongqing-history.css?v=20261216-sichuan-contents">
+  <link rel="stylesheet" href="../assets/styles/site.css?v=20261216-regional-guides">
+  <link rel="stylesheet" href="../assets/styles/chongqing-history.css?v=20261216-regional-guides">
   <script src="../assets/scripts/daylight-theme.js?v=20261211-reverse-daylight" defer></script>
+  <script src="../assets/maps/travel-map-data.js" defer></script>
+  <script src="../assets/scripts/city-place-map.js?v=20261216-regional-guides" defer></script>
 </head>
 <body class="city-history">
-  <div class="city-shell">
+  <div class="city-shell city-shell-with-contents">
     <header class="city-header">
       <a href="../#china-map" class="city-return"><span aria-hidden="true">←</span> 返回中国地图</a>
       <span class="city-brand" lang="en">Life Coach</span>
     </header>
-    <main>
+    <main class="city-history-layout">
       <div class="city-intro">
         <h1>四川历史时间轴</h1>
         <p>从三星堆的青铜神树、蜀汉的成都到北宋的交子，沿时间轴读四川的朝代更迭、地方变迁、名篇与传说。</p>
-        <nav class="city-contents" aria-labelledby="sichuan-contents-title">
-          <h2 id="sichuan-contents-title">目录</h2>
+      </div>
+      <nav class="city-contents" aria-label="页内目录">
+        <details open>
+          <summary>目录</summary>
           <ul role="list">
             <li><a href="#ancient">古蜀与秦</a></li>
             <li><a href="#shu-han">蜀汉至唐</a></li>
             <li><a href="#song">宋元明清</a></li>
             <li><a href="#modern">近现代四川</a></li>
+            <li><a href="#sights">景点地图</a></li>
           </ul>
-        </nav>
-      </div>
+        </details>
+      </nav>
       <ol class="city-timeline" role="list" aria-label="按年代排序的四川历史与人文事件">
         <li class="city-event" id="ancient">
-          <div class="city-date"><span>约公元前1200—1000年</span><span class="city-era">商代晚期 · 三星堆祭祀坑</span></div>
+          <div class="city-date"><span>约前1200—1000年</span><span class="city-era">商代晚期 · 三星堆祭祀坑</span></div>
           <article class="city-event-body">
             <h2>三星堆与金沙</h2>
             <p>广汉三星堆遗址最早的遗存距今约 4500 年。碳十四测年显示，三号、四号、六号和八号祭祀坑约在公元前 1201—1012 年埋藏。</p>
@@ -214,6 +219,48 @@
           </article>
         </li>
       </ol>
+      <section class="city-sights city-place-map" id="sights" aria-labelledby="sights-title" data-place-map="CN-SC">
+        <h2 id="sights-title">景点地图</h2>
+        <svg class="city-place-svg" role="group" aria-label="四川景点方位示意图，北在上" hidden></svg>
+        <p class="city-place-note">点击图中编号查看景点。位置按实际方位示意。</p>
+        <ol class="city-place-list" role="list">
+          <li id="place-sanxingdui" data-lat="30.994" data-lon="104.199" data-kind="popular">
+            <h3>三星堆遗址</h3>
+            <p>德阳广汉。这里是出土青铜神树和纵目面具的古蜀遗址。</p>
+            <a class="city-source" href="https://www.wochmoc.org.cn/contents/32/2374.html">中国世界文化遗产监测预警总平台</a>
+          </li>
+          <li id="place-dujiangyan" data-lat="31.002" data-lon="103.605" data-kind="popular">
+            <h3>都江堰</h3>
+            <p>成都西北的都江堰市。在岷江出山口看鱼嘴分水堤和宝瓶口。</p>
+            <a class="city-source" href="https://whc.unesco.org/en/list/1001/">联合国教科文组织 · 青城山与都江堰</a>
+          </li>
+          <li id="place-leshan" data-lat="29.547" data-lon="103.769" data-kind="popular">
+            <h3>乐山大佛</h3>
+            <p>乐山市中区。唐代摩崖弥勒坐像面向三江汇流处。</p>
+            <a class="city-source" href="https://whc.unesco.org/zh/list/779/">联合国教科文组织 · 峨眉山与乐山大佛</a>
+          </li>
+          <li id="place-jiuzhaigou" data-lat="33.083" data-lon="103.917" data-kind="popular">
+            <h3>九寨沟</h3>
+            <p>阿坝州九寨沟县。高山谷地里分布着彩池、瀑布和森林。</p>
+            <a class="city-source" href="https://whc.unesco.org/en/list/637/">联合国教科文组织 · 九寨沟</a>
+          </li>
+          <li id="place-suopo" data-lat="30.852" data-lon="101.934" data-kind="quiet">
+            <h3>梭坡古碉群</h3>
+            <p>甘孜州丹巴县。大渡河谷的村落里保留了多座嘉绒藏族石碉。</p>
+            <a class="city-source" href="https://www.danba.gov.cn/danba/c102394/201704/8b471b22213f4dd2873cac3e982b98c4.shtml">丹巴县人民政府</a>
+          </li>
+          <li id="place-jiajiang" data-lat="29.753" data-lon="103.541" data-kind="quiet">
+            <h3>夹江千佛岩</h3>
+            <p>乐山市夹江县。沿青衣江古栈道看唐代摩崖造像。</p>
+            <a class="city-source" href="https://www.jiajiang.gov.cn/jjx/whjy/6e8e9f18a8264bd0a0c6b8e4c.html">夹江县人民政府</a>
+          </li>
+          <li id="place-yuanjuedong" data-lat="30.091" data-lon="105.342" data-kind="quiet">
+            <h3>安岳石窟圆觉洞</h3>
+            <p>资阳市安岳县。云居山的砂岩崖壁上保留有唐宋以来的造像。</p>
+            <a class="city-source" href="https://www.sctyzx.gov.cn/mzgzdt/202609/54322380.html">四川统一战线 · 安岳石窟</a>
+          </li>
+        </ol>
+      </section>
     </main>
     <footer class="city-footer">
       <a href="../#china-map">返回中国地图</a>

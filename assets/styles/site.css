@@ -433,6 +433,41 @@ select {
   stroke-width: 2px;
 }
 
+.travel-guide-line {
+  stroke: var(--accent-dark);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+
+.travel-guide-dot {
+  fill: var(--accent-dark);
+  stroke: var(--paper);
+  stroke-width: 2.5;
+}
+
+.travel-guide-target {
+  fill: transparent;
+  pointer-events: all;
+}
+
+.travel-guide-label {
+  fill: var(--accent-dark);
+  stroke: var(--paper);
+  stroke-width: 5;
+  paint-order: stroke fill;
+  font: 650 27px "PingFang SC", "Microsoft YaHei", sans-serif;
+  dominant-baseline: central;
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+.travel-map a:hover .travel-guide-label,
+.travel-map a:focus-visible .travel-guide-label {
+  fill: var(--ink);
+  text-decoration: underline;
+}
+
 .china-map-rivers {
   pointer-events: none;
 }
