@@ -8,8 +8,7 @@
   const width = 540;
   const height = 340;
   const kinds = { popular: '热门', quiet: '小众' };
-  const nearbyOutlines = { HANGZHOU: 'CN-ZJ', ROME: 'ITA', PRAGUE: 'CZE', BUDAPEST: 'HUN', SEOUL: 'KOR', BUSAN: 'KOR' };
-  const localViews = new Set([...Object.keys(nearbyOutlines), 'VAT', 'SGP']);
+  const localViews = new Set(['HANGZHOU', 'ROME', 'PRAGUE', 'BUDAPEST', 'SEOUL', 'BUSAN', 'VAT', 'SGP']);
 
   function element(name, attributes) {
     const node = document.createElementNS(namespace, name);
@@ -67,11 +66,15 @@
     const svg = section.querySelector('.city-place-svg');
     const code = section.dataset.placeMap;
     const local = localViews.has(code);
-    const regionId = nearbyOutlines[code] ?? code;
-    const china = regionId.startsWith('CN-');
-    const project = china ? projectChina : projectWorld;
-    const region = (china ? maps.china : maps.world).regions.find(item => item.id === regionId);
+    const china = code.startsWith('CN-');
+    const region = local ? null : (china ? maps.china : maps.world).regions.find(item => item.id === code);
     const items = [...section.querySelectorAll('.city-place-list > li[data-lat][data-lon]')];
+    if (!svg || (!local && !region) || !items.length) return;
+
+    const referenceLatitude = Number(items[0].dataset.lat) * Math.PI / 180;
+    // City views use a north-up grid because the world outlines are too coarse at street scale.
+    const projectLocal = (longitude, latitude) => ({ x: longitude * Math.cos(referenceLatitude), y: -latitude });
+    const project = local ? projectLocal : china ? projectChina : projectWorld;
     const places = items.map(item => ({
       item,
       title: item.querySelector('h3'),
@@ -79,19 +82,18 @@
       location: project(Number(item.dataset.lon), Number(item.dataset.lat)),
     })).filter(({ item, title, kind, location }) => item.id && title && kind &&
       Number.isFinite(location.x) && Number.isFinite(location.y));
-    if (!svg || !region || !places.length) return;
+    if (!places.length) return;
 
     svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
     const base = element('g', { 'aria-hidden': 'true' });
-    // At the scale of the smallest cities, the national outline is lower-resolution than the markers.
-    const outline = ['VAT', 'SGP'].includes(code) ? null : element('path', { d: region.path, class: 'city-place-outline' });
+    const outline = region ? element('path', { d: region.path, class: 'city-place-outline' }) : null;
     if (outline) base.append(outline);
     svg.append(base);
     svg.removeAttribute('hidden');
 
     const points = places.map(place => place.location);
     const bounds = [...points];
-    if (!local) {
+    if (outline) {
       const boundsOfOutline = outline.getBBox();
       bounds.push(
         { x: boundsOfOutline.x, y: boundsOfOutline.y },
