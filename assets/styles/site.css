@@ -439,6 +439,38 @@ select {
   stroke-width: 1.5px;
 }
 
+.china-map-rivers {
+  pointer-events: none;
+}
+
+.china-map-river[data-river="yangtze"] {
+  --river-line: #477f96;
+  --river-label: #23566c;
+}
+
+.china-map-river[data-river="yellow"] {
+  --river-line: #a87242;
+  --river-label: #6f4829;
+}
+
+.travel-map .china-map-river-line,
+.travel-map .china-map-river-line:hover {
+  fill: none;
+  stroke: var(--river-line);
+  stroke-linecap: round;
+  stroke-width: 1.25px;
+}
+
+.china-map-river-label {
+  fill: var(--river-label);
+  stroke: var(--paper);
+  stroke-linejoin: round;
+  stroke-width: 5px;
+  paint-order: stroke fill;
+  font: 700 35px/1 "PingFang SC", "Microsoft YaHei", sans-serif;
+  text-anchor: middle;
+}
+
 .travel-city-entry {
   margin: 12px 0 0;
 }

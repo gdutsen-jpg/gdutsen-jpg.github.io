@@ -9,6 +9,33 @@
   const maps = globalThis.GomokuTravelMaps;
   const state = document.getElementById('embedded-state');
 
+  function addChinaRivers(svg) {
+    const rivers = globalThis.GomokuChinaRivers;
+    if (!rivers?.length) return;
+
+    const overlay = document.createElementNS(svgNamespace, 'g');
+    overlay.setAttribute('class', 'china-map-rivers');
+    overlay.setAttribute('pointer-events', 'none');
+    for (const { id, name, path, labelAt } of rivers) {
+      const river = document.createElementNS(svgNamespace, 'g');
+      river.setAttribute('class', 'china-map-river');
+      river.dataset.river = id;
+
+      const line = document.createElementNS(svgNamespace, 'path');
+      line.setAttribute('class', 'china-map-river-line');
+      line.setAttribute('d', path);
+
+      const label = document.createElementNS(svgNamespace, 'text');
+      label.setAttribute('class', 'china-map-river-label');
+      label.setAttribute('x', labelAt[0]);
+      label.setAttribute('y', labelAt[1]);
+      label.textContent = name;
+      river.append(line, label);
+      overlay.append(river);
+    }
+    svg.append(overlay);
+  }
+
   function setupMap(panel) {
     const kind = panel.dataset.map;
     const dataset = maps?.[kind];
@@ -35,6 +62,7 @@
       svg.append(path);
       paths.set(id, { path, label, name });
     }
+    if (kind === 'china') addChinaRivers(svg);
 
     let total = '';
     svg.addEventListener('click', event => {

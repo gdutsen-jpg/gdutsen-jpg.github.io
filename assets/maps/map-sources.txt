@@ -17,6 +17,13 @@ https://www.naturalearthdata.com/downloads/10m-cultural-vectors/
 https://naturalearth.s3.amazonaws.com/10m_cultural/ne_10m_admin_1_states_provinces.zip
 The 1:10 million Admin 0 – Countries dataset provides geometry for the Hong Kong, Macau, and Taiwan travel regions on this map.
 
+China rivers
+Natural Earth 5.0.0, 1:10 million Rivers and Lake Centerlines, supplies the Yangtze and Yellow River linework.
+https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/
+The 1:110 million version of the same dataset supplies the final Yangtze estuary segment.
+https://www.naturalearthdata.com/downloads/110m-physical-vectors/
+The centerlines are simplified and aligned to the existing China map's Albers Equal Area projection.
+
 Travel display
 The world map uses Equal Earth. The China map uses Albers Equal Area.
 Coordinates are reduced to suit a browser display. The simplified outlines follow Natural Earth's geographic depiction and are intended to label travel entries.

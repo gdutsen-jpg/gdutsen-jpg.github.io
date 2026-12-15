@@ -16,10 +16,11 @@
     'assets/maps/travel-map-data.js',
     'assets/maps/regional-map-data.js?v=20261129-plog-maps',
     'assets/scripts/visited-places.js?v=20261129-plog-maps',
-    'assets/scripts/travel-maps.js?v=20261215-chongqing-timeline',
+    'assets/maps/china-rivers.js?v=20261215-chongqing-rivers-history',
+    'assets/scripts/travel-maps.js?v=20261215-chongqing-rivers-history',
   ];
   const styleFiles = [
-    'assets/styles/site.css?v=20261215-chongqing-timeline',
+    'assets/styles/site.css?v=20261215-chongqing-rivers-history',
     'assets/styles/wheels.css?v=20261211-cafeteria-power',
     'assets/styles/daylight-bar.css?v=20261210-petal-daylight',
   ];
