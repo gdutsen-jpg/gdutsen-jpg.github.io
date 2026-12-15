@@ -104,7 +104,8 @@
     const top = Math.min(...bounds.map(point => point.y));
     const spanX = Math.max(...bounds.map(point => point.x)) - left;
     const spanY = Math.max(...bounds.map(point => point.y)) - top;
-    const scale = Math.min((width - 92) / Math.max(spanX, 1), (height - 92) / Math.max(spanY, 1));
+    const minimumSpan = local ? .01 : 1;
+    const scale = Math.min((width - 92) / Math.max(spanX, minimumSpan), (height - 92) / Math.max(spanY, minimumSpan));
     const offsetX = (width - spanX * scale) / 2 - left * scale;
     const offsetY = (height - spanY * scale) / 2 - top * scale;
     base.setAttribute('transform', `translate(${offsetX} ${offsetY}) scale(${scale})`);

@@ -76,7 +76,7 @@ dialog{padding:0;border:1px solid var(--line);border-radius:17px;box-shadow:0 28
   --accent-shadow: #7749641c;
   --map-land: #e6dde9;
   --map-hover: #cab1c8;
-  --map-visited: var(--accent);
+  --map-visited: #cfc2d8;
 }
 
 @supports (color: color-mix(in srgb, white, black)) {
@@ -91,7 +91,7 @@ dialog{padding:0;border:1px solid var(--line);border-radius:17px;box-shadow:0 28
     --accent-shadow: color-mix(in srgb, var(--accent-dark) 11%, transparent);
     --map-land: color-mix(in srgb, var(--daylight-paper), var(--daylight-tint) 86%);
     --map-hover: color-mix(in srgb, var(--map-land), var(--accent) 35%);
-    --map-visited: color-mix(in srgb, var(--accent), var(--map-land) 18%);
+    --map-visited: color-mix(in srgb, var(--map-land), var(--accent) 25%);
   }
 }
 
@@ -412,60 +412,40 @@ select {
   vector-effect: non-scaling-stroke;
   cursor: pointer;
 }
-.travel-map path:hover {
-  fill: var(--map-hover);
-}
-.travel-map path.is-visited {
+.travel-map .travel-region.is-visited {
   fill: var(--map-visited);
 }
-.travel-map path.is-visited:hover {
-  fill: var(--accent-dark);
-}
 
-.travel-map .has-details {
-  stroke: var(--accent);
-  stroke-width: 1.5px;
-}
-
-.travel-map a:focus-visible .has-details {
+.travel-map .travel-region:hover,
+.travel-map a:focus-visible .travel-region {
   fill: var(--map-hover);
-  stroke: var(--ink);
-  stroke-width: 2px;
 }
 
-.travel-guide-line {
-  stroke: var(--accent-dark);
-  stroke-width: 1;
+.travel-map a:focus-visible .travel-region {
+  stroke: var(--accent);
+}
+
+.travel-map-pin {
+  fill: var(--map-land);
+  stroke: var(--accent);
+  stroke-width: .68px;
   vector-effect: non-scaling-stroke;
   pointer-events: none;
 }
 
-.travel-guide-dot {
-  fill: var(--accent-dark);
-  stroke: var(--paper);
-  stroke-width: 2.5;
+.travel-map a:has(.is-visited) .travel-map-pin {
+  fill: var(--map-visited);
 }
 
-.travel-guide-target {
+.travel-map a:hover .travel-map-pin,
+.travel-map a:focus-visible .travel-map-pin {
+  fill: var(--map-hover);
+}
+
+.travel-map-pin-hit {
   fill: transparent;
   pointer-events: all;
-}
-
-.travel-guide-label {
-  fill: var(--accent-dark);
-  stroke: var(--paper);
-  stroke-width: 5;
-  paint-order: stroke fill;
-  font: 650 27px "PingFang SC", "Microsoft YaHei", sans-serif;
-  dominant-baseline: central;
-  text-anchor: middle;
-  pointer-events: none;
-}
-
-.travel-map a:hover .travel-guide-label,
-.travel-map a:focus-visible .travel-guide-label {
-  fill: var(--ink);
-  text-decoration: underline;
+  cursor: pointer;
 }
 
 .china-map-rivers {

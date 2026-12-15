@@ -32,25 +32,23 @@
     legend.hidden = false;
   }
 
-  function addGuideLabels(svg) {
-    for (const link of svg.querySelectorAll('a[data-guide-name]')) {
-      const [x, y] = link.dataset.guidePoint.split(' ').map(Number);
-      const [labelX, labelY] = link.dataset.guideLabel.split(' ').map(Number);
-      const name = link.dataset.guideName;
-      const width = name.length * 27 + 16;
-      const make = (tag, attributes) => {
-        const node = document.createElementNS(svgNamespace, tag);
-        for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
-        return node;
-      };
-      const leader = make('line', { x1: x, y1: y, x2: labelX, y2: labelY, class: 'travel-guide-line' });
-      const dot = make('circle', { cx: x, cy: y, r: 7, class: 'travel-guide-dot' });
-      const target = make('rect', {
-        x: labelX - width / 2, y: labelY - 20, width, height: 40, class: 'travel-guide-target'
-      });
-      const label = make('text', { x: labelX, y: labelY, class: 'travel-guide-label' });
-      label.textContent = name;
-      link.append(leader, dot, target, label);
+  function addMapPins(svg) {
+    for (const link of svg.querySelectorAll('a[data-map-pin]')) {
+      const [x, y] = link.dataset.mapPin.split(' ').map(Number);
+      const pin = document.createElementNS(svgNamespace, 'circle');
+      pin.setAttribute('cx', x);
+      pin.setAttribute('cy', y);
+      pin.setAttribute('r', '5');
+      pin.setAttribute('class', 'travel-map-pin');
+
+      const hitArea = pin.cloneNode();
+      hitArea.setAttribute('r', '11');
+      hitArea.setAttribute('class', 'travel-map-pin-hit');
+
+      const title = document.createElementNS(svgNamespace, 'title');
+      title.textContent = link.getAttribute('aria-label');
+      link.prepend(title);
+      link.append(hitArea, pin);
       svg.append(link);
     }
   }
@@ -79,15 +77,12 @@
       const label = document.createElementNS(svgNamespace, 'title');
       path.append(label);
       const link = regionLinks.get(id);
-      if (link) {
-        path.classList.add('has-details');
-        link.append(path);
-      }
+      if (link) link.append(path);
       svg.append(link ?? path);
       paths.set(id, { path, label, name });
     }
     if (kind === 'china') addChinaRivers(svg, panel.querySelector('.china-map-legend'));
-    addGuideLabels(svg);
+    addMapPins(svg);
 
     let total = '';
     svg.addEventListener('click', event => {

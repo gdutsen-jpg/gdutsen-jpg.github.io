@@ -419,6 +419,21 @@
   --place-quiet: #3e7468;
 }
 
+.city-sights > .city-place-map {
+  scroll-margin-top: 1rem;
+}
+
+.city-sights > .city-place-map + .city-place-map {
+  margin-top: clamp(1.5rem, 5vw, 2.5rem);
+  padding-top: clamp(1.5rem, 5vw, 2.5rem);
+  border-top: 1px solid var(--line);
+}
+
+.city-sights > .city-place-map > h3 {
+  margin: 0 0 .75rem;
+  font-size: clamp(1.2rem, 3vw, 1.5rem);
+}
+
 .city-place-svg {
   display: block;
   width: 100%;
