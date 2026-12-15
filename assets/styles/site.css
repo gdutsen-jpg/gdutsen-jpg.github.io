@@ -433,6 +433,15 @@ select {
 .travel-map path.is-visited:hover {
   fill: var(--accent-dark);
 }
+
+.travel-map .has-details {
+  stroke: var(--accent);
+  stroke-width: 1.5px;
+}
+
+.travel-city-entry {
+  margin: 12px 0 0;
+}
 .travel-visited {
   display: flex;
   flex-wrap: wrap;

@@ -15,6 +15,7 @@
     const svg = panel.querySelector('.travel-map');
     const summary = panel.querySelector('.travel-summary');
     const visitedList = panel.querySelector('.travel-visited');
+    const regionLink = panel.querySelector('[data-map-region-link]');
     if (!svg || !summary || !visitedList) return;
     if (!Array.isArray(dataset?.regions) || !dataset.regions.length || !Array.isArray(dataset.viewBox)) {
       summary.textContent = 'This map is unavailable.';
@@ -28,6 +29,7 @@
       path.setAttribute('d', coordinates);
       path.setAttribute('class', 'travel-region');
       path.dataset.region = id;
+      if (regionLink?.dataset.mapRegionLink === id) path.classList.add('has-details');
       const label = document.createElementNS(svgNamespace, 'title');
       path.append(label);
       svg.append(path);
@@ -36,7 +38,13 @@
 
     let total = '';
     svg.addEventListener('click', event => {
-      const label = event.target.closest?.('path[data-region]')?.querySelector('title');
+      const region = event.target.closest?.('path[data-region]');
+      if (!region) return;
+      if (regionLink?.dataset.mapRegionLink === region.dataset.region) {
+        window.location.assign(regionLink.href);
+        return;
+      }
+      const label = region.querySelector('title');
       if (label) summary.textContent = `${label.textContent}. ${total}`;
     });
 
