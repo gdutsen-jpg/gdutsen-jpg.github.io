@@ -42,7 +42,8 @@
     const svg = panel.querySelector('.travel-map');
     const summary = panel.querySelector('.travel-summary');
     const visitedList = panel.querySelector('.travel-visited');
-    const regionLink = panel.querySelector('[data-map-region-link]');
+    const regionLinks = new Map([...panel.querySelectorAll('[data-map-region-link]')]
+      .map(link => [link.dataset.mapRegionLink, link]));
     if (!svg || !summary || !visitedList) return;
     if (!Array.isArray(dataset?.regions) || !dataset.regions.length || !Array.isArray(dataset.viewBox)) {
       summary.textContent = 'This map is unavailable.';
@@ -56,7 +57,7 @@
       path.setAttribute('d', coordinates);
       path.setAttribute('class', 'travel-region');
       path.dataset.region = id;
-      if (regionLink?.dataset.mapRegionLink === id) path.classList.add('has-details');
+      if (regionLinks.has(id)) path.classList.add('has-details');
       const label = document.createElementNS(svgNamespace, 'title');
       path.append(label);
       svg.append(path);
@@ -68,7 +69,8 @@
     svg.addEventListener('click', event => {
       const region = event.target.closest?.('path[data-region]');
       if (!region) return;
-      if (regionLink?.dataset.mapRegionLink === region.dataset.region) {
+      const regionLink = regionLinks.get(region.dataset.region);
+      if (regionLink) {
         window.location.assign(regionLink.href);
         return;
       }

@@ -472,6 +472,9 @@ select {
 }
 
 .travel-city-entry {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
   margin: 12px 0 0;
 }
 .travel-visited {
