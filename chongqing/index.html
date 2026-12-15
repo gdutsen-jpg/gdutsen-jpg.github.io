@@ -7,7 +7,7 @@
   <meta name="color-scheme" content="light">
   <title>重庆历史时间轴 | Life Coach</title>
   <link rel="stylesheet" href="../assets/styles/site.css?v=20261215-chongqing-timeline">
-  <link rel="stylesheet" href="../assets/styles/chongqing-history.css?v=20261215-chongqing-timeline">
+  <link rel="stylesheet" href="../assets/styles/chongqing-history.css?v=20261215-chongqing-sights">
   <script src="../assets/scripts/daylight-theme.js?v=20261211-reverse-daylight" defer></script>
 </head>
 <body class="city-history">
@@ -20,10 +20,11 @@
       <div class="city-intro">
         <h1>重庆历史时间轴</h1>
         <p>长江与嘉陵江在朝天门交汇。从古巴国、南宋设府到近代开埠和今日的直辖市，顺着时间看这座山城的来路。</p>
-        <nav class="city-periods" aria-label="跳到历史时期">
+        <nav class="city-periods" aria-label="跳到历史时期或景点">
           <a href="#ancient">古代巴渝</a>
           <a href="#port">开埠与抗战</a>
           <a href="#modern">现代重庆</a>
+          <a href="#sights">著名景点</a>
         </nav>
       </div>
       <ol class="city-timeline" role="list" aria-label="按年代排序的重庆历史事件">
@@ -40,7 +41,10 @@
           <article class="city-event-body">
             <h2>白帝城托孤</h2>
             <p>夷陵之战后，刘备退至永安。临终前，他在今奉节境内的永安宫把后事托付给诸葛亮，留下「白帝城托孤」的故事。</p>
-            <a class="city-source" href="https://whlyw.cq.gov.cn/zjwl/yzq/cqwlzy/zqwwzy/202405/t20240507_13182414.html">重庆市文化旅游委 · 白帝城</a>
+            <div class="city-event-links">
+              <a class="city-source" href="https://whlyw.cq.gov.cn/zjwl/yzq/cqwlzy/zqwwzy/202405/t20240507_13182414.html">重庆市文化旅游委 · 白帝城</a>
+              <a class="city-source" href="#sight-baidi">白帝城·瞿塘峡 <span aria-hidden="true">↓</span></a>
+            </div>
           </article>
         </li>
         <li class="city-event">
@@ -64,7 +68,10 @@
           <article class="city-event-body">
             <h2>合川钓鱼城之战</h2>
             <p>蒙古军围攻今合川的钓鱼城，守军依山据险抵抗。蒙古大汗蒙哥在战事期间去世，围城随后结束。</p>
-            <a class="city-source" href="https://whlyw.cq.gov.cn/zjwl/yzq/cqwlzy/zqwwzy/202405/t20240507_13182059.html">重庆市文化旅游委 · 钓鱼城遗址</a>
+            <div class="city-event-links">
+              <a class="city-source" href="https://whlyw.cq.gov.cn/zjwl/yzq/cqwlzy/zqwwzy/202405/t20240507_13182059.html">重庆市文化旅游委 · 钓鱼城遗址</a>
+              <a class="city-source" href="#sight-diaoyu">合川钓鱼城 <span aria-hidden="true">↓</span></a>
+            </div>
           </article>
         </li>
         <li class="city-event">
@@ -72,7 +79,10 @@
           <article class="city-event-body">
             <h2>湖广会馆重建</h2>
             <p>渝中望龙门一带的湖广会馆在乾隆年间重建，后来又扩建。留存的会馆建筑见证了移民在重庆聚居和往来的历史。</p>
-            <a class="city-source" href="https://whlyw.cq.gov.cn/zjwl/yzq/cqwlzy/zqwwzy/202405/t20240507_13182428.html">重庆市文化旅游委 · 湖广会馆</a>
+            <div class="city-event-links">
+              <a class="city-source" href="https://whlyw.cq.gov.cn/zjwl/yzq/cqwlzy/zqwwzy/202405/t20240507_13182428.html">重庆市文化旅游委 · 湖广会馆</a>
+              <a class="city-source" href="#sight-guild">湖广会馆 <span aria-hidden="true">↓</span></a>
+            </div>
           </article>
         </li>
         <li class="city-event" id="port">
@@ -120,7 +130,10 @@
           <article class="city-event-body">
             <h2>大足石刻列入世界遗产</h2>
             <p>历经多个朝代开凿的大足石刻被列入《世界遗产名录》。北山和宝顶山的崖壁上，至今仍能看到唐宋时期的造像。</p>
-            <a class="city-source" href="https://jda.cq.gov.cn/web/article/web/content_1462761795330592768.html">重庆市档案馆 · 大足石刻</a>
+            <div class="city-event-links">
+              <a class="city-source" href="https://jda.cq.gov.cn/web/article/web/content_1462761795330592768.html">重庆市档案馆 · 大足石刻</a>
+              <a class="city-source" href="#sight-dazu">大足石刻 <span aria-hidden="true">↓</span></a>
+            </div>
           </article>
         </li>
         <li class="city-event">
@@ -128,10 +141,86 @@
           <article class="city-event-body">
             <h2>重庆迎来首条轨道交通线路</h2>
             <p>轨道交通 2 号线较场口至动物园段开通试运营。后来广为人知的李子坝穿楼站就在这条跨座式单轨线上。</p>
-            <a class="city-source" href="https://dfz.cq.gov.cn/zqlswh/rwby_417819/202403/t20240306_13008214.html">重庆市地方志办公室 · 重庆公共交通</a>
+            <div class="city-event-links">
+              <a class="city-source" href="https://dfz.cq.gov.cn/zqlswh/rwby_417819/202403/t20240306_13008214.html">重庆市地方志办公室 · 重庆公共交通</a>
+              <a class="city-source" href="#sight-liziba">李子坝站 <span aria-hidden="true">↓</span></a>
+            </div>
           </article>
         </li>
       </ol>
+      <section class="city-sights" id="sights" aria-labelledby="sights-title">
+        <h2 id="sights-title">著名景点</h2>
+        <div class="city-sight-group">
+          <h3>主城区</h3>
+          <div class="city-sight-grid">
+            <article class="city-sight" id="sight-jiefangbei">
+              <h4>解放碑</h4>
+              <p class="city-district">渝中区</p>
+              <p>步行街中央的纪念碑记录了重庆的抗战历史，周围是渝中半岛的商业街区。</p>
+              <a class="city-source" href="https://www.cq.gov.cn/zt/cyscjjq/xtfz/gjxfmdd/202411/t20241120_13817368.html">重庆市人民政府 · 解放碑</a>
+            </article>
+            <article class="city-sight" id="sight-hongyadong">
+              <h4>洪崖洞</h4>
+              <p class="city-district">渝中区</p>
+              <p>嘉陵江岸的吊脚楼群沿坡层层叠起，可以看出街道与江边之间的高差。</p>
+              <a class="city-source" href="https://www.cqyz.gov.cn/zjyz/lyyz/rmdkd/202305/t20230530_12012596.html">渝中区人民政府 · 洪崖洞</a>
+            </article>
+            <article class="city-sight" id="sight-cableway">
+              <h4>长江索道</h4>
+              <p class="city-district">渝中区、南岸区</p>
+              <p>索道连接新华路和上新街。缆车横跨长江，可以从空中看两岸的建筑和江面。</p>
+              <a class="city-source" href="https://ghzrzyj.cq.gov.cn/bsfw_186/dtfw/mzyt/201912/t20191226_3129108.html">重庆市规划和自然资源局 · 长江索道</a>
+            </article>
+            <article class="city-sight" id="sight-ciqikou">
+              <h4>磁器口古镇</h4>
+              <p class="city-district">沙坪坝区</p>
+              <p>嘉陵江畔的老码头街区，街巷里可以看到巴渝传统民居和宝轮寺。</p>
+              <a class="city-source" href="https://www.cq.gov.cn/zjcq/cycq/jplyxl/dsy/dsjp/202608/t20260826_15982326.html">重庆市人民政府 · 磁器口古镇</a>
+            </article>
+            <article class="city-sight" id="sight-liziba">
+              <h4>李子坝站</h4>
+              <p class="city-district">渝中区</p>
+              <p>轨道交通 2 号线的车站设在楼里，从江边观景平台能看到单轨列车穿楼。</p>
+              <a class="city-source" href="https://www.cq.gov.cn/zjcq/cycq/jplyxl/dsy/dsjp/202608/t20260826_15982335.html">重庆市人民政府 · 李子坝站</a>
+            </article>
+            <article class="city-sight" id="sight-guild">
+              <h4>湖广会馆</h4>
+              <p class="city-district">渝中区</p>
+              <p>望龙门的清代会馆建筑群留下了戏楼和院落，也记录了移民在重庆聚居的历史。</p>
+              <a class="city-source" href="https://whlyw.cq.gov.cn/zjwl/yzq/cqwlzy/zqwwzy/202405/t20240507_13182428.html">重庆市文化旅游委 · 湖广会馆</a>
+            </article>
+          </div>
+        </div>
+        <div class="city-sight-group">
+          <h3>其他区县</h3>
+          <div class="city-sight-grid">
+            <article class="city-sight" id="sight-dazu">
+              <h4>大足石刻</h4>
+              <p class="city-district">大足区</p>
+              <p>北山和宝顶山的崖壁保留了大量唐宋石窟造像，是大足石刻世界文化遗产的一部分。</p>
+              <a class="city-source" href="https://www.cq.gov.cn/zjcq/cycq/zmjd/zqaaaaajjq/202606/t20260604_15729064.html">重庆市人民政府 · 大足石刻景区</a>
+            </article>
+            <article class="city-sight" id="sight-wulong">
+              <h4>武隆天生三桥</h4>
+              <p class="city-district">武隆区</p>
+              <p>天龙桥、青龙桥和黑龙桥是三座天然石拱桥。沿峡谷可以看到桥拱与喀斯特峭壁。</p>
+              <a class="city-source" href="https://ghzrzyj.cq.gov.cn/bsfw_186/dtfw/mzyt/202304/t20230421_11900067_wap.html">重庆市规划和自然资源局 · 天生三桥</a>
+            </article>
+            <article class="city-sight" id="sight-baidi">
+              <h4>白帝城·瞿塘峡</h4>
+              <p class="city-district">奉节县</p>
+              <p>白帝城在三峡西入口附近，向东可望见夔门和瞿塘峡两岸的峭壁。</p>
+              <a class="city-source" href="https://www.cq.gov.cn/zjcq/cycq/zmjd/zqaaaaajjq/202606/t20260604_15729050.html">重庆市人民政府 · 白帝城·瞿塘峡</a>
+            </article>
+            <article class="city-sight" id="sight-diaoyu">
+              <h4>合川钓鱼城</h4>
+              <p class="city-district">合川区</p>
+              <p>南宋山城防御遗址。沿山势分布的城墙与城门，能看出守城者如何利用地形。</p>
+              <a class="city-source" href="https://whlyw.cq.gov.cn/zjwl/yzq/cqwlzy/zqwwzy/202405/t20240507_13182059.html">重庆市文化旅游委 · 钓鱼城遗址</a>
+            </article>
+          </div>
+        </div>
+      </section>
     </main>
     <footer class="city-footer">
       <a href="../#china-map">返回中国地图</a>

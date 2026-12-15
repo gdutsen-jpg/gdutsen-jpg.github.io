@@ -203,3 +203,81 @@
     margin: 0 0 0 .45rem;
   }
 }
+
+.city-event-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1rem;
+}
+
+.city-sights {
+  padding: clamp(1.6rem, 5vw, 2.7rem) 0;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 1rem;
+}
+
+.city-sights h2 {
+  margin: 0 0 1.1rem;
+  font-size: clamp(1.55rem, 4vw, 2rem);
+  line-height: 1.25;
+}
+
+.city-sight-group + .city-sight-group {
+  margin-top: 1.75rem;
+}
+
+.city-sight-group h3 {
+  margin: 0 0 .55rem;
+  color: var(--accent-dark);
+  font-size: 1.07rem;
+}
+
+.city-sight-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem;
+}
+
+.city-sight {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: .95rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  background: var(--paper);
+  scroll-margin-top: 1rem;
+}
+
+.city-sight:target {
+  border-color: var(--accent);
+  background: var(--soft);
+}
+
+.city-sight h4 {
+  margin: 0;
+  font-size: 1.08rem;
+  line-height: 1.4;
+}
+
+.city-sight p {
+  margin: .45rem 0 .7rem;
+  line-height: 1.7;
+}
+
+.city-sight .city-district {
+  margin: .12rem 0 0;
+  color: var(--muted);
+  font-size: .8rem;
+}
+
+.city-sight .city-source {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+@media (max-width: 580px) {
+  .city-sight-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
