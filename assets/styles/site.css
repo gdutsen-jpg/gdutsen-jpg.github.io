@@ -373,23 +373,11 @@ select {
 
 .travel-map-layout {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr)) clamp(130px, calc(20vw - 20px), 185px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(16px, 3vw, 38px);
   margin-top: 14px;
 }
 
-.travel-easel {
-  align-self: end;
-  justify-self: end;
-  width: calc(100% * 2 / 3);
-  margin: 0;
-}
-
-.travel-easel img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
 .travel-instructions,
 .travel-summary {
   margin: 8px 0 0;
@@ -439,18 +427,22 @@ select {
   stroke-width: 1.5px;
 }
 
+.travel-map a:focus-visible .has-details {
+  fill: var(--map-hover);
+  stroke: var(--ink);
+  stroke-width: 2px;
+}
+
 .china-map-rivers {
   pointer-events: none;
 }
 
-.china-map-river[data-river="yangtze"] {
+:is(.china-map-river-line, .china-map-legend li)[data-river="yangtze"] {
   --river-line: #477f96;
-  --river-label: #23566c;
 }
 
-.china-map-river[data-river="yellow"] {
+:is(.china-map-river-line, .china-map-legend li)[data-river="yellow"] {
   --river-line: #a87242;
-  --river-label: #6f4829;
 }
 
 .travel-map .china-map-river-line,
@@ -461,21 +453,28 @@ select {
   stroke-width: 1.25px;
 }
 
-.china-map-river-label {
-  fill: var(--river-label);
-  stroke: var(--paper);
-  stroke-linejoin: round;
-  stroke-width: 5px;
-  paint-order: stroke fill;
-  font: 700 35px/1 "PingFang SC", "Microsoft YaHei", sans-serif;
-  text-anchor: middle;
+.china-map-legend {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink);
+  font: 12px/1.4 "PingFang SC", "Microsoft YaHei", sans-serif;
 }
 
-.travel-city-entry {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 12px 0 0;
+.china-map-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.china-map-legend li::before {
+  content: "";
+  width: 16px;
+  border-top: 2px solid var(--river-line);
+  border-radius: 1px;
 }
 .travel-visited {
   display: flex;
@@ -495,9 +494,6 @@ select {
 @media (max-width: 700px) {
   .travel-map-layout {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .travel-easel {
-    width: calc(min(160px, 55%) * 2 / 3);
   }
   .travel-map {
     height: clamp(150px, 56vw, 270px);

@@ -85,6 +85,37 @@
   background: var(--soft);
 }
 
+.city-contents {
+  width: fit-content;
+  margin-top: 1.25rem;
+  padding-inline-start: .8rem;
+  border-inline-start: 1px solid var(--accent-line);
+}
+
+.city-contents h2 {
+  margin: 0 0 .35rem;
+  color: var(--muted);
+  font-size: .8rem;
+  font-weight: 650;
+}
+
+.city-contents ul {
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  gap: .2rem 1.15rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.city-contents a {
+  display: inline-block;
+  padding-block: .15rem;
+  color: var(--accent-dark);
+  font-size: .9rem;
+  text-underline-offset: .22em;
+}
+
 .city-timeline {
   --city-date-column: 10.2rem;
   --city-track: 1.4rem;

@@ -16,11 +16,11 @@
     'assets/maps/travel-map-data.js',
     'assets/maps/regional-map-data.js?v=20261129-plog-maps',
     'assets/scripts/visited-places.js?v=20261129-plog-maps',
-    'assets/maps/china-rivers.js?v=20261215-chongqing-rivers-history',
-    'assets/scripts/travel-maps.js?v=20261215-sichuan-timeline',
+    'assets/maps/china-rivers.js?v=20261215-china-map-legend',
+    'assets/scripts/travel-maps.js?v=20261215-china-map-legend',
   ];
   const styleFiles = [
-    'assets/styles/site.css?v=20261215-sichuan-timeline',
+    'assets/styles/site.css?v=20261215-china-map-legend',
     'assets/styles/wheels.css?v=20261211-cafeteria-power',
     'assets/styles/daylight-bar.css?v=20261210-petal-daylight',
   ];
@@ -83,7 +83,7 @@
     copy.getElementById('album-games')?.remove();
     copy.querySelector('link[href^="assets/styles/album-games.css"]')?.remove();
     copy.querySelectorAll('[data-map-region-link]').forEach(link => {
-      link.href = new URL(link.getAttribute('href'), document.baseURI).href;
+      link.setAttribute('href', new URL(link.getAttribute('href'), document.baseURI).href);
     });
     const cover = copy.getElementById('first-meeting-cover').content.querySelector('img');
     const images = [...copy.querySelectorAll('img[src]'), cover];

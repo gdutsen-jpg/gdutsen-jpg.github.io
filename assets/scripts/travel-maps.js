@@ -9,31 +9,27 @@
   const maps = globalThis.GomokuTravelMaps;
   const state = document.getElementById('embedded-state');
 
-  function addChinaRivers(svg) {
+  function addChinaRivers(svg, legend) {
     const rivers = globalThis.GomokuChinaRivers;
-    if (!rivers?.length) return;
+    if (!rivers?.length || !legend) return;
 
     const overlay = document.createElementNS(svgNamespace, 'g');
     overlay.setAttribute('class', 'china-map-rivers');
     overlay.setAttribute('pointer-events', 'none');
-    for (const { id, name, path, labelAt } of rivers) {
-      const river = document.createElementNS(svgNamespace, 'g');
-      river.setAttribute('class', 'china-map-river');
-      river.dataset.river = id;
-
+    for (const { id, name, path } of rivers) {
       const line = document.createElementNS(svgNamespace, 'path');
       line.setAttribute('class', 'china-map-river-line');
       line.setAttribute('d', path);
+      line.dataset.river = id;
+      overlay.append(line);
 
-      const label = document.createElementNS(svgNamespace, 'text');
-      label.setAttribute('class', 'china-map-river-label');
-      label.setAttribute('x', labelAt[0]);
-      label.setAttribute('y', labelAt[1]);
-      label.textContent = name;
-      river.append(line, label);
-      overlay.append(river);
+      const item = document.createElement('li');
+      item.dataset.river = id;
+      item.textContent = name;
+      legend.append(item);
     }
     svg.append(overlay);
+    legend.hidden = false;
   }
 
   function setupMap(panel) {
@@ -42,9 +38,9 @@
     const svg = panel.querySelector('.travel-map');
     const summary = panel.querySelector('.travel-summary');
     const visitedList = panel.querySelector('.travel-visited');
-    const regionLinks = new Map([...panel.querySelectorAll('[data-map-region-link]')]
-      .map(link => [link.dataset.mapRegionLink, link]));
     if (!svg || !summary || !visitedList) return;
+    const regionLinks = new Map([...svg.querySelectorAll('[data-map-region-link]')]
+      .map(link => [link.dataset.mapRegionLink, link]));
     if (!Array.isArray(dataset?.regions) || !dataset.regions.length || !Array.isArray(dataset.viewBox)) {
       summary.textContent = 'This map is unavailable.';
       return;
@@ -57,23 +53,22 @@
       path.setAttribute('d', coordinates);
       path.setAttribute('class', 'travel-region');
       path.dataset.region = id;
-      if (regionLinks.has(id)) path.classList.add('has-details');
       const label = document.createElementNS(svgNamespace, 'title');
       path.append(label);
-      svg.append(path);
+      const link = regionLinks.get(id);
+      if (link) {
+        path.classList.add('has-details');
+        link.append(path);
+      }
+      svg.append(link ?? path);
       paths.set(id, { path, label, name });
     }
-    if (kind === 'china') addChinaRivers(svg);
+    if (kind === 'china') addChinaRivers(svg, panel.querySelector('.china-map-legend'));
 
     let total = '';
     svg.addEventListener('click', event => {
       const region = event.target.closest?.('path[data-region]');
-      if (!region) return;
-      const regionLink = regionLinks.get(region.dataset.region);
-      if (regionLink) {
-        window.location.assign(regionLink.href);
-        return;
-      }
+      if (!region || regionLinks.has(region.dataset.region)) return;
       const label = region.querySelector('title');
       if (label) summary.textContent = `${label.textContent}. ${total}`;
     });
