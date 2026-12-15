@@ -1,0 +1,294 @@
+.cq-transit {
+  --cq-water: #9ab8bf;
+  margin: 2rem 0;
+  padding: clamp(1.3rem, 4vw, 2.25rem) 0;
+  border-block: 1px solid var(--line);
+  scroll-margin-top: 1rem;
+}
+
+.cq-transit-heading,
+.cq-transit-switch {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  column-gap: .55rem;
+  row-gap: .65rem;
+}
+
+.cq-transit-heading {
+  justify-content: space-between;
+  margin-bottom: 1.1rem;
+}
+
+.cq-transit-heading h2 {
+  margin: 0;
+  font-size: clamp(1.22rem, 4vw, 1.65rem);
+}
+
+.cq-transit [hidden] {
+  display: none;
+}
+
+.cq-transit-switch button {
+  min-height: 2.6rem;
+  padding: .35rem .8rem;
+  border: 1px solid var(--accent-line);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--accent-dark);
+  font-size: .84rem;
+}
+
+.cq-transit-switch button:hover,
+.cq-transit-switch button[aria-pressed='true'] {
+  background: var(--soft);
+}
+
+.cq-transit-switch button[aria-pressed='true'] {
+  border-color: var(--accent);
+  font-weight: 700;
+}
+
+.cq-transit-view {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem clamp(.9rem, 2.5vw, 1.4rem);
+}
+
+.cq-transit-view + .cq-transit-view:not([hidden]) {
+  margin-top: 1.4rem;
+}
+
+.cq-transit-view[hidden] + .cq-transit-view {
+  margin-top: 0;
+}
+
+.cq-transit-figure {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+}
+
+.cq-transit-map {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--soft);
+}
+
+.cq-transit-water {
+  fill: none;
+  stroke: var(--cq-water);
+  stroke-width: 12;
+  opacity: .28;
+}
+
+.cq-transit-river-label {
+  fill: #4b6871;
+  font-size: 14px;
+}
+
+.cq-transit-rail {
+  fill: none;
+  stroke: var(--cq-line-color);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cq-transit-line-1 { --cq-line-color: #a74758; }
+.cq-transit-line-2 { --cq-line-color: #36736d; }
+.cq-transit-line-6 { --cq-line-color: #855f9f; }
+
+.cq-transit-guide,
+.cq-transit-orientation,
+.cq-transit-north {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.cq-transit-guide,
+.cq-transit-orientation {
+  stroke-dasharray: 3 4;
+}
+
+.cq-transit-orientation {
+  stroke-width: 2;
+}
+
+.cq-transit-stations circle {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.cq-transit-stations text,
+.cq-transit-places text,
+.cq-transit-main-city text {
+  fill: var(--ink);
+  stroke: var(--soft);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  paint-order: stroke fill;
+  font-size: 17px;
+  font-weight: 650;
+}
+
+.cq-transit-places text,
+.cq-transit-main-city text {
+  font-size: 20px;
+}
+
+.cq-transit-pins circle {
+  fill: var(--accent-dark);
+  stroke: var(--paper);
+  stroke-width: 2;
+}
+
+.cq-transit-pins text {
+  fill: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+
+.cq-transit-pins a:hover circle {
+  fill: var(--accent);
+}
+
+.cq-transit-main-city circle {
+  fill: var(--paper);
+  stroke: var(--accent-dark);
+  stroke-width: 3;
+}
+
+.cq-transit-main-city circle + circle {
+  fill: var(--accent-dark);
+}
+
+.cq-transit-main-city:hover circle:first-child {
+  fill: var(--soft);
+}
+
+.cq-transit-figure figcaption {
+  padding: .65rem .8rem;
+  color: var(--muted);
+  font-size: .78rem;
+  line-height: 1.55;
+}
+
+.cq-transit-figure figcaption p {
+  margin: 0;
+}
+
+.cq-transit-legend,
+.cq-transit-list ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cq-transit-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem .75rem;
+  margin-bottom: .3rem;
+  color: var(--ink);
+}
+
+.cq-transit-legend li {
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+}
+
+.cq-transit-legend i {
+  width: 1rem;
+  height: .24rem;
+  border-radius: 999px;
+  background: var(--cq-line-color);
+}
+
+.cq-transit-list h3 {
+  margin: 0 0 .2rem;
+  font-size: 1rem;
+  line-height: 1.3;
+}
+
+.cq-transit-list li {
+  display: grid;
+  grid-template-columns: 1.35rem minmax(0, 1fr);
+  align-items: start;
+  gap: .1rem .5rem;
+  padding: .33rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.cq-transit-list li a {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  gap: .5rem;
+  color: var(--accent-dark);
+  text-underline-offset: .18em;
+  font-size: .9rem;
+}
+
+.cq-transit-list li a span {
+  display: grid;
+  place-items: center;
+  flex: 0 0 1.35rem;
+  height: 1.35rem;
+  border-radius: 50%;
+  background: var(--accent-dark);
+  color: white;
+  font: 700 .72rem/1 var(--sans);
+  text-decoration: none;
+}
+
+.cq-transit-list small {
+  grid-column: 2;
+  color: var(--muted);
+  font-size: .75rem;
+  line-height: 1.4;
+}
+
+.cq-transit-tip {
+  margin: .65rem 0 .3rem;
+  color: var(--muted);
+  font-size: .8rem;
+  line-height: 1.6;
+}
+
+.cq-transit-source {
+  color: var(--accent-dark);
+  text-underline-offset: .2em;
+  font-size: .78rem;
+}
+
+@media (max-width: 670px) {
+  .cq-transit-view {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .cq-transit-stations text,
+  .cq-transit-places text,
+  .cq-transit-main-city text {
+    font-size: 21px;
+  }
+
+  .cq-transit-pins text,
+  .cq-transit-river-label {
+    font-size: 17px;
+  }
+}

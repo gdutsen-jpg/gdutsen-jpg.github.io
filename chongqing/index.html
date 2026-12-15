@@ -7,8 +7,10 @@
   <meta name="color-scheme" content="light">
   <title>重庆历史时间轴 | Life Coach</title>
   <link rel="stylesheet" href="../assets/styles/site.css?v=20261215-chongqing-timeline">
-  <link rel="stylesheet" href="../assets/styles/chongqing-history.css?v=20261215-chongqing-sights">
+  <link rel="stylesheet" href="../assets/styles/chongqing-history.css?v=20261215-culture-transit">
+  <link rel="stylesheet" href="../assets/styles/chongqing-transit.css?v=20261215-culture-transit">
   <script src="../assets/scripts/daylight-theme.js?v=20261211-reverse-daylight" defer></script>
+  <script src="../assets/scripts/chongqing-transit.js?v=20261215-culture-transit" defer></script>
 </head>
 <body class="city-history">
   <div class="city-shell">
@@ -20,10 +22,12 @@
       <div class="city-intro">
         <h1>重庆历史时间轴</h1>
         <p>长江与嘉陵江在朝天门交汇。从古巴国、南宋设府到近代开埠和今日的直辖市，顺着时间看这座山城的来路。</p>
-        <nav class="city-periods" aria-label="跳到历史时期或景点">
+        <nav class="city-periods" aria-label="跳到历史、人文或景点">
           <a href="#ancient">古代巴渝</a>
           <a href="#port">开埠与抗战</a>
           <a href="#modern">现代重庆</a>
+          <a href="#culture">历史人文</a>
+          <a href="#transit-guide">景点地图</a>
           <a href="#sights">著名景点</a>
         </nav>
       </div>
@@ -148,6 +152,201 @@
           </article>
         </li>
       </ol>
+      <section class="city-culture" id="culture" aria-labelledby="culture-title">
+        <h2 id="culture-title">历史人文</h2>
+        <div class="city-culture-group">
+          <h3>文学作品</h3>
+          <div class="city-culture-grid">
+            <article class="city-culture-entry" id="lit-baidi">
+              <h4>《早发白帝城》</h4>
+              <p class="city-culture-meta">李白 · 唐代</p>
+              <blockquote>两岸猿声啼不住，轻舟已过万重山。</blockquote>
+              <p>从白帝城乘舟顺江而下。李白用两岸猿声和接连掠过的山，写出穿行三峡时的轻快。</p>
+              <div class="city-event-links">
+                <a class="city-source" href="https://www.cqfj.gov.cn/zjfj/fjwl/zmrw/202410/t20241014_13704170.html">奉节县人民政府 · 李白</a>
+                <a class="city-source" href="#sight-baidi">看景点 · 白帝城·瞿塘峡</a>
+              </div>
+            </article>
+            <article class="city-culture-entry" id="lit-denggao">
+              <h4>《登高》</h4>
+              <p class="city-culture-meta">杜甫 · 唐代</p>
+              <blockquote>无边落木萧萧下，不尽长江滚滚来。</blockquote>
+              <p>杜甫旅居夔州时写下这首诗。江上的秋景与诗人病中登高、长年漂泊的处境交织在一起。</p>
+              <a class="city-source" href="https://www.cqfj.gov.cn/zjfj/fjwl/zmrw/202410/t20241014_13704171.html">奉节县人民政府 · 杜甫</a>
+            </article>
+            <article class="city-culture-entry" id="lit-zhuzhi">
+              <h4>《竹枝词二首·其一》</h4>
+              <p class="city-culture-meta">刘禹锡 · 唐代</p>
+              <blockquote>东边日出西边雨，道是无晴却有晴。</blockquote>
+              <p>刘禹锡任夔州刺史时借鉴当地民歌入诗。这里用「晴」和「情」的谐音，写出听到江上歌声后的心思。</p>
+              <a class="city-source" href="https://sjj.cq.gov.cn/sjzc/sjwy/202405/t20240524_13234889_wap.html">重庆市审计局 · 刘禹锡与竹枝词</a>
+            </article>
+            <article class="city-culture-entry" id="lit-fog">
+              <h4>《雾重庆》</h4>
+              <p class="city-culture-meta">宋之的 · 1940 年创作</p>
+              <p>这部五幕话剧把故事放在抗战时期的重庆，写一群流落到山城的大学生如何面对生活困境。</p>
+              <a class="city-source" href="https://www.chinawriter.com.cn/xdzj/407.shtml">中国作家网 · 宋之的</a>
+            </article>
+            <article class="city-culture-entry" id="lit-hongyan">
+              <h4>《红岩》</h4>
+              <p class="city-culture-meta">罗广斌、杨益言 · 1961 年出版</p>
+              <p>两位作者根据自己的亲身经历创作了这部长篇小说，描写重庆解放前夕的地下斗争与狱中斗争。</p>
+              <a class="city-source" href="https://wyb.chinawriter.com.cn/content/201112/09/content32621.html">《文艺报》·《红岩》出版纪念</a>
+            </article>
+          </div>
+        </div>
+        <div class="city-culture-group">
+          <h3>地方文化</h3>
+          <div class="city-culture-grid">
+            <article class="city-culture-entry" id="heritage-opera">
+              <h4>川剧</h4>
+              <p class="city-culture-meta">首批国家级非遗</p>
+              <p>川剧流传于川渝等地，融合高腔、胡琴、弹戏、昆曲和灯调。重庆市川剧院承担重庆川剧项目的保护工作。</p>
+              <a class="city-source" href="https://www.ihchina.cn/art/detail/id/13160.html">中国非物质文化遗产网 · 川剧</a>
+            </article>
+            <article class="city-culture-entry" id="heritage-chuanjiang">
+              <h4>川江号子</h4>
+              <p class="city-culture-meta">首批国家级非遗</p>
+              <p>船工在拉纤、划桨时，由号工领唱、众人应和，用歌声统一动作与节奏。重庆是川江号子的主要传承地之一。</p>
+              <a class="city-source" href="https://www.ihchina.cn/project_details/12450/">中国非物质文化遗产网 · 川江号子</a>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="cq-transit" id="transit-guide" aria-labelledby="cq-transit-title">
+        <div class="cq-transit-heading">
+          <h2 id="cq-transit-title">景点地图与轨道交通</h2>
+          <div class="cq-transit-switch" role="group" aria-label="地图范围" hidden>
+            <button type="button" data-cq-map-view="outer" aria-controls="cq-transit-outer" aria-pressed="true">全域景点</button>
+            <button type="button" data-cq-map-view="urban" aria-controls="cq-transit-urban" aria-pressed="false">主城轨道</button>
+          </div>
+        </div>
+        <section class="cq-transit-view" id="cq-transit-urban" data-cq-map-panel="urban" aria-labelledby="cq-transit-urban-title">
+          <figure class="cq-transit-figure">
+            <svg class="cq-transit-map" viewBox="0 0 520 294" aria-hidden="true" focusable="false">
+              <path class="cq-transit-water" d="M-12 37C85 39 120 106 215 77S323 43 383 68 451 98 532 96M-12 279C77 235 146 287 225 271S369 268 431 228 464 96 532 96"/>
+              <text class="cq-transit-river-label" x="102" y="51">嘉陵江</text>
+              <text class="cq-transit-river-label" x="227" y="286">长江</text>
+              <path class="cq-transit-rail cq-transit-line-1" d="M28 204H142L169 231H328L391 168H490"/>
+              <path class="cq-transit-rail cq-transit-line-2" d="M128 272L169 231V168L220 117H323L348 142V186L328 211V231"/>
+              <path class="cq-transit-rail cq-transit-line-6" d="M394 46V137L425 168V197L468 240V276"/>
+              <path class="cq-transit-guide" d="M74 178V197M230 145V124M369 185L356 167M357 97L351 157M456 127L431 163M454 194L431 173"/>
+              <g class="cq-transit-stations">
+                <circle cx="74" cy="204" r="6"/><text x="56" y="233">磁器口</text>
+                <circle cx="169" cy="231" r="8"/><text x="168" y="256" text-anchor="middle">大坪</text>
+                <circle cx="230" cy="117" r="6"/><text x="230" y="101" text-anchor="middle">李子坝</text>
+                <circle cx="328" cy="231" r="8"/><text x="328" y="256" text-anchor="middle">较场口</text>
+                <circle cx="348" cy="164" r="6"/><text x="331" y="171" text-anchor="end">临江门</text>
+                <circle cx="425" cy="168" r="8"/><text x="413" y="145">小什字</text>
+                <circle cx="468" cy="240" r="6"/><text x="456" y="264" text-anchor="end">上新街</text>
+              </g>
+              <g class="cq-transit-pins">
+                <a href="#sight-jiefangbei" tabindex="-1"><circle cx="371" cy="193" r="14"/><text x="371" y="193">1</text></a>
+                <a href="#sight-hongyadong" tabindex="-1"><circle cx="357" cy="97" r="14"/><text x="357" y="97">2</text></a>
+                <a href="#sight-cableway" tabindex="-1"><circle cx="463" cy="119" r="14"/><text x="463" y="119">3</text></a>
+                <a href="#sight-ciqikou" tabindex="-1"><circle cx="74" cy="170" r="14"/><text x="74" y="170">4</text></a>
+                <a href="#sight-liziba" tabindex="-1"><circle cx="230" cy="147" r="14"/><text x="230" y="147">5</text></a>
+                <a href="#sight-guild" tabindex="-1"><circle cx="459" cy="195" r="14"/><text x="459" y="195">6</text></a>
+              </g>
+            </svg>
+            <figcaption>
+              <ul class="cq-transit-legend" aria-label="轨道线路">
+                <li><i class="cq-transit-line-1" aria-hidden="true"></i>1号线</li>
+                <li><i class="cq-transit-line-2" aria-hidden="true"></i>2号线</li>
+                <li><i class="cq-transit-line-6" aria-hidden="true"></i>6号线</li>
+              </ul>
+              <p>示意图，不按比例。图中只标注部分站点。</p>
+              <p>大坪、较场口换乘 1 / 2 号线，小什字换乘 1 / 6 号线。</p>
+            </figcaption>
+          </figure>
+          <div class="cq-transit-list">
+            <h3 id="cq-transit-urban-title">景点附近的车站</h3>
+            <ul>
+              <li><a href="#sight-jiefangbei"><span aria-hidden="true">1</span><strong>解放碑</strong></a><small>2号线 · 临江门</small></li>
+              <li><a href="#sight-hongyadong"><span aria-hidden="true">2</span><strong>洪崖洞</strong></a><small>2号线 · 临江门，或 1 / 6号线 · 小什字</small></li>
+              <li><a href="#sight-cableway"><span aria-hidden="true">3</span><strong>长江索道</strong></a><small>北站附近 · 1 / 6号线小什字</small></li>
+              <li><a href="#sight-ciqikou"><span aria-hidden="true">4</span><strong>磁器口古镇</strong></a><small>1号线 · 磁器口</small></li>
+              <li><a href="#sight-liziba"><span aria-hidden="true">5</span><strong>李子坝站</strong></a><small>2号线 · 李子坝</small></li>
+              <li><a href="#sight-guild"><span aria-hidden="true">6</span><strong>湖广会馆</strong></a><small>1 / 6号线 · 小什字</small></li>
+            </ul>
+            <p class="cq-transit-tip"><strong>在渝中步行</strong>　解放碑、洪崖洞、索道北站和湖广会馆可串联游览，留意坡道和楼梯。</p>
+            <a class="cq-transit-source" href="https://jtj.cq.gov.cn/zwgk_240/zfxxgkml/gggs/tzgg/202503/t20250305_14373572.html">重庆市交通运输委员会 · 轨道交通线网图</a>
+          </div>
+        </section>
+        <section class="cq-transit-view" id="cq-transit-outer" data-cq-map-panel="outer" aria-labelledby="cq-transit-outer-title">
+          <figure class="cq-transit-figure">
+            <svg class="cq-transit-map cq-transit-overview" viewBox="0 0 520 260" aria-hidden="true" focusable="false">
+              <path class="cq-transit-water" d="M17 214C86 220 137 200 201 171S287 151 316 130 379 103 408 107 462 82 530 64"/>
+              <path class="cq-transit-orientation" d="M222 162L67 113M222 162L163 68M222 162L344 207M222 162L446 71"/>
+              <text class="cq-transit-river-label" x="320" y="125">长江</text>
+              <path class="cq-transit-north" d="M495 51V21M488 28L495 21 502 28"/>
+              <text class="cq-transit-river-label" x="495" y="70" text-anchor="middle">北</text>
+              <g class="cq-transit-pins">
+                <a href="#sight-dazu" tabindex="-1"><circle cx="67" cy="113" r="14"/><text x="67" y="113">7</text></a>
+                <a href="#sight-wulong" tabindex="-1"><circle cx="344" cy="207" r="14"/><text x="344" y="207">8</text></a>
+                <a href="#sight-baidi" tabindex="-1"><circle cx="446" cy="71" r="14"/><text x="446" y="71">9</text></a>
+                <a href="#sight-diaoyu" tabindex="-1"><circle cx="163" cy="68" r="14"/><text x="163" y="68">10</text></a>
+              </g>
+              <g class="cq-transit-places">
+                <text x="67" y="147" text-anchor="middle">大足</text>
+                <text x="344" y="243" text-anchor="middle">武隆</text>
+                <text x="446" y="108" text-anchor="middle">奉节</text>
+                <text x="163" y="44" text-anchor="middle">合川</text>
+              </g>
+              <a class="cq-transit-main-city" href="#cq-transit-urban" data-cq-show-urban tabindex="-1">
+                <circle cx="222" cy="162" r="15"/><circle cx="222" cy="162" r="5"/>
+                <text x="222" y="201" text-anchor="middle">重庆主城</text>
+              </a>
+            </svg>
+            <figcaption><p>方位示意图，不按比例。虚线仅表示相对方向。</p></figcaption>
+          </figure>
+          <div class="cq-transit-list">
+            <h3 id="cq-transit-outer-title">主城以外的景点</h3>
+            <ul>
+              <li><a href="#sight-dazu"><span aria-hidden="true">7</span><strong>大足石刻</strong></a><small>大足区 · 主城以西</small></li>
+              <li><a href="#sight-wulong"><span aria-hidden="true">8</span><strong>武隆天生三桥</strong></a><small>武隆区 · 主城东南</small></li>
+              <li><a href="#sight-baidi"><span aria-hidden="true">9</span><strong>白帝城 · 瞿塘峡</strong></a><small>奉节县 · 渝东北</small></li>
+              <li><a href="#sight-diaoyu"><span aria-hidden="true">10</span><strong>合川钓鱼城</strong></a><small>合川区 · 主城西北</small></li>
+            </ul>
+            <p class="cq-transit-tip">四处景点适合分开安排。按目的地查询城际铁路、公路客运和景区接驳。</p>
+            <a class="cq-transit-source" href="#cq-transit-urban" data-cq-show-urban>查看主城轨道示意图</a>
+          </div>
+        </section>
+        <section class="city-route" id="route-planner" aria-labelledby="route-title">
+          <h3 id="route-title">查路线</h3>
+          <form class="city-route-form" action="https://api.map.baidu.com/direction" method="get" target="_blank" rel="noopener">
+            <label>起点
+              <input name="origin" list="cq-route-sights" required placeholder="输入车站、酒店或景点">
+            </label>
+            <label>终点
+              <input name="destination" list="cq-route-sights" required placeholder="选择景点或输入地点">
+            </label>
+            <label>出行方式
+              <select name="mode">
+                <option value="transit">公交 / 地铁</option>
+                <option value="walking">步行</option>
+                <option value="driving">驾车</option>
+              </select>
+            </label>
+            <input type="hidden" name="region" value="重庆">
+            <input type="hidden" name="output" value="html">
+            <input type="hidden" name="src" value="webapp.wzqls.lifecoach">
+            <button class="btn primary" type="submit">在百度地图查路线</button>
+            <datalist id="cq-route-sights">
+              <option value="解放碑步行街"></option>
+              <option value="洪崖洞民俗风貌区"></option>
+              <option value="长江索道北站"></option>
+              <option value="磁器口古镇"></option>
+              <option value="李子坝地铁站"></option>
+              <option value="湖广会馆"></option>
+              <option value="大足石刻景区"></option>
+              <option value="武隆天生三桥景区"></option>
+              <option value="奉节白帝城瞿塘峡景区"></option>
+              <option value="合川钓鱼城景区"></option>
+            </datalist>
+          </form>
+        </section>
+      </section>
       <section class="city-sights" id="sights" aria-labelledby="sights-title">
         <h2 id="sights-title">著名景点</h2>
         <div class="city-sight-group">
@@ -210,7 +409,10 @@
               <h4>白帝城·瞿塘峡</h4>
               <p class="city-district">奉节县</p>
               <p>白帝城在三峡西入口附近，向东可望见夔门和瞿塘峡两岸的峭壁。</p>
-              <a class="city-source" href="https://www.cq.gov.cn/zjcq/cycq/zmjd/zqaaaaajjq/202606/t20260604_15729050.html">重庆市人民政府 · 白帝城·瞿塘峡</a>
+              <div class="city-event-links">
+                <a class="city-source" href="https://www.cq.gov.cn/zjcq/cycq/zmjd/zqaaaaajjq/202606/t20260604_15729050.html">重庆市人民政府 · 白帝城·瞿塘峡</a>
+                <a class="city-source" href="#lit-baidi">读《早发白帝城》</a>
+              </div>
             </article>
             <article class="city-sight" id="sight-diaoyu">
               <h4>合川钓鱼城</h4>
