@@ -85,6 +85,106 @@
   background: var(--soft);
 }
 
+.city-toc {
+  margin-top: 1.05rem;
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  background: var(--paper);
+}
+
+.city-toc summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .7rem;
+  padding: .62rem .85rem;
+  color: var(--accent-dark);
+  cursor: pointer;
+  list-style: none;
+  font-size: .9rem;
+  font-weight: 650;
+}
+
+.city-toc summary::-webkit-details-marker {
+  display: none;
+}
+
+.city-toc summary::after {
+  content: "";
+  width: .38rem;
+  height: .38rem;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.city-toc details[open] summary::after {
+  transform: rotate(225deg);
+}
+
+.city-toc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem .85rem;
+  padding: .15rem .85rem .85rem;
+}
+
+.city-toc-group p {
+  margin: 0 0 .1rem;
+  color: var(--muted);
+  font-size: .78rem;
+}
+
+.city-toc-group ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.city-toc-group a {
+  display: inline-block;
+  padding: .17rem 0;
+  color: var(--accent-dark);
+  font-size: .83rem;
+  line-height: 1.42;
+  text-underline-offset: .2em;
+}
+
+.city-with-toc > main {
+  min-width: 0;
+}
+
+.city-with-toc .city-intro {
+  padding-top: clamp(1.55rem, 5vw, 3rem);
+}
+
+@media (min-width: 880px) {
+  .city-shell.city-with-toc {
+    display: grid;
+    width: min(68rem, calc(100% - clamp(2rem, 9vw, 7rem)));
+    grid-template-columns: minmax(10.75rem, 13rem) minmax(0, 1fr);
+    column-gap: clamp(1.35rem, 4vw, 2.65rem);
+    align-items: start;
+  }
+
+  .city-with-toc > .city-header,
+  .city-with-toc > .city-footer {
+    grid-column: 1 / -1;
+  }
+
+  .city-with-toc .city-toc {
+    position: sticky;
+    top: 1rem;
+    max-height: calc(100vh - 2rem);
+    margin-top: clamp(1.55rem, 5vw, 3rem);
+    overflow: auto;
+  }
+
+  .city-toc-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .city-shell-with-contents {
   width: min(67rem, calc(100% - clamp(2rem, 9vw, 7rem)));
 }
@@ -588,6 +688,21 @@
   line-height: 1.4;
 }
 
+.city-culture-entry h3 {
+  margin: 0 0 .55rem;
+  color: var(--accent-dark);
+  font-size: 1.05rem;
+}
+
+.city-food-list {
+  margin: 0 0 .55rem;
+  padding-inline-start: 1.25rem;
+}
+
+.city-food-list li + li {
+  margin-top: .28rem;
+}
+
 .city-culture-entry p {
   margin: .45rem 0 .7rem;
 }
@@ -873,4 +988,31 @@
   .city-history-map-river {
     font-size: 19px;
   }
+}
+
+.city-history-context {
+  margin-top: 1.55rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 1rem;
+}
+
+.city-history-context h3 {
+  margin: 0 0 .45rem;
+  color: var(--accent-dark);
+  font-size: 1.13rem;
+}
+
+.city-history-context > p {
+  max-width: 43rem;
+  margin: 0 0 .75rem;
+}
+
+.city-context-list {
+  margin: .35rem 0 .55rem;
+  padding-left: 1.2rem;
+}
+
+.city-context-list li + li {
+  margin-top: .18rem;
 }
