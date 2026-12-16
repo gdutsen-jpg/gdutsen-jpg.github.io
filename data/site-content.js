@@ -19,9 +19,27 @@ globalThis.GomokuPublishedContent = {
     "cooking!!"
   ],
   "visited": {
-    "world": [],
+    "world": [
+      "AUT",
+      "CHN",
+      "CZE",
+      "HUN",
+      "ITA",
+      "KOR",
+      "SGP",
+      "VAT"
+    ],
     "china": [
-      "CN-GD"
+      "CN-BJ",
+      "CN-CQ",
+      "CN-FJ",
+      "CN-GD",
+      "CN-HE",
+      "CN-SC",
+      "CN-SH",
+      "CN-XJ",
+      "CN-YN",
+      "CN-ZJ"
     ]
   },
   "cuisines": [

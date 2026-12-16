@@ -8,12 +8,67 @@
   const width = 540;
   const height = 340;
   const kinds = { popular: '热门', quiet: '小众' };
-  const localViews = new Set(['HANGZHOU', 'ROME', 'PRAGUE', 'BUDAPEST', 'SEOUL', 'BUSAN', 'VAT', 'SGP']);
+  const localViews = {
+    HANGZHOU: '杭州', ROME: '罗马', PRAGUE: '布拉格', BUDAPEST: '布达佩斯',
+    SEOUL: '首尔', BUSAN: '釜山', VAT: '梵蒂冈', SGP: '新加坡',
+  };
 
   function element(name, attributes) {
     const node = document.createElementNS(namespace, name);
     for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
     return node;
+  }
+
+  function numberKey(number) {
+    const key = document.createElement('span');
+    key.className = 'city-place-key';
+    key.textContent = number;
+    return key;
+  }
+
+  function addLegend(svg, area, places) {
+    const stage = document.createElement('div');
+    stage.className = 'city-place-stage';
+    const legend = document.createElement('div');
+    legend.className = 'city-place-legend';
+    legend.setAttribute('role', 'group');
+    legend.setAttribute('aria-label', `${area}景点图例`);
+
+    const heading = document.createElement('p');
+    heading.className = 'city-place-legend-title';
+    heading.textContent = `${area} · 景点图例`;
+    const colors = document.createElement('ul');
+    colors.className = 'city-place-legend-colors';
+    colors.setAttribute('role', 'list');
+    const presentKinds = new Set(places.map(({ item }) => item.dataset.kind));
+    for (const [kind, name] of Object.entries(kinds)) {
+      if (!presentKinds.has(kind)) continue;
+      const entry = document.createElement('li');
+      entry.dataset.kind = kind;
+      entry.textContent = `${name}景点`;
+      colors.append(entry);
+    }
+
+    const list = document.createElement('ol');
+    list.className = 'city-place-legend-list';
+    list.setAttribute('role', 'list');
+    for (const [index, { item, title, kind }] of places.entries()) {
+      const entry = document.createElement('li');
+      entry.dataset.kind = item.dataset.kind;
+      const link = document.createElement('a');
+      const name = title.textContent.trim();
+      const text = document.createElement('span');
+      text.textContent = name;
+      link.href = `#${item.id}`;
+      link.setAttribute('aria-label', `${index + 1} ${name}，${kind}景点`);
+      link.append(numberKey(index + 1), text);
+      entry.append(link);
+      list.append(entry);
+    }
+
+    legend.append(heading, colors, list);
+    svg.before(stage);
+    stage.append(svg, legend);
   }
 
   function projectChina(longitude, latitude) {
@@ -65,7 +120,7 @@
   function render(section) {
     const svg = section.querySelector('.city-place-svg');
     const code = section.dataset.placeMap;
-    const local = localViews.has(code);
+    const local = localViews[code];
     const china = code.startsWith('CN-');
     const region = local ? null : (china ? maps.china : maps.world).regions.find(item => item.id === code);
     const items = [...section.querySelectorAll('.city-place-list > li[data-lat][data-lon]')];
@@ -84,6 +139,7 @@
       Number.isFinite(location.x) && Number.isFinite(location.y));
     if (!places.length) return;
 
+    addLegend(svg, local || region.name, places);
     svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
     const base = element('g', { 'aria-hidden': 'true' });
     const outline = region ? element('path', { d: region.path, class: 'city-place-outline' }) : null;
@@ -145,13 +201,10 @@
       link.append(hitArea, badge, name);
       svg.append(link);
 
-      const key = document.createElement('span');
-      key.className = 'city-place-key';
-      key.textContent = number;
       const tag = document.createElement('span');
       tag.className = 'city-place-kind';
       tag.textContent = kind;
-      title.prepend(key);
+      title.prepend(numberKey(number));
       title.append(tag);
     }
   }
