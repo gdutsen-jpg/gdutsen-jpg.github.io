@@ -117,6 +117,16 @@
     return point;
   }
 
+  function coastlinePath(rings, project) {
+    return rings.map(ring => {
+      const points = ring.map(([longitude, latitude]) => {
+        const { x, y } = project(longitude, latitude);
+        return `${x.toFixed(6)} ${y.toFixed(6)}`;
+      });
+      return `M${points.join('L')}Z`;
+    }).join('');
+  }
+
   function render(section) {
     const svg = section.querySelector('.city-place-svg');
     const code = section.dataset.placeMap;
@@ -127,7 +137,7 @@
     if (!svg || (!local && !region) || !items.length) return;
 
     const referenceLatitude = Number(items[0].dataset.lat) * Math.PI / 180;
-    // City views use a north-up grid because the world outlines are too coarse at street scale.
+    // Local maps use the same north-up projection for coastlines and attractions.
     const projectLocal = (longitude, latitude) => ({ x: longitude * Math.cos(referenceLatitude), y: -latitude });
     const project = local ? projectLocal : china ? projectChina : projectWorld;
     const places = items.map(item => ({
@@ -142,7 +152,9 @@
     addLegend(svg, local || region.name, places);
     svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
     const base = element('g', { 'aria-hidden': 'true' });
-    const outline = region ? element('path', { d: region.path, class: 'city-place-outline' }) : null;
+    const coastline = local && globalThis.GomokuLocalCoastlines?.[code];
+    const outlinePath = coastline?.length ? coastlinePath(coastline, project) : region?.path;
+    const outline = outlinePath ? element('path', { d: outlinePath, class: 'city-place-outline' }) : null;
     if (outline) base.append(outline);
     svg.append(base);
     svg.removeAttribute('hidden');
@@ -166,7 +178,7 @@
     const offsetY = (height - spanY * scale) / 2 - top * scale;
     base.setAttribute('transform', `translate(${offsetX} ${offsetY}) scale(${scale})`);
 
-    if (local) {
+    if (local && !outline) {
       const grid = element('g', { class: 'city-place-grid', 'aria-hidden': 'true' });
       for (let x = 45; x < width; x += 45) grid.append(element('line', { x1: x, x2: x, y1: 0, y2: height }));
       for (let y = 35; y < height; y += 45) grid.append(element('line', { x1: 0, x2: width, y1: y, y2: y }));

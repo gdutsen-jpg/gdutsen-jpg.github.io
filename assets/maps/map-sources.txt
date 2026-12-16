@@ -27,3 +27,9 @@ The centerlines are simplified and aligned to the existing China map's Albers Eq
 Travel display
 The world map uses Equal Earth. The China map uses Albers Equal Area.
 Coordinates are reduced to suit a browser display. The simplified outlines follow Natural Earth's geographic depiction and are intended to label travel entries.
+
+Singapore attraction map
+Singapore Land Authority, National Map Polygon, accessed 2026-12-17.
+https://data.gov.sg/datasets/d_29f066d67df3eae91df8a42f443863c8/view
+Singapore Open Data Licence 1.0: https://data.gov.sg/open-data-licence
+Coastal outlines are simplified for display in the local longitude and latitude projection.
