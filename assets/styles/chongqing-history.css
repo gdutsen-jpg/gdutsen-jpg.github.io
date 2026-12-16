@@ -832,6 +832,24 @@
   margin-top: auto;
 }
 
+.city-industry-context {
+  margin-top: 1.4rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.city-industry-context h3 {
+  margin: 0 0 .65rem;
+  color: var(--accent-dark);
+  font-size: 1.12rem;
+  line-height: 1.4;
+}
+
+.city-industry-context p {
+  margin: .6rem 0 0;
+  line-height: 1.75;
+}
+
 .city-route-form {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto auto;
