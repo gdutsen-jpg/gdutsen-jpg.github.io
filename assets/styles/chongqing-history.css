@@ -256,7 +256,12 @@
 @media (min-width: 800px) {
   .city-history-layout {
     display: grid;
-    grid-template: "contents intro" auto "contents timeline" auto "contents sights" auto / minmax(9rem, 12rem) minmax(0, 1fr);
+    grid-template:
+      "contents intro" auto
+      "contents timeline" auto
+      "contents industries" auto
+      "contents sights" auto
+      / minmax(9rem, 12rem) minmax(0, 1fr);
     column-gap: clamp(1.25rem, 4vw, 3rem);
   }
 
@@ -266,6 +271,7 @@
   }
 
   .city-history-layout > .city-timeline { grid-area: timeline; }
+  .city-history-layout > .city-industries { grid-area: industries; }
   .city-history-layout > .city-sights { grid-area: sights; }
 
   .city-contents {
