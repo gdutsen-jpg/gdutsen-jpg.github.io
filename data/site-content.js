@@ -34,6 +34,7 @@ globalThis.GomokuPublishedContent = {
       "CN-CQ",
       "CN-FJ",
       "CN-GD",
+      "CN-GX",
       "CN-HE",
       "CN-SC",
       "CN-SH",

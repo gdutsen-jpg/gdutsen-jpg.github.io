@@ -10,7 +10,7 @@
     'assets/scripts/birthday.js?v=20261214-simpler-dates',
     appScript,
     'assets/scripts/daylight-theme.js?v=20261211-reverse-daylight',
-    'data/site-content.js?v=20261216-visited-maps',
+    'data/site-content.js?v=20261216-guangxi-visit',
     'assets/scripts/browser-backup.js',
     'assets/scripts/weekend-wheel.js?v=20261211-cafeteria-power',
     'assets/maps/travel-map-data.js',
