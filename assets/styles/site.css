@@ -75,8 +75,10 @@ dialog{padding:0;border:1px solid var(--line);border-radius:17px;box-shadow:0 28
   --accent-line: #ba9bb2;
   --accent-shadow: #7749641c;
   --map-land: #e6dde9;
-  --map-hover: #cab1c8;
-  --map-visited: #cfc2d8;
+  --map-hover: #c3b4ce;
+  --map-visited: #d1c4da;
+  --map-river-yangtze: #77919d;
+  --map-river-yellow: #9a816e;
 }
 
 @supports (color: color-mix(in srgb, white, black)) {
@@ -89,9 +91,11 @@ dialog{padding:0;border:1px solid var(--line);border-radius:17px;box-shadow:0 28
     --lavender: color-mix(in srgb, var(--daylight-paper), var(--daylight-tint) 65%);
     --accent-line: color-mix(in srgb, var(--daylight-tint), var(--accent) 38%);
     --accent-shadow: color-mix(in srgb, var(--accent-dark) 11%, transparent);
-    --map-land: color-mix(in srgb, var(--daylight-paper), var(--daylight-tint) 86%);
-    --map-hover: color-mix(in srgb, var(--map-land), var(--accent) 35%);
-    --map-visited: color-mix(in srgb, var(--map-land), var(--accent) 25%);
+    --map-land: color-mix(in srgb, var(--daylight-paper, #fcfafc), var(--daylight-tint, #e9ddef) 86%);
+    --map-hover: color-mix(in srgb, var(--daylight-tint, #e9ddef), var(--accent) 32%);
+    --map-visited: color-mix(in srgb, var(--daylight-tint, #e9ddef), var(--accent) 22%);
+    --map-river-yangtze: color-mix(in srgb, var(--daylight-tint, #e9ddef), #3d6679 68%);
+    --map-river-yellow: color-mix(in srgb, var(--daylight-tint, #e9ddef), #77512e 66%);
   }
 }
 
@@ -453,11 +457,11 @@ select {
 }
 
 :is(.china-map-river-line, .china-map-legend li)[data-river="yangtze"] {
-  --river-line: #477f96;
+  --river-line: var(--map-river-yangtze);
 }
 
 :is(.china-map-river-line, .china-map-legend li)[data-river="yellow"] {
-  --river-line: #a87242;
+  --river-line: var(--map-river-yellow);
 }
 
 .travel-map .china-map-river-line,
@@ -466,6 +470,10 @@ select {
   stroke: var(--river-line);
   stroke-linecap: round;
   stroke-width: 1.25px;
+}
+
+.china-map-river-line[data-river="yellow"] {
+  stroke-dasharray: 4 2;
 }
 
 .china-map-legend {
@@ -491,6 +499,10 @@ select {
   border-top: 2px solid var(--river-line);
   border-radius: 1px;
 }
+.china-map-legend li[data-river="yellow"]::before {
+  border-top-style: dashed;
+}
+
 .travel-visited {
   display: flex;
   flex-wrap: wrap;
