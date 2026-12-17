@@ -29,6 +29,6 @@
     controls.querySelector('[data-cq-map-view="urban"]')?.focus();
   });
 
-  show('outer');
+  show(window.location.hash === '#cq-transit-urban' ? 'urban' : 'outer');
   controls.hidden = false;
 })();
