@@ -43,6 +43,17 @@ globalThis.GomokuNotebook = {
       "link": "",
       "createdAt": 1797601143550,
       "updatedAt": 1797601143550
+    },
+    {
+      "id": "notebook-6b0384c3-7de2-4448-9815-0ee23699b51c",
+      "section": "travel",
+      "type": "wishlist",
+      "title": "挪威",
+      "body": "",
+      "place": "",
+      "link": "",
+      "createdAt": 1797601154346,
+      "updatedAt": 1797601154346
     }
   ]
 };
