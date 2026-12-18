@@ -1,6 +1,6 @@
-// Natural Earth 5.0.0, public-domain rivers and lake centerlines.
+// Yangtze and Yellow River linework from Natural Earth 5.0.0.
 // Matched to the China map's Albers Equal Area viewBox; see map-sources.txt.
-globalThis.GomokuChinaRivers = [
+globalThis.GomokuChinaMapLines = [
   {
     id: "yangtze",
     name: "长江",
@@ -27,5 +27,11 @@ globalThis.GomokuChinaRivers = [
       "M722 444L722 440L725 435L730 432L732 427L739 423L740 420L741 420L742 417L750 409L753 402L758 399L760 393L765 390L766 387L771 386L776 383L777 378L781 377L787 371L791 372L793 371",
       "M722 444L719 447L707 447L705 449L695 447L691 451L685 452L668 447L665 449L663 452L655 454L651 458L644 460L639 459",
     ].join(''),
+  },
+  {
+    id: "qinling-huaihe",
+    name: "秦岭—淮河线（示意）",
+    // Generalized route through the Qinling Mountains and the Huai River basin.
+    path: "M518 454L526 461L543 465L562 468L576 475L594 477L609 477L625 474L643 476L660 480L672 481L683 488L692 499L699 506L707 505L714 507L723 507L733 504L742 502L748 498L752 499L759 498L764 494L774 486L784 481L793 479L801 474L806 468L814 460L819 455L824 452",
   },
 ];

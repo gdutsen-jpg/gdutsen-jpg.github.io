@@ -24,6 +24,13 @@ The 1:110 million version of the same dataset supplies the final Yangtze estuary
 https://www.naturalearthdata.com/downloads/110m-physical-vectors/
 The centerlines are simplified and aligned to the existing China map's Albers Equal Area projection.
 
+Qinling–Huaihe Line
+The nationwide map uses a schematic line from Gansu through the Qinling Mountains to the Huai River and its Yellow Sea outlet, aligned to the China map projection.
+Chinese Society for Geodesy, Photogrammetry and Cartography: https://www.csgpc.org/detail/24448.html
+The central Huai River segment is simplified from Natural Earth 5.1.2 1:10 million Rivers and Lake Centerlines (Huai).
+https://github.com/nvkelso/natural-earth-vector/blob/v5.1.2/geojson/ne_10m_rivers_lake_centerlines.geojson
+The Ministry of Ecology and Environment documents the Huai River outlet at Biandan Port: https://www.mee.gov.cn/xxgk2018/xxgk/xxgk11/201801/t20180115_629978.html
+
 Travel display
 The world map uses Equal Earth. The China map uses Albers Equal Area.
 Coordinates are reduced to suit a browser display. The simplified outlines follow Natural Earth's geographic depiction and are intended to label travel entries.

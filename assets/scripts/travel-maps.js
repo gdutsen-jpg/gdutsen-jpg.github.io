@@ -9,22 +9,23 @@
   const maps = globalThis.GomokuTravelMaps;
   const state = document.getElementById('embedded-state');
 
-  function addChinaRivers(svg, legend) {
-    const rivers = globalThis.GomokuChinaRivers;
-    if (!rivers?.length || !legend) return;
+  function addChinaMapLines(svg, legend) {
+    const features = globalThis.GomokuChinaMapLines;
+    if (!features?.length || !legend) return;
 
     const overlay = document.createElementNS(svgNamespace, 'g');
-    overlay.setAttribute('class', 'china-map-rivers');
+    overlay.setAttribute('class', 'china-map-lines');
+    overlay.setAttribute('aria-hidden', 'true');
     overlay.setAttribute('pointer-events', 'none');
-    for (const { id, name, path } of rivers) {
+    for (const { id, name, path } of features) {
       const line = document.createElementNS(svgNamespace, 'path');
-      line.setAttribute('class', 'china-map-river-line');
+      line.setAttribute('class', 'china-map-line');
       line.setAttribute('d', path);
-      line.dataset.river = id;
+      line.dataset.mapLine = id;
       overlay.append(line);
 
       const item = document.createElement('li');
-      item.dataset.river = id;
+      item.dataset.mapLine = id;
       item.textContent = name;
       legend.append(item);
     }
@@ -81,7 +82,7 @@
       svg.append(link ?? path);
       paths.set(id, { path, label, name });
     }
-    if (kind === 'china') addChinaRivers(svg, panel.querySelector('.china-map-legend'));
+    if (kind === 'china') addChinaMapLines(svg, panel.querySelector('.china-map-legend'));
     addMapPins(svg);
 
     let total = '';
