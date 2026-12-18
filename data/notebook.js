@@ -21,6 +21,17 @@ globalThis.GomokuNotebook = {
       "link": "",
       "createdAt": 1797601081462,
       "updatedAt": 1797601081462
+    },
+    {
+      "id": "notebook-d29b08cf-d5a5-4a5c-9cde-a714354a426d",
+      "section": "home",
+      "type": "other",
+      "title": "舞蹈/健身房/音乐房设计灵感",
+      "body": "",
+      "place": "",
+      "link": "",
+      "createdAt": 1797601111736,
+      "updatedAt": 1797601111736
     }
   ]
 };
