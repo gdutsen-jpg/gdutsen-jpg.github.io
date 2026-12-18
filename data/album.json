@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "albumId": "gomoku-github-pages-shared",
-  "revision": "published-bc3d624e-86f1-400a-b8d2-73c572417fe1",
+  "revision": "published-bc7e5397-94c5-4782-adf7-cd772e380845",
   "settings": {
     "nameOne": "森",
     "nameTwo": "芷",
@@ -21,7 +21,18 @@
       "favorite": false,
       "photos": [],
       "updatedAt": 1797601936043
+    },
+    {
+      "id": "published-bc7e5397-94c5-4782-adf7-cd772e380845",
+      "date": "2026-12-18",
+      "title": "我有什么爱好",
+      "story": "储备类：\n\n运动类：\n\n",
+      "location": "",
+      "category": "留言墙",
+      "favorite": false,
+      "photos": [],
+      "updatedAt": 1797602756194
     }
   ],
-  "updatedAt": 1797601936043
+  "updatedAt": 1797602756194
 }
