@@ -10,17 +10,17 @@
     'assets/scripts/birthday.js?v=20261214-simpler-dates',
     appScript,
     'assets/scripts/daylight-theme.js?v=20261211-reverse-daylight',
-    'data/site-content.js?v=20261216-guangxi-visit',
+    'data/site-content.js?v=20261218-hunan-anhui-visit',
     'assets/scripts/browser-backup.js',
     'assets/scripts/weekend-wheel.js?v=20261211-cafeteria-power',
     'assets/maps/travel-map-data.js',
     'assets/maps/regional-map-data.js?v=20261129-plog-maps',
     'assets/scripts/visited-places.js?v=20261129-plog-maps',
-    'assets/maps/china-rivers.js?v=20261218-qinling-huaihe',
+    'assets/maps/china-rivers.js?v=20261218-china-geography',
     'assets/scripts/travel-maps.js?v=20261218-qinling-huaihe',
   ];
   const styleFiles = [
-    'assets/styles/site.css?v=20261218-qinling-huaihe',
+    'assets/styles/site.css?v=20261218-china-geography',
     'assets/styles/wheels.css?v=20261211-cafeteria-power',
     'assets/styles/daylight-bar.css?v=20261210-petal-daylight',
   ];

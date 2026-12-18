@@ -30,12 +30,14 @@ globalThis.GomokuPublishedContent = {
       "VAT"
     ],
     "china": [
+      "CN-AH",
       "CN-BJ",
       "CN-CQ",
       "CN-FJ",
       "CN-GD",
       "CN-GX",
       "CN-HE",
+      "CN-HN",
       "CN-SC",
       "CN-SH",
       "CN-XJ",

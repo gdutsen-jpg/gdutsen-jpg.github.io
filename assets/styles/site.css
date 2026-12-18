@@ -79,7 +79,8 @@ dialog{padding:0;border:1px solid var(--line);border-radius:17px;box-shadow:0 28
   --map-visited: #d1c4da;
   --map-river-yangtze: #77919d;
   --map-river-yellow: #9a816e;
-  --map-boundary-qinling-huaihe: #527662;
+  --map-river-huai: #739b9b;
+  --map-range-qinling: #889e7e;
 }
 
 @supports (color: color-mix(in srgb, white, black)) {
@@ -97,7 +98,6 @@ dialog{padding:0;border:1px solid var(--line);border-radius:17px;box-shadow:0 28
     --map-visited: color-mix(in srgb, var(--daylight-tint, #e9ddef), var(--accent) 22%);
     --map-river-yangtze: color-mix(in srgb, var(--daylight-tint, #e9ddef), #3d6679 68%);
     --map-river-yellow: color-mix(in srgb, var(--daylight-tint, #e9ddef), #77512e 66%);
-    --map-boundary-qinling-huaihe: color-mix(in srgb, var(--daylight-tint, #e9ddef), #2e6149 76%);
   }
 }
 
@@ -398,6 +398,12 @@ select {
 .travel-map-panel {
   min-width: 0;
 }
+
+#china-map {
+  --map-visited: #d2c8df;
+  --map-hover: #c8bcd8;
+}
+
 .travel-map-panel h3 {
   margin: 0 0 5px;
   font: 400 18px/1.35 var(--serif);
@@ -466,8 +472,12 @@ select {
   --geographic-line: var(--map-river-yellow);
 }
 
-:is(.china-map-line, .china-map-legend li)[data-map-line="qinling-huaihe"] {
-  --geographic-line: var(--map-boundary-qinling-huaihe);
+:is(.china-map-line, .china-map-legend li)[data-map-line="huai"] {
+  --geographic-line: var(--map-river-huai);
+}
+
+:is(.china-map-line, .china-map-legend li)[data-map-line="qinling"] {
+  --geographic-line: var(--map-range-qinling);
 }
 
 .travel-map .china-map-line,
@@ -482,9 +492,9 @@ select {
   stroke-dasharray: 4 2;
 }
 
-.china-map-line[data-map-line="qinling-huaihe"] {
-  stroke-dasharray: 1 3;
-  stroke-width: 1.5px;
+.china-map-line[data-map-line="qinling"] {
+  stroke-width: 3px;
+  stroke-opacity: .78;
 }
 
 .china-map-legend {
@@ -515,8 +525,20 @@ select {
   border-top-style: dashed;
 }
 
-.china-map-legend li[data-map-line="qinling-huaihe"]::before {
-  border-top-style: dotted;
+.china-map-legend li[data-map-line="qinling"]::before {
+  border-top-width: 3px;
+  opacity: .78;
+}
+
+.china-map-sources {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font: 10px/1.4 "PingFang SC", "Microsoft YaHei", sans-serif;
+  text-align: right;
+}
+
+.china-map-sources a {
+  color: inherit;
 }
 
 .travel-visited {
