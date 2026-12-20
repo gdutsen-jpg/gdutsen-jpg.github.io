@@ -101,16 +101,17 @@
   }
 
   function labelPosition(point, others, placed) {
-    if (others.every(other => other === point || Math.hypot(point.x - other.x, point.y - other.y) > 27)) {
+    const obstacles = [...others.filter(other => other !== point), ...placed];
+    if (obstacles.every(other => Math.hypot(point.x - other.x, point.y - other.y) > 27)) {
       return point;
     }
-    for (const distance of [26, 40, 54, 68, 82]) {
+    for (const distance of [26, 40, 54, 68, 82, 96, 110]) {
       for (const angle of [-45, 45, -135, 135, 0, 90, 180, 270]) {
         const radians = angle * Math.PI / 180;
         const x = point.x + distance * Math.cos(radians);
         const y = point.y + distance * Math.sin(radians);
         if (x < 24 || x > width - 32 || y < 39 || y > height - 24) continue;
-        if ([...others, ...placed].every(other => Math.hypot(x - other.x, y - other.y) > 27)) {
+        if (obstacles.every(other => Math.hypot(x - other.x, y - other.y) > 27)) {
           return { x, y };
         }
       }
@@ -118,7 +119,7 @@
     return point;
   }
 
-  function coastlinePath(rings, project) {
+  function geographicPath(rings, project) {
     return rings.map(ring => {
       const points = ring.map(([longitude, latitude]) => {
         const { x, y } = project(longitude, latitude);
@@ -126,6 +127,16 @@
       });
       return `M${points.join('L')}Z`;
     }).join('');
+  }
+
+  function addBoundarySource(section, boundary) {
+    const note = section.querySelector('.city-place-note');
+    if (!note || !boundary?.source) return;
+    note.append(` 轮廓为${boundary.name}（`);
+    const link = document.createElement('a');
+    link.href = boundary.source.url;
+    link.textContent = boundary.source.label;
+    note.append(link, '）。');
   }
 
   function render(section) {
@@ -138,7 +149,7 @@
     if (!svg || (!local && !region) || !items.length) return;
 
     const referenceLatitude = Number(items[0].dataset.lat) * Math.PI / 180;
-    // Local maps use the same north-up projection for coastlines and attractions.
+    // Local maps use the same north-up projection for outlines and attractions.
     const projectLocal = (longitude, latitude) => ({ x: longitude * Math.cos(referenceLatitude), y: -latitude });
     const project = local ? projectLocal : china ? projectChina : projectWorld;
     const places = items.map(item => ({
@@ -153,10 +164,12 @@
     addLegend(svg, local || region.name, places);
     svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
     const base = element('g', { 'aria-hidden': 'true' });
-    const coastline = local && globalThis.GomokuLocalCoastlines?.[code];
-    const outlinePath = coastline?.length ? coastlinePath(coastline, project) : region?.path;
+    const boundary = local && globalThis.GomokuLocalOutlines?.[code];
+    const rings = boundary?.rings ?? (local && globalThis.GomokuLocalCoastlines?.[code]);
+    const outlinePath = rings?.length ? geographicPath(rings, project) : region?.path;
     const outline = outlinePath ? element('path', { d: outlinePath, class: 'city-place-outline' }) : null;
     if (outline) base.append(outline);
+    addBoundarySource(section, boundary);
     svg.append(base);
     svg.removeAttribute('hidden');
 

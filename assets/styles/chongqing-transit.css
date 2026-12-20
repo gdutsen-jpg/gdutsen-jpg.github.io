@@ -80,6 +80,33 @@
   background: var(--soft);
 }
 
+.cq-transit-overview {
+  background: var(--paper);
+}
+
+.cq-map-context {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  margin: .5rem 0;
+  color: var(--muted);
+  font-size: .78rem;
+}
+
+.cq-map-context svg {
+  flex: 0 1 8rem;
+  display: block;
+  width: min(100%, 8rem);
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: .45rem;
+  background: var(--paper);
+}
+
+.cq-map-context p {
+  margin: 0;
+}
+
 .cq-transit-water {
   fill: none;
   stroke: var(--cq-water);

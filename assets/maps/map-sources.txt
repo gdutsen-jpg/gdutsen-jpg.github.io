@@ -47,3 +47,21 @@ Singapore Land Authority, National Map Polygon, accessed 2026-12-17.
 https://data.gov.sg/datasets/d_29f066d67df3eae91df8a42f443863c8/view
 Singapore Open Data Licence 1.0: https://data.gov.sg/open-data-licence
 Coastal outlines are simplified for display in the local longitude and latitude projection.
+
+Local attraction maps
+The local boundaries are simplified WGS84 rings. Outlines and landmarks use the same north-up projection.
+Data derived from OpenStreetMap are © OpenStreetMap contributors and licensed under ODbL 1.0: https://www.openstreetmap.org/copyright
+Shenzhen center: current OpenStreetMap road centerlines for Hongli Road, Caitian Road, Binhe Boulevard, and Xinzhou Road, traced from OpenFreeMap / OpenMapTiles.
+Futian District's center-area description: https://www.szft.gov.cn/xxgk/zwgk/gzxx/zsyz/content/post_4220793.html
+https://openfreemap.org/ and https://www.openmaptiles.org/
+Rome (relation 41485), Prague (435541), Budapest (1244004), and Vatican City (36989): OpenStreetMap administrative boundaries, snapshot 2026-12-20.
+Hangzhou combines the 2017 Xihu, Yuhang, Xiacheng, Shangcheng, Jianggan, and Gongshu district boundaries to cover the map's attractions.
+The Chongqing city-center insets combine the 2017 boundaries of the nine central districts.
+Both Chinese district datasets use geoBoundaries CHN-ADM3-62558664, derived from OpenStreetMap: https://www.geoboundaries.org/api/current/gbOpen/CHN/ADM3/
+Seoul and Busan combine their 2020 districts from geoBoundaries KOR-ADM2-91817680, sourced from City Population under CC BY 3.0.
+https://www.geoboundaries.org/api/current/gbOpen/KOR/ADM2/
+https://creativecommons.org/licenses/by/3.0/
+Chongqing municipality outline uses the Natural Earth China map described above.
+Chongqing points use OpenStreetMap features 589752618, 724042600 and 2411108613, UNESCO's South China Karst component 1248bis-006, and the UBC Baodingshan field record.
+https://whc.unesco.org/en/list/1248/maps/
+https://frogbear.org/portfolio-item/cluster-3-4-typologies-of-text-and-image-relations-cliffscaves/
