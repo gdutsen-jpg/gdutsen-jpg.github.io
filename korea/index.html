@@ -10,8 +10,8 @@
   <link rel="stylesheet" href="../assets/styles/chongqing-history.css?v=20261216-industry-context">
   <script src="../assets/scripts/daylight-theme.js?v=20261211-reverse-daylight" defer></script>
   <script src="../assets/maps/travel-map-data.js" defer></script>
-  <script src="../assets/maps/city-place-outlines.js?v=20261220-local-outlines" defer></script>
-  <script src="../assets/scripts/city-place-map.js?v=20261220-local-outlines" defer></script>
+  <script src="../assets/maps/city-place-outlines.js?v=20261220-region-maps" defer></script>
+  <script src="../assets/scripts/city-place-map.js?v=20261220-region-maps" defer></script>
 </head>
 <body class="city-history">
   <div class="city-shell city-shell-with-contents">
@@ -33,6 +33,7 @@
             <li><a href="#seoul-wartime">战争与城市发展</a></li>
             <li><a href="#seoul-today">体育与流行文化</a></li>
             <li><a href="#industries">韩国主要产业</a></li>
+            <li><a href="#sights">韩国城市位置</a></li>
             <li><a href="#seoul">首尔景点地图</a></li>
             <li><a href="#busan">釜山景点地图</a></li>
           </ul>
@@ -280,6 +281,17 @@
       </section>
       <section class="city-sights" id="sights" aria-labelledby="sights-title">
         <h2 id="sights-title">景点地图</h2>
+        <section class="city-place-map" id="korea-overview" aria-labelledby="korea-overview-title" data-place-map="KOR" data-legend-title="城市图例">
+          <h3 id="korea-overview-title">韩国全境</h3>
+          <svg class="city-place-svg" role="group" aria-label="韩国地图及首尔、釜山的位置，北在上" hidden></svg>
+          <p class="city-place-note">点击城市编号可查看对应的景点地图。</p>
+          <div hidden>
+            <ol class="city-place-list">
+              <li data-target="seoul" data-lat="37.5665" data-lon="126.9780" data-kind="popular"><h3>首尔</h3></li>
+              <li data-target="busan" data-lat="35.1796" data-lon="129.0756" data-kind="popular"><h3>釜山</h3></li>
+            </ol>
+          </div>
+        </section>
         <section class="city-place-map" id="seoul" aria-labelledby="seoul-sights-title" data-place-map="SEOUL">
           <h3 id="seoul-sights-title">首尔</h3>
           <svg class="city-place-svg" role="group" aria-label="首尔景点方位示意图，北在上" hidden></svg>

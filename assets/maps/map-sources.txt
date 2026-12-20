@@ -56,9 +56,16 @@ https://www.openstreetmap.org/relation/5664191
 https://polygons.openstreetmap.fr/index.py?id=5664191
 District reference map: https://www.szft.gov.cn/attachment/1/1756/1756537/10710737.pdf#page=6
 Rome (relation 41485), Prague (435541), Budapest (1244004), and Vatican City (36989): OpenStreetMap administrative boundaries, snapshot 2026-12-20.
-Hangzhou combines the 2017 Xihu, Yuhang, Xiacheng, Shangcheng, Jianggan, and Gongshu district boundaries to cover the map's attractions.
-The Chongqing city-center insets combine the 2017 boundaries of the nine central districts.
-Both Chinese district datasets use geoBoundaries CHN-ADM3-62558664, derived from OpenStreetMap: https://www.geoboundaries.org/api/current/gbOpen/CHN/ADM3/
+Hangzhou uses the complete municipal boundary, OpenStreetMap relation 3221112, snapshot 2026-12-20.
+https://www.openstreetmap.org/relation/3221112
+Hangzhou municipal geography: https://zfgb.hangzhou.gov.cn/10/105220253/t117220253054/518969.shtml
+Chongqing's maps use actual 2017 district boundaries. The wartime map covers all nine central districts, and the railway-landmark map shows Yuzhong and Shapingba.
+District shapes are from geoBoundaries CHN-ADM3-62558664, derived from OpenStreetMap: https://www.geoboundaries.org/api/current/gbOpen/CHN/ADM3/
+Chongqing landmarks are plotted in WGS84. Historical source geometry includes OpenStreetMap ways 734108976, 960058189, and 583430777. Linyuan, Baishiyi Airport and the Hongyan office use public Wikimedia reference coordinates.
+Railway-map landmark geometry uses OpenStreetMap features 589752618, 939578294, 1872567849, 1242282393, 6874556537, 866088553, 230584222 and 13844482901.
+Kulangsu, Weizhou Island and Mount Putuo are supplemented with OpenStreetMap coastline at province scale. Coastlines and landmarks use the same China Albers projection.
+Kulangsu and Weizhou Island coastline references: OpenStreetMap relations 10994474 and 11834553. Mount Putuo uses coastline segments including ways 9979552, 9995697 and 10015130.
+The Korea overview uses Natural Earth v5.1.1 Admin 0 Countries at 1:10 million, retaining the mainland and major islands.
 Seoul and Busan combine their 2020 districts from geoBoundaries KOR-ADM2-91817680, sourced from City Population under CC BY 3.0.
 https://www.geoboundaries.org/api/current/gbOpen/KOR/ADM2/
 https://creativecommons.org/licenses/by/3.0/

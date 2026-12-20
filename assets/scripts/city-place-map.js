@@ -9,9 +9,11 @@
   const height = 340;
   const kinds = { popular: '热门', quiet: '小众' };
   const localViews = {
-    HANGZHOU: '杭州', ROME: '罗马', PRAGUE: '布拉格', BUDAPEST: '布达佩斯',
-    SEOUL: '首尔', BUSAN: '釜山', VAT: '梵蒂冈', SGP: '新加坡',
+    HANGZHOU: '杭州市', ROME: '罗马', PRAGUE: '布拉格', BUDAPEST: '布达佩斯',
+    KOR: '韩国', SEOUL: '首尔', BUSAN: '釜山', VAT: '梵蒂冈', SGP: '新加坡',
     'SZ-FUTIAN': '深圳福田区',
+    'CQ-CENTRAL': '重庆中心城区',
+    'CQ-YUZHONG-SHAPINGBA': '渝中区与沙坪坝区',
   };
 
   function element(name, attributes) {
@@ -27,17 +29,17 @@
     return key;
   }
 
-  function addLegend(svg, area, places) {
+  function addLegend(svg, area, places, legendTitle) {
     const stage = document.createElement('div');
     stage.className = 'city-place-stage';
     const legend = document.createElement('div');
     legend.className = 'city-place-legend';
     legend.setAttribute('role', 'group');
-    legend.setAttribute('aria-label', `${area}景点图例`);
+    legend.setAttribute('aria-label', `${area}${legendTitle || '景点图例'}`);
 
     const heading = document.createElement('p');
     heading.className = 'city-place-legend-title';
-    heading.textContent = `${area} · 景点图例`;
+    heading.textContent = `${area} · ${legendTitle || '景点图例'}`;
     const colors = document.createElement('ul');
     colors.className = 'city-place-legend-colors';
     colors.setAttribute('role', 'list');
@@ -53,21 +55,23 @@
     const list = document.createElement('ol');
     list.className = 'city-place-legend-list';
     list.setAttribute('role', 'list');
-    for (const [index, { item, title, kind }] of places.entries()) {
+    for (const { item, title, kind, target, number } of places) {
       const entry = document.createElement('li');
       entry.dataset.kind = item.dataset.kind;
       const link = document.createElement('a');
       const name = title.textContent.trim();
       const text = document.createElement('span');
       text.textContent = name;
-      link.href = `#${item.id}`;
-      link.setAttribute('aria-label', `${index + 1} ${name}，${kind}景点`);
-      link.append(numberKey(index + 1), text);
+      link.href = `#${target}`;
+      link.setAttribute('aria-label', legendTitle ? `${number} ${name}` : `${number} ${name}，${kind}景点`);
+      link.append(numberKey(number), text);
       entry.append(link);
       list.append(entry);
     }
 
-    legend.append(heading, colors, list);
+    legend.append(heading);
+    if (!legendTitle) legend.append(colors);
+    legend.append(list);
     svg.before(stage);
     stage.append(svg, legend);
   }
@@ -129,10 +133,10 @@
     }).join('');
   }
 
-  function addBoundarySource(section, boundary) {
+  function addBoundarySource(section, boundary, prefix) {
     const note = section.querySelector('.city-place-note');
     if (!note || !boundary?.source) return;
-    note.append(` 轮廓为${boundary.name}（`);
+    note.append(` ${prefix}${boundary.name}（`);
     const link = document.createElement('a');
     link.href = boundary.source.url;
     link.textContent = boundary.source.label;
@@ -152,16 +156,19 @@
     // Local maps use the same north-up projection for outlines and attractions.
     const projectLocal = (longitude, latitude) => ({ x: longitude * Math.cos(referenceLatitude), y: -latitude });
     const project = local ? projectLocal : china ? projectChina : projectWorld;
-    const places = items.map(item => ({
+    const places = items.map((item, index) => ({
       item,
       title: item.querySelector('h3'),
       kind: kinds[item.dataset.kind],
+      number: item.dataset.number || index + 1,
+      target: item.dataset.target || item.id,
       location: project(Number(item.dataset.lon), Number(item.dataset.lat)),
-    })).filter(({ item, title, kind, location }) => item.id && title && kind &&
+    })).filter(({ target, title, kind, location }) => target && title && kind &&
       Number.isFinite(location.x) && Number.isFinite(location.y));
     if (!places.length) return;
 
-    addLegend(svg, local || region.name, places);
+    const legendTitle = section.dataset.legendTitle;
+    addLegend(svg, local || region.name, places, legendTitle);
     svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
     const base = element('g', { 'aria-hidden': 'true' });
     const boundary = local && globalThis.GomokuLocalOutlines?.[code];
@@ -169,14 +176,21 @@
     const outlinePath = rings?.length ? geographicPath(rings, project) : region?.path;
     const outline = outlinePath ? element('path', { d: outlinePath, class: 'city-place-outline' }) : null;
     if (outline) base.append(outline);
-    addBoundarySource(section, boundary);
+    const islands = globalThis.GomokuRegionalIslands?.[code];
+    if (islands) {
+      base.append(element('path', {
+        d: geographicPath(islands.rings, project), class: 'city-place-outline city-place-islands',
+      }));
+    }
+    addBoundarySource(section, boundary, '轮廓为');
+    addBoundarySource(section, islands, '补绘');
     svg.append(base);
     svg.removeAttribute('hidden');
 
     const points = places.map(place => place.location);
     const bounds = [...points];
-    if (outline) {
-      const boundsOfOutline = outline.getBBox();
+    if (base.childElementCount) {
+      const boundsOfOutline = base.getBBox();
       bounds.push(
         { x: boundsOfOutline.x, y: boundsOfOutline.y },
         { x: boundsOfOutline.x + boundsOfOutline.width, y: boundsOfOutline.y + boundsOfOutline.height },
@@ -207,14 +221,13 @@
 
     const markers = points.map(point => ({ x: point.x * scale + offsetX, y: point.y * scale + offsetY }));
     const labels = [];
-    for (const [index, { item, title, kind }] of places.entries()) {
+    for (const [index, { item, title, kind, target, number }] of places.entries()) {
       const position = markers[index];
       const label = labelPosition(position, markers, labels);
       labels.push(label);
-      const number = index + 1;
       const link = element('a', {
-        href: `#${item.id}`, tabindex: 0, class: 'city-place-marker',
-        'data-kind': item.dataset.kind, 'aria-label': `${number} ${title.textContent}，${kind}`,
+        href: `#${target}`, tabindex: 0, class: 'city-place-marker',
+        'data-kind': item.dataset.kind, 'aria-label': legendTitle ? `${number} ${title.textContent}` : `${number} ${title.textContent}，${kind}`,
       });
       if (label !== position) {
         link.append(element('line', { x1: position.x, y1: position.y, x2: label.x, y2: label.y }));

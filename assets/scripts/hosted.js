@@ -82,7 +82,7 @@
     copy.getElementById('visitor-stats-dialog')?.remove();
     copy.getElementById('album-games')?.remove();
     copy.querySelector('link[href^="assets/styles/album-games.css"]')?.remove();
-    copy.querySelectorAll('[data-map-region-link]').forEach(link => {
+    copy.querySelectorAll('[data-map-region-link], [data-online-page]').forEach(link => {
       link.setAttribute('href', new URL(link.getAttribute('href'), document.baseURI).href);
     });
     const cover = copy.getElementById('first-meeting-cover').content.querySelector('img');
