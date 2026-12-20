@@ -9,6 +9,8 @@
   <link rel="stylesheet" href="../assets/styles/site.css?v=20261220-map-palette">
   <link rel="stylesheet" href="../assets/styles/chongqing-history.css?v=20261216-industry-context">
   <script src="../assets/scripts/daylight-theme.js?v=20261211-reverse-daylight" defer></script>
+  <link rel="stylesheet" href="../assets/styles/muscle-map.css?v=1">
+  <script src="../assets/scripts/muscle-map.js?v=1" defer></script>
 </head>
 <body class="city-history">
   <div class="city-shell">
@@ -23,6 +25,126 @@
       </div>
       <section class="city-culture" id="fitness" aria-labelledby="fitness-title">
         <h2 id="fitness-title">健身知识</h2>
+        <section class="muscle-atlas" id="muscle-map" aria-labelledby="muscle-map-title">
+          <div class="muscle-atlas-heading">
+            <div>
+              <h3 id="muscle-map-title">人体肌群图</h3>
+              <p>悬停或点按身体上的色块，查看常见肌群的位置和作用。</p>
+            </div>
+            <a class="city-source" href="muscles/">打开肌群索引 <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="muscle-atlas-layout">
+            <div class="muscle-figures">
+              <figure class="muscle-figure">
+                <figcaption id="muscle-front">正面</figcaption>
+                <svg viewBox="0 0 240 519" role="group" aria-labelledby="muscle-front">
+                  <g class="muscle-silhouette" aria-hidden="true">
+                    <path d="M120 66H105L103 76C96 81 89 82 80 83C65 86 56 94 53 109C50 119 50 135 45 150L34 177C27 187 25 199 23 213L18 240C11 252 8 266 12 277C14 279 17 276 18 273L23 260L21 281C21 286 25 287 28 282L36 255L42 244C44 235 47 222 50 214C54 200 58 193 59 180L67 155L76 136C80 153 84 170 83 188C80 204 73 216 72 236C70 260 73 279 79 301L89 344C92 356 91 368 88 382C84 401 84 423 87 445L91 472C86 478 81 483 78 490C75 497 79 503 86 504L104 504C110 504 113 499 111 492L107 471L107 442C108 418 112 399 111 376L110 353L114 317C118 298 120 278 120 263Z"/>
+                    <path transform="translate(240 0) scale(-1 1)" d="M120 66H105L103 76C96 81 89 82 80 83C65 86 56 94 53 109C50 119 50 135 45 150L34 177C27 187 25 199 23 213L18 240C11 252 8 266 12 277C14 279 17 276 18 273L23 260L21 281C21 286 25 287 28 282L36 255L42 244C44 235 47 222 50 214C54 200 58 193 59 180L67 155L76 136C80 153 84 170 83 188C80 204 73 216 72 236C70 260 73 279 79 301L89 344C92 356 91 368 88 382C84 401 84 423 87 445L91 472C86 478 81 483 78 490C75 497 79 503 86 504L104 504C110 504 113 499 111 492L107 471L107 442C108 418 112 399 111 376L110 353L114 317C118 298 120 278 120 263Z"/>
+                    <path d="M98 50C93 49 93 39 97 38C96 24 100 18 108 13C118 7 132 10 138 16C145 22 145 32 143 38C147 40 147 48 143 50C141 60 137 68 129 73C124 76 116 76 111 73C103 68 99 60 98 50Z"/>
+                  </g>
+                  <a href="muscles/#deltoids" data-muscle="deltoids" data-zone="arm" aria-label="三角肌">
+                    <path d="M80 86C67 87 59 96 56 110C55 120 58 128 64 132C67 122 75 114 84 110C82 104 81 95 80 86Z"/>
+                    <path transform="translate(240 0) scale(-1 1)" d="M80 86C67 87 59 96 56 110C55 120 58 128 64 132C67 122 75 114 84 110C82 104 81 95 80 86Z"/>
+                  </a>
+                  <a href="muscles/#chest" data-muscle="chest" data-zone="torso" aria-label="胸大肌">
+                    <path d="M84 89C96 86 108 89 117 95L117 124C107 132 96 133 86 126C81 121 80 115 79 113C84 106 86 99 84 89Z"/>
+                    <path transform="translate(240 0) scale(-1 1)" d="M84 89C96 86 108 89 117 95L117 124C107 132 96 133 86 126C81 121 80 115 79 113C84 106 86 99 84 89Z"/>
+                  </a>
+                  <a href="muscles/#biceps" data-muscle="biceps" data-zone="arm" aria-label="肱二头肌">
+                    <path d="M62 135C66 128 72 121 76 120C75 128 74 137 70 146L60 170C56 173 52 171 51 166C53 158 56 147 62 135Z"/>
+                    <path transform="translate(240 0) scale(-1 1)" d="M62 135C66 128 72 121 76 120C75 128 74 137 70 146L60 170C56 173 52 171 51 166C53 158 56 147 62 135Z"/>
+                  </a>
+                  <a href="muscles/#abs" data-muscle="abs" data-zone="torso" aria-label="腹直肌">
+                    <path d="M103 132C109 132 113 131 117 128L117 204C113 211 108 210 103 203C97 192 97 180 98 164C99 152 100 141 103 132Z"/>
+                    <path transform="translate(240 0) scale(-1 1)" d="M103 132C109 132 113 131 117 128L117 204C113 211 108 210 103 203C97 192 97 180 98 164C99 152 100 141 103 132Z"/>
+                  </a>
+                  <a href="muscles/#obliques" data-muscle="obliques" data-zone="torso" aria-label="腹斜肌">
+                    <path d="M86 131C90 135 96 136 100 134C96 150 95 167 95 183C94 194 94 202 99 211C91 207 84 201 83 194C86 178 83 158 79 144Z"/>
+                    <path transform="translate(240 0) scale(-1 1)" d="M86 131C90 135 96 136 100 134C96 150 95 167 95 183C94 194 94 202 99 211C91 207 84 201 83 194C86 178 83 158 79 144Z"/>
+                  </a>
+                  <a href="muscles/#forearms" data-muscle="forearms" data-zone="arm" aria-label="前臂肌群">
+                    <path d="M44 172C49 169 55 175 56 183C53 197 48 211 45 221L40 239C37 242 31 241 27 239C29 227 30 213 33 200C36 190 40 181 44 172Z"/>
+                    <path transform="translate(240 0) scale(-1 1)" d="M44 172C49 169 55 175 56 183C53 197 48 211 45 221L40 239C37 242 31 241 27 239C29 227 30 213 33 200C36 190 40 181 44 172Z"/>
+                  </a>
+                  <a href="muscles/#quads" data-muscle="quads" data-zone="leg" aria-label="股四头肌">
+                    <path d="M86 218C94 223 101 229 104 242C100 262 99 285 102 303C105 315 104 332 100 344C95 348 92 346 91 340L82 302C77 285 73 269 75 251C75 237 78 225 86 218Z"/>
+                    <path transform="translate(240 0) scale(-1 1)" d="M86 218C94 223 101 229 104 242C100 262 99 285 102 303C105 315 104 332 100 344C95 348 92 346 91 340L82 302C77 285 73 269 75 251C75 237 78 225 86 218Z"/>
+                  </a>
+                  <a href="muscles/#adductors" data-muscle="adductors" data-zone="leg" aria-label="大腿内收肌群">
+                    <path d="M105 240C112 245 115 254 117 263C116 280 114 300 111 315L107 329C105 322 104 315 105 307C101 280 102 263 105 240Z"/>
+                    <path transform="translate(240 0) scale(-1 1)" d="M105 240C112 245 115 254 117 263C116 280 114 300 111 315L107 329C105 322 104 315 105 307C101 280 102 263 105 240Z"/>
+                  </a>
+                  <a href="muscles/#shins" data-muscle="shins" data-zone="leg" aria-label="胫骨前肌">
+                    <path d="M97 368C101 365 105 369 106 376C109 401 103 434 102 456L101 468C96 467 94 464 94 456C92 435 90 415 92 396C93 383 94 373 97 368Z"/>
+                    <path transform="translate(240 0) scale(-1 1)" d="M97 368C101 365 105 369 106 376C109 401 103 434 102 456L101 468C96 467 94 464 94 456C92 435 90 415 92 396C93 383 94 373 97 368Z"/>
+                  </a>
+                  <path class="muscle-contours" aria-hidden="true" d="M105 37h6m18 0h6m-19 17q4 2 8 0M102 151l15 2m6 0l15-2M99 169l18 2m6 0l18-2M99 185l18 3m6 0l18-3M93 353q6-4 13 0m28 0q7-4 13 0M94 476l4 2m44 0l4-2"/>
+                </svg>
+              </figure>
+              <figure class="muscle-figure">
+                <figcaption id="muscle-back">背面</figcaption>
+                <svg viewBox="0 0 240 519" role="group" aria-labelledby="muscle-back">
+                  <g class="muscle-silhouette" aria-hidden="true">
+                    <path d="M120 66H105L103 76C96 81 89 82 80 83C65 86 56 94 53 109C50 119 50 135 45 150L34 177C27 187 25 199 23 213L18 240C11 252 8 266 12 277C14 279 17 276 18 273L23 260L21 281C21 286 25 287 28 282L36 255L42 244C44 235 47 222 50 214C54 200 58 193 59 180L67 155L76 136C80 153 84 170 83 188C80 204 73 216 72 236C70 260 73 279 79 301L89 344C92 356 91 368 88 382C84 401 84 423 87 445L91 472C86 478 81 483 78 490C75 497 79 503 86 504L104 504C110 504 113 499 111 492L107 471L107 442C108 418 112 399 111 376L110 353L114 317C118 298 120 278 120 263Z"/>
+                    <path transform="translate(240 0) scale(-1 1)" d="M120 66H105L103 76C96 81 89 82 80 83C65 86 56 94 53 109C50 119 50 135 45 150L34 177C27 187 25 199 23 213L18 240C11 252 8 266 12 277C14 279 17 276 18 273L23 260L21 281C21 286 25 287 28 282L36 255L42 244C44 235 47 222 50 214C54 200 58 193 59 180L67 155L76 136C80 153 84 170 83 188C80 204 73 216 72 236C70 260 73 279 79 301L89 344C92 356 91 368 88 382C84 401 84 423 87 445L91 472C86 478 81 483 78 490C75 497 79 503 86 504L104 504C110 504 113 499 111 492L107 471L107 442C108 418 112 399 111 376L110 353L114 317C118 298 120 278 120 263Z"/>
+                    <path d="M98 50C93 49 93 39 97 38C96 24 100 18 108 13C118 7 132 10 138 16C145 22 145 32 143 38C147 40 147 48 143 50C141 60 137 68 129 73C124 76 116 76 111 73C103 68 99 60 98 50Z"/>
+                  </g>
+                  <a href="muscles/#traps" data-muscle="traps" data-zone="torso" aria-label="斜方肌">
+                    <path d="M107 74C104 82 94 87 85 89C82 94 84 104 89 111C97 116 107 131 115 146L117 146L117 75C114 76 110 76 107 74Z"/>
+                    <path transform="translate(240 0) scale(-1 1)" d="M107 74C104 82 94 87 85 89C82 94 84 104 89 111C97 116 107 131 115 146L117 146L117 75C114 76 110 76 107 74Z"/>
+                  </a>
+                  <a href="muscles/#deltoids" data-muscle="deltoids" data-zone="arm" aria-label="三角肌">
+                    <path d="M80 86C69 87 60 93 56 105C54 113 55 122 60 132C67 124 74 120 81 119C86 114 86 106 82 100Z"/>
+                    <path transform="translate(240 0) scale(-1 1)" d="M80 86C69 87 60 93 56 105C54 113 55 122 60 132C67 124 74 120 81 119C86 114 86 106 82 100Z"/>
+                  </a>
+                  <a href="muscles/#triceps" data-muscle="triceps" data-zone="arm" aria-label="肱三头肌">
+                    <path d="M60 134C65 128 71 123 77 122C75 132 73 144 68 155L60 170C56 174 51 170 49 167C52 154 56 145 60 134Z"/>
+                    <path transform="translate(240 0) scale(-1 1)" d="M60 134C65 128 71 123 77 122C75 132 73 144 68 155L60 170C56 174 51 170 49 167C52 154 56 145 60 134Z"/>
+                  </a>
+                  <a href="muscles/#lats" data-muscle="lats" data-zone="torso" aria-label="背阔肌">
+                    <path d="M84 116C95 124 104 139 109 149L108 160C101 169 95 181 92 191L85 188C85 173 82 156 79 143C78 134 80 125 84 116Z"/>
+                    <path transform="translate(240 0) scale(-1 1)" d="M84 116C95 124 104 139 109 149L108 160C101 169 95 181 92 191L85 188C85 173 82 156 79 143C78 134 80 125 84 116Z"/>
+                  </a>
+                  <a href="muscles/#erectors" data-muscle="erectors" data-zone="torso" aria-label="竖脊肌">
+                    <path d="M112 145C114 150 115 151 117 152L117 215L109 212C104 204 103 190 106 177L110 161Z"/>
+                    <path transform="translate(240 0) scale(-1 1)" d="M112 145C114 150 115 151 117 152L117 215L109 212C104 204 103 190 106 177L110 161Z"/>
+                  </a>
+                  <a href="muscles/#forearms" data-muscle="forearms" data-zone="arm" aria-label="前臂肌群">
+                    <path d="M45 173C49 171 54 176 56 182C53 196 48 210 45 220L40 240C35 242 30 241 27 239C29 224 31 212 33 200C36 188 40 179 45 173Z"/>
+                    <path transform="translate(240 0) scale(-1 1)" d="M45 173C49 171 54 176 56 182C53 196 48 210 45 220L40 240C35 242 30 241 27 239C29 224 31 212 33 200C36 188 40 179 45 173Z"/>
+                  </a>
+                  <a href="muscles/#glutes" data-muscle="glutes" data-zone="leg" aria-label="臀肌">
+                    <path d="M85 197C92 200 98 203 105 213L116 219L116 245C110 254 101 259 90 255C80 251 75 244 75 234C76 219 80 207 85 197Z"/>
+                    <path transform="translate(240 0) scale(-1 1)" d="M85 197C92 200 98 203 105 213L116 219L116 245C110 254 101 259 90 255C80 251 75 244 75 234C76 219 80 207 85 197Z"/>
+                  </a>
+                  <a href="muscles/#hamstrings" data-muscle="hamstrings" data-zone="leg" aria-label="腘绳肌">
+                    <path d="M76 251C85 259 96 262 111 254C115 271 114 292 110 308L106 336C105 347 99 349 94 343C90 333 87 320 83 306C78 288 74 268 76 251Z"/>
+                    <path transform="translate(240 0) scale(-1 1)" d="M76 251C85 259 96 262 111 254C115 271 114 292 110 308L106 336C105 347 99 349 94 343C90 333 87 320 83 306C78 288 74 268 76 251Z"/>
+                  </a>
+                  <a href="muscles/#calves" data-muscle="calves" data-zone="leg" aria-label="小腿后侧肌群">
+                    <path d="M94 365C99 361 105 364 108 375C111 389 109 406 104 425C102 434 100 439 97 443C91 433 89 416 88 405C87 385 89 373 94 365Z"/>
+                    <path transform="translate(240 0) scale(-1 1)" d="M94 365C99 361 105 364 108 375C111 389 109 406 104 425C102 434 100 439 97 443C91 433 89 416 88 405C87 385 89 373 94 365Z"/>
+                  </a>
+                  <path class="muscle-contours" aria-hidden="true" d="M104 63q16 6 32 0M120 84v127m0 18v22M96 377q-4 25 1 51m47-51q4 25-1 51M96 467l3 8m42 0l3-8"/>
+                </svg>
+              </figure>
+            </div>
+            <aside class="muscle-preview" aria-label="肌群简介">
+              <div class="muscle-picker" hidden>
+                <label for="muscle-picker">按名称选择肌群</label>
+                <select id="muscle-picker"><option value="">选择肌群</option></select>
+              </div>
+              <div class="muscle-preview-copy">
+                <h4>选择一个肌群</h4>
+                <p class="muscle-preview-location" hidden></p>
+                <p class="muscle-preview-summary">点按正面或背面的色块即可查看。</p>
+                <a class="city-source muscle-preview-link" href="muscles/" hidden>查看详细介绍 <span aria-hidden="true">→</span></a>
+              </div>
+              <p class="muscle-screen-reader" role="status"></p>
+            </aside>
+          </div>
+        </section>
         <div class="city-culture-grid">
           <article class="city-culture-entry">
             <h3>每周动多少</h3>
