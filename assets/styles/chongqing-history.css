@@ -726,6 +726,70 @@
   margin-top: auto;
 }
 
+.shenzhen-skyscrapers {
+  margin-block-start: .75rem;
+}
+
+.shenzhen-tower-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.shenzhen-tower-list > li {
+  display: grid;
+  grid-template-columns: clamp(4rem, 15vw, 6.25rem) minmax(0, 1fr);
+  align-items: start;
+  gap: .8rem;
+  padding: .75rem 0;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 1rem;
+}
+
+.shenzhen-tower-list > li:target {
+  background: var(--soft);
+}
+
+.shenzhen-tower-thumb {
+  display: block;
+  aspect-ratio: 512 / 426;
+  border-radius: .4rem;
+  background-image: url("../art/shenzhen-towers-chibi.webp");
+  background-repeat: no-repeat;
+  background-size: 300% auto;
+}
+
+#tower-diwang .shenzhen-tower-thumb,
+#tower-cr-tower .shenzhen-tower-thumb { background-position-x: 50%; }
+
+#tower-kk100 .shenzhen-tower-thumb,
+#tower-hanking .shenzhen-tower-thumb { background-position-x: 100%; }
+
+#tower-ping-an .shenzhen-tower-thumb,
+#tower-cr-tower .shenzhen-tower-thumb,
+#tower-hanking .shenzhen-tower-thumb { background-position-y: 85.62%; }
+
+.shenzhen-tower-list h5 {
+  margin: 0;
+  font-size: .98rem;
+}
+
+.shenzhen-tower-list p {
+  margin: .2rem 0;
+  font-size: .9rem;
+  line-height: 1.55;
+}
+
+.shenzhen-tower-location,
+.shenzhen-skyscrapers .shenzhen-photo-credit {
+  color: var(--muted);
+  font-size: .8rem;
+}
+
+.shenzhen-skyscrapers .shenzhen-photo-credit {
+  margin-bottom: 0;
+}
+
 @media (max-width: 580px) {
   .city-sight-grid {
     grid-template-columns: minmax(0, 1fr);
