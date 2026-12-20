@@ -20,7 +20,7 @@
     'assets/scripts/travel-maps.js?v=20261218-qinling-huaihe',
   ];
   const styleFiles = [
-    'assets/styles/site.css?v=20261218-china-geography',
+    'assets/styles/site.css?v=20261220-map-palette',
     'assets/styles/wheels.css?v=20261211-cafeteria-power',
     'assets/styles/daylight-bar.css?v=20261210-petal-daylight',
   ];

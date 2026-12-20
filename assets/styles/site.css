@@ -399,11 +399,6 @@ select {
   min-width: 0;
 }
 
-#china-map {
-  --map-visited: #d2c8df;
-  --map-hover: #c8bcd8;
-}
-
 .travel-map-panel h3 {
   margin: 0 0 5px;
   font: 400 18px/1.35 var(--serif);
