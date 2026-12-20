@@ -51,9 +51,10 @@ Coastal outlines are simplified for display in the local longitude and latitude 
 Local attraction maps
 The local boundaries are simplified WGS84 rings. Outlines and landmarks use the same north-up projection.
 Data derived from OpenStreetMap are © OpenStreetMap contributors and licensed under ODbL 1.0: https://www.openstreetmap.org/copyright
-Shenzhen center: current OpenStreetMap road centerlines for Hongli Road, Caitian Road, Binhe Boulevard, and Xinzhou Road, traced from OpenFreeMap / OpenMapTiles.
-Futian District's center-area description: https://www.szft.gov.cn/xxgk/zwgk/gzxx/zsyz/content/post_4220793.html
-https://openfreemap.org/ and https://www.openmaptiles.org/
+Shenzhen Futian District: OpenStreetMap administrative relation 5664191, from the 2026-11-27 polygon cache, simplified for display.
+https://www.openstreetmap.org/relation/5664191
+https://polygons.openstreetmap.fr/index.py?id=5664191
+District reference map: https://www.szft.gov.cn/attachment/1/1756/1756537/10710737.pdf#page=6
 Rome (relation 41485), Prague (435541), Budapest (1244004), and Vatican City (36989): OpenStreetMap administrative boundaries, snapshot 2026-12-20.
 Hangzhou combines the 2017 Xihu, Yuhang, Xiacheng, Shangcheng, Jianggan, and Gongshu district boundaries to cover the map's attractions.
 The Chongqing city-center insets combine the 2017 boundaries of the nine central districts.

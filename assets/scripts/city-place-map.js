@@ -11,7 +11,7 @@
   const localViews = {
     HANGZHOU: '杭州', ROME: '罗马', PRAGUE: '布拉格', BUDAPEST: '布达佩斯',
     SEOUL: '首尔', BUSAN: '釜山', VAT: '梵蒂冈', SGP: '新加坡',
-    'SZ-FUTIAN': '深圳福田中心区',
+    'SZ-FUTIAN': '深圳福田区',
   };
 
   function element(name, attributes) {
