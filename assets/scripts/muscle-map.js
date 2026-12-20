@@ -13,19 +13,10 @@
   const regions = [...atlas.querySelectorAll('a[data-muscle]')];
   const detailsPage = new URL(detailsLink.getAttribute('href'), document.baseURI);
 
-  async function enablePreview() {
-    const response = await fetch(detailsPage);
-    if (!response.ok) return;
-
-    const source = new DOMParser().parseFromString(await response.text(), 'text/html');
-    const muscles = new Map([...source.querySelectorAll('.muscle-detail[id]')].map(article => [
-      article.id,
-      {
-        name: article.querySelector('h3').textContent.trim(),
-        location: article.querySelector('.muscle-detail-location').firstChild.textContent.trim(),
-        summary: article.querySelector('.muscle-detail-summary').textContent.trim(),
-      },
-    ]));
+  function enablePreview() {
+    const data = document.getElementById('muscle-map-data');
+    if (!data) return;
+    const muscles = new Map(Object.entries(JSON.parse(data.textContent)));
     const ids = [...new Set(regions.map(region => region.dataset.muscle))];
     if (ids.some(id => !muscles.has(id))) return;
 
@@ -74,8 +65,6 @@
     show('chest');
   }
 
-  enablePreview().catch(() => {
-    summary.textContent = '点按色块可打开对应肌群的详细介绍。';
-  });
+  enablePreview();
 })();
 
