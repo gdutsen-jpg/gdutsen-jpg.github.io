@@ -9,6 +9,7 @@
 
   const body = document.getElementById('studio-model-body');
   const head = document.getElementById('studio-model-head');
+  const hats = document.getElementById('studio-model-hats');
   const outlines = Array.from(body.querySelectorAll('path'), path => ({
     path, original: path.getAttribute('d')
   }));
@@ -22,6 +23,7 @@
     const vertical = clamp(1 + (height - defaults.height) / 150, .67, 1.16);
     const lift = (1 - vertical) * 204;
     head.setAttribute('transform', `translate(0 ${lift})`);
+    hats?.setAttribute('transform', `translate(0 ${lift})`);
     body.setAttribute('transform', `translate(0 304) scale(1 ${vertical}) translate(0 -304)`);
 
     const build = clamp(Math.sqrt(weight / defaults.weight * defaults.height / height), .76, 1.26);

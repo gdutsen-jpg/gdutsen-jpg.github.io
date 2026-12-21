@@ -2,6 +2,9 @@
   --outfit-top: #fafafa;
   --outfit-pants: #45474f;
   --outfit-shoes: #222222;
+  --outfit-outerwear: #273650;
+  --outfit-hat: #222222;
+  --outfit-scarf: #d2d2d2;
   scroll-margin-top: 1rem;
 }
 
@@ -89,7 +92,10 @@
 .studio-model-skin,
 .studio-model-top,
 .studio-model-pants,
-.studio-model-shoes {
+.studio-model-shoes,
+.studio-model-outerwear,
+.studio-model-hat,
+.studio-model-scarf {
   stroke: #51372e;
   stroke-opacity: .82;
   stroke-width: 1.8;
@@ -103,6 +109,9 @@
 .studio-model-top { fill: var(--outfit-top); }
 .studio-model-pants { fill: var(--outfit-pants); }
 .studio-model-shoes { fill: var(--outfit-shoes); }
+.studio-model-outerwear { fill: var(--outfit-outerwear); }
+.studio-model-hat { fill: var(--outfit-hat); }
+.studio-model-scarf { fill: var(--outfit-scarf); }
 
 .studio-model-seams {
   fill: none;
@@ -197,6 +206,10 @@
 }
 
 .studio-garments button span { background: var(--garment-color, var(--garment-fallback)); }
+.studio-garments button[data-equipped="false"] span {
+  border-style: dashed;
+  background: transparent;
+}
 
 .studio-color-row,
 .studio-color-picker {
@@ -257,6 +270,7 @@
 .studio-fit-fields input,
 .studio-rgb input,
 .studio-save-row input,
+.studio-import-row input,
 .studio-wardrobe-fields input {
   width: 100%;
   min-width: 0;
@@ -292,6 +306,37 @@
   border-radius: .7rem;
   background: var(--paper);
 }
+
+#studio-import-form label {
+  display: block;
+  margin-bottom: .2rem;
+  color: var(--muted);
+  font-size: .82rem;
+}
+
+.studio-import-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .4rem;
+}
+
+.studio-import-row input { font-size: .86rem; }
+
+.studio-import-row .btn {
+  padding-inline: .65rem;
+  font-size: .82rem;
+  white-space: nowrap;
+}
+
+.studio-import-actions { margin: .45rem 0 .65rem; }
+
+.studio-import-source {
+  display: inline-block;
+  margin-bottom: .58rem;
+  font-size: .82rem;
+}
+
+.studio-import-source[hidden] { display: none; }
 
 .studio-photo-stage {
   display: grid;

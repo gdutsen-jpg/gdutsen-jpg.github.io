@@ -1,14 +1,18 @@
 (() => {
   const studio = document.getElementById('style-studio');
-  const garmentNames = { top: '上衣', pants: '裤子', shoes: '鞋子' };
+  const garmentNames = { top: '上衣', pants: '裤子', shoes: '鞋子', outerwear: '外套', hat: '帽子', scarf: '围巾' };
   const garmentStyles = {
-    top: { tee: '短袖', 'long-sleeve': '长袖', sweater: '毛衣' },
+    top: { tee: '短袖', 'long-sleeve': '长袖', sweater: '毛衣', shirt: '衬衫' },
     pants: { straight: '直筒裤', shorts: '短裤' },
-    shoes: { loafers: '休闲鞋', sneakers: '运动鞋' }
+    shoes: { loafers: '休闲鞋', sneakers: '运动鞋' },
+    outerwear: { none: '不穿外套', jacket: '夹克', coat: '长外套' },
+    hat: { none: '不戴帽子', cap: '棒球帽', beanie: '针织帽' },
+    scarf: { none: '不戴围巾', wrapped: '绕颈围巾' }
   };
-  const defaultStyles = { top: 'tee', pants: 'straight', shoes: 'loafers' };
+  const defaultStyles = { top: 'tee', pants: 'straight', shoes: 'loafers', outerwear: 'none', hat: 'none', scarf: 'none' };
+  const defaultColors = { top: '#fafafa', pants: '#45474f', shoes: '#222222', outerwear: '#273650', hat: '#222222', scarf: '#d2d2d2' };
   const styles = { ...defaultStyles };
-  const colors = { top: '#fafafa', pants: '#45474f', shoes: '#222222' };
+  const colors = { ...defaultColors };
   const garmentButtons = [...studio.querySelectorAll('button[data-garment]')];
   const garmentStyle = document.getElementById('studio-garment-style');
   const variants = studio.querySelectorAll('[data-model-garment][data-model-style]');
@@ -20,6 +24,11 @@
   const photoInput = document.getElementById('studio-photo-upload');
   const photoReset = document.getElementById('studio-photo-reset');
   const photoHint = document.getElementById('studio-photo-hint');
+  const importForm = document.getElementById('studio-import-form');
+  const importUrl = document.getElementById('studio-import-url');
+  const importStatus = document.getElementById('studio-import-status');
+  const importSource = document.getElementById('studio-import-source');
+  const downloadGarment = document.getElementById('studio-download-garment');
   const canvas = photo.getContext('2d', { willReadFrequently: true });
   const saveForm = document.getElementById('studio-save-form');
   const saveButton = saveForm.querySelector('button[type="submit"]');
@@ -31,6 +40,8 @@
   let referenceVersion = 0;
   let loadingPhoto = false;
   let saving = false;
+  let pendingImport = null;
+  let sourceUrls = {};
 
   function say(message) {
     status.textContent = message;
@@ -60,6 +71,11 @@
     for (const variant of variants) {
       variant.toggleAttribute('hidden', variant.dataset.modelStyle !== styles[variant.dataset.modelGarment]);
     }
+    for (const button of garmentButtons) {
+      button.dataset.equipped = String(styles[button.dataset.garment] !== 'none');
+    }
+    downloadGarment.disabled = styles[activeGarment] === 'none' || Boolean(pendingImport);
+    studio.dispatchEvent(new Event('style-studio-garment-change'));
   }
 
   function renderStyles() {
@@ -77,11 +93,13 @@
     renderColors(updateRgb);
   }
 
-  garmentButtons.forEach(button => button.addEventListener('click', () => {
-    activeGarment = button.dataset.garment;
+  function selectGarment(garment) {
+    activeGarment = garment;
     renderStyles();
     renderColors();
-  }));
+  }
+
+  garmentButtons.forEach(button => button.addEventListener('click', () => selectGarment(button.dataset.garment)));
   garmentStyle.addEventListener('change', () => {
     styles[activeGarment] = garmentStyle.value;
     renderVariants();
@@ -108,10 +126,18 @@
   }
 
   function updateSaveButton() {
-    saveButton.disabled = loadingPhoto || saving;
+    saveButton.disabled = loadingPhoto || saving || Boolean(pendingImport);
   }
 
-  async function showPhoto(blob, resizeUpload = false) {
+  function setPendingImport(request) {
+    pendingImport?.abort();
+    pendingImport = request;
+    updateSaveButton();
+    downloadGarment.disabled = styles[activeGarment] === 'none' || Boolean(request);
+    studio.dispatchEvent(new Event('style-studio-photo-change'));
+  }
+
+  async function showPhoto(blob, resizeUpload = false, signal) {
     const version = ++referenceVersion;
     const image = new Image();
     const source = blob ? URL.createObjectURL(blob) : '../assets/images/style/outfit-reference.webp';
@@ -129,7 +155,7 @@
       const storedPhoto = resizeUpload
         ? await new Promise(resolve => preview.toBlob(resolve, 'image/webp', 0.86))
         : blob;
-      if (version !== referenceVersion) return false;
+      if (signal?.aborted || version !== referenceVersion) return false;
 
       photo.width = preview.width;
       photo.height = preview.height;
@@ -152,17 +178,103 @@
     }
   }
 
-  photoInput.addEventListener('change', async () => {
+  function sourceUrl(value) {
+    try {
+      const url = new URL(value);
+      return ['https:', 'http:'].includes(url.protocol) && !url.username && !url.password ? url.href : '';
+    } catch {
+      return '';
+    }
+  }
+
+  function reportImport(message, link = '') {
+    importStatus.textContent = message;
+    importSource.hidden = !link;
+    if (link) importSource.href = link;
+    else importSource.removeAttribute('href');
+  }
+
+  async function matchImport({ file, link }) {
+    const request = new AbortController();
+    const current = { garment: activeGarment, style: styles[activeGarment], color: colors[activeGarment] };
+    setPendingImport(request);
+    reportImport('正在识别衣物款式和颜色…');
+    try {
+      const { readSource, match } = window.styleGarmentImport;
+      const source = file ? { photo: file, caption: file.name } : await readSource(link, request.signal);
+      if (request.signal.aborted) return;
+      if (source.photo && !(await showPhoto(source.photo, true, request.signal))) return;
+      if (request.signal.aborted) return;
+      const result = await match(source.photo ? photo : null, garmentStyles, current, source.caption);
+      if (request.signal.aborted) return;
+      if (!source.photo && !result.styleMatched && !result.color) {
+        reportImport('无法读取链接里的衣物图片。可上传商品图或截图继续识别。', link);
+        return;
+      }
+      if (!result.styleMatched && !result.color) {
+        reportImport('已载入参考图。请选择款式，再点照片取色。');
+        return;
+      }
+      const { garment, style, color, styleMatched } = result;
+      styles[garment] = style;
+      if (color) colors[garment] = color;
+      if (link) sourceUrls[garment] = link;
+      else delete sourceUrls[garment];
+      selectGarment(garment);
+      const chosenStyle = garmentStyles[garment][style];
+      const colorMessage = color ? ' · ' + color.toUpperCase() : '';
+      const details = [
+        !styleMatched && '款式可按实物调整',
+        !color && '可上传图片取色'
+      ].filter(Boolean);
+      reportImport('已生成' + chosenStyle + ' Q 版预览' + colorMessage + '。'
+        + (details.length ? details.join('，') + '。' : ''), link);
+    } catch {
+      if (!request.signal.aborted) {
+        reportImport(link
+          ? '暂时无法读取此链接。可上传商品图或截图继续识别。'
+          : '无法打开这张图片。请选择 JPG、PNG 或 WebP 图片。', link);
+      }
+    } finally {
+      if (pendingImport === request) setPendingImport(null);
+    }
+  }
+
+  photoInput.addEventListener('change', () => {
     const [file] = photoInput.files;
     photoInput.value = '';
     if (!file) return;
+    if (file.size > 24 * 1024 * 1024) {
+      reportImport('请选择小于 24 MB 的图片。');
+      return;
+    }
+    matchImport({ file });
+  });
+  importForm.addEventListener('submit', event => {
+    event.preventDefault();
+    const link = sourceUrl(importUrl.value.trim());
+    if (!link) {
+      reportImport('请输入完整的 HTTP 或 HTTPS 链接。');
+      importUrl.focus();
+      return;
+    }
+    matchImport({ link });
+  });
+  downloadGarment.addEventListener('click', async () => {
+    const garment = activeGarment;
+    const style = styles[garment];
+    if (style === 'none') return;
     try {
-      if (await showPhoto(file, true)) say('参考照片已载入。点一下衣物就能取色。');
+      await window.downloadStyleGarment(studio, { garment, style, color: colors[garment] }, garmentStyles[garment][style]);
+      reportImport('已导出当前单品的 Q 版 PNG。');
     } catch {
-      say('无法打开这张照片。请选择 JPG、PNG 或 WebP 图片。');
+      reportImport('暂时无法导出当前单品。');
     }
   });
   photoReset.addEventListener('click', async () => {
+    setPendingImport(null);
+    importUrl.value = '';
+    reportImport('');
     try {
       if (await showPhoto(null)) say('已恢复衣物示例图。');
     } catch {
@@ -235,8 +347,10 @@
     const swatches = document.createElement('div');
     swatches.className = 'studio-saved-swatches';
     swatches.setAttribute('role', 'img');
-    swatches.setAttribute('aria-label', Object.entries(garmentNames).map(([key, label]) => label + ' ' + outfit.colors[key].toUpperCase()).join('，'));
-    for (const garment of Object.keys(garmentNames)) {
+    const pieces = Object.entries(garmentNames).filter(([garment]) =>
+      outfit.colors[garment] && (outfit.styles?.[garment] || defaultStyles[garment]) !== 'none');
+    swatches.setAttribute('aria-label', pieces.map(([key, label]) => label + ' ' + outfit.colors[key].toUpperCase()).join('，'));
+    for (const [garment] of pieces) {
       const swatch = document.createElement('span');
       swatch.className = 'studio-saved-swatch';
       swatch.style.backgroundColor = outfit.colors[garment];
@@ -251,11 +365,14 @@
     restore.setAttribute('aria-label', '载入 ' + outfit.name);
     restore.addEventListener('click', async () => {
       try {
+        setPendingImport(null);
+        importUrl.value = '';
+        reportImport('');
         if (!(await showPhoto(outfit.photo))) return;
-        Object.assign(colors, outfit.colors);
+        Object.assign(colors, defaultColors, outfit.colors);
         Object.assign(styles, defaultStyles, outfit.styles);
-        renderColors();
-        renderStyles();
+        sourceUrls = { ...outfit.sourceUrls };
+        selectGarment(activeGarment);
         outfitName.value = outfit.name;
         garmentButtons.find(button => button.dataset.garment === activeGarment).focus();
         say('已载入「' + outfit.name + '」。');
@@ -299,7 +416,7 @@
       month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit'
     }).format(new Date());
     const name = outfitName.value.trim() || '搭配 ' + timeLabel;
-    const outfit = { name, colors: { ...colors }, styles: { ...styles }, photo: referenceBlob };
+    const outfit = { name, colors: { ...colors }, styles: { ...styles }, photo: referenceBlob, sourceUrls: { ...sourceUrls } };
     saving = true;
     updateSaveButton();
     try {
@@ -325,13 +442,19 @@
       style: styles[activeGarment],
       color: colors[activeGarment],
       photo: referenceBlob,
-      loading: loadingPhoto
+      sourceUrl: sourceUrl(sourceUrls[activeGarment]),
+      loading: loadingPhoto || Boolean(pendingImport)
     }),
     applyGarment: async item => {
-      activeGarment = item.garment;
-      styles[activeGarment] = item.style;
-      setColor(item.color);
-      renderStyles();
+      setPendingImport(null);
+      const link = sourceUrl(item.sourceUrl);
+      if (link) sourceUrls[item.garment] = link;
+      else delete sourceUrls[item.garment];
+      importUrl.value = link;
+      reportImport('');
+      styles[item.garment] = item.style;
+      colors[item.garment] = item.color;
+      selectGarment(item.garment);
       if (item.photo) await showPhoto(item.photo);
     },
     wardrobeData: (mode, action) => libraryData('wardrobe', mode, action),

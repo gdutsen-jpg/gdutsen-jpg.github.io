@@ -1,0 +1,358 @@
+(() => {
+  const photoLimit = 12 * 1024 * 1024;
+  const pageLimit = 2 * 1024 * 1024;
+  const photoType = /^image\/(?:jpeg|png|webp|avif|gif|bmp)$/i;
+  const photoExtension = /\.(?:jpe?g|png|webp|avif|gif|bmp)$/i;
+
+  const styleHints = [
+    ['outerwear', 'coat', /大衣|风衣|羽绒服|\b(?:trench\s*coat|overcoat|long\s+coat|puffer\s+coat|coats?)\b/i],
+    ['outerwear', 'jacket', /夹克|外套|冲锋衣|\b(?:jackets?|blazers?|windbreakers?|parkas?|overshirts?)\b/i],
+    ['hat', 'beanie', /针织帽|毛线帽|冷帽|\b(?:beanies?|knit\s+hats?|watch\s+caps?)\b/i],
+    ['hat', 'cap', /鸭舌帽|棒球帽|\b(?:(?:baseball|snapback) caps?|caps?|snapbacks?)\b/i],
+    ['scarf', 'wrapped', /围巾|\b(?:scarfs?|scarves|mufflers?)\b/i],
+    ['shoes', 'sneakers', /运动鞋|球鞋|跑鞋|帆布鞋|\b(?:sneakers?|trainers?|running\s+shoes?)\b/i],
+    ['shoes', 'loafers', /乐福鞋|休闲鞋|皮鞋|\b(?:loafers?|moccasins?|dress\s+shoes?)\b/i],
+    ['pants', 'shorts', /短裤|\b(?:shorts|bermudas?)\b/i],
+    ['pants', 'straight', /长裤|直筒裤|牛仔裤|休闲裤|\b(?:pants|trousers|jeans|slacks|chinos)\b/i],
+    ['top', 'sweater', /毛衣|针织衫|\b(?:sweaters?|pullovers?|jumpers?|knitwear)\b/i],
+    ['top', 'shirt', /衬衫|衬衣|\b(?:button\s*(?:down|up)|dress\s+shirts?|oxford\s+shirts?)\b/i],
+    ['top', 'long-sleeve', /长袖|\blong\s+sleeved?\b/i],
+    ['top', 'tee', /短袖|t\s*恤|\b(?:t\s*shirts?|tees?)\b/i],
+    ['top', 'shirt', /\bshirts?\b/i]
+  ];
+
+  const colorHints = [
+    [/米白色?|奶油白色?|奶白色?|象牙白色?|米色|\b(?:ivory|beige|cream|off\s*white)\b/gi, '#f0e7d6'],
+    [/炭灰色?|深灰色?|\b(?:charcoal|dark\s+gr[ae]y)\b/gi, '#45474f'],
+    [/浅灰色?|\blight\s+gr[ae]y\b/gi, '#d2d2d2'],
+    [/海军蓝色?|藏青色?|深蓝色?|\b(?:navy(?:\s+blue)?|dark\s+blue)\b/gi, '#273650'],
+    [/浅蓝色?|天蓝色?|\b(?:light|sky)\s+blue\b/gi, '#83b5da'],
+    [/酒红色?|勃艮第红色?|\b(?:burgundy|maroon|wine\s+red)\b/gi, '#792d45'],
+    [/粉色|粉红色?|\bpink\b/gi, '#d48b9e'],
+    [/橄榄绿色?|军绿色?|\bolive(?:\s+green)?\b/gi, '#666e48'],
+    [/纯白色?|白色|\bwhite\b/gi, '#fafafa'],
+    [/黑色|炭黑色?|\bblack\b/gi, '#222222'],
+    [/灰色|\bgr[ae]y\b/gi, '#808080'],
+    [/蓝色|\bblue\b/gi, '#346ca8'],
+    [/红色|\bred\b/gi, '#ab3039'],
+    [/绿色|\bgreen\b/gi, '#3f754e'],
+    [/棕色|咖啡色|\bbrown\b/gi, '#76503b'],
+    [/黄色|\byellow\b/gi, '#cfaf53'],
+    [/紫色|\bpurple\b/gi, '#795ba0'],
+    [/橙色|\borange\b/gi, '#c86d3a']
+  ];
+
+  function urlCaption(url) {
+    const params = ['name', 'title', 'category', 'style', 'color']
+      .map(key => url.searchParams.get(key)).filter(Boolean);
+    let path = url.pathname;
+    try {
+      path = decodeURIComponent(path);
+    } catch {
+      // Some product URLs contain malformed percent escapes.
+    }
+    return [path, ...params].join(' ');
+  }
+
+  async function readBody(response, limit, type) {
+    if (Number(response.headers.get('content-length')) > limit || !response.body) {
+      throw new Error('Import response is unavailable or too large');
+    }
+    const reader = response.body.getReader();
+    let size = 0;
+    const chunks = [];
+    try {
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        size += value.byteLength;
+        if (size > limit) {
+          await reader.cancel();
+          throw new Error('Import response is too large');
+        }
+        chunks.push(value);
+      }
+    } finally {
+      reader.releaseLock();
+    }
+    return new Blob(chunks, { type });
+  }
+
+  function productData(html) {
+    const template = document.createElement('template');
+    template.innerHTML = html;
+    const markup = template.content;
+    const meta = name => markup.querySelector('meta[property="' + name + '" i], meta[name="' + name + '" i]')?.content;
+    const entries = [];
+    for (const script of markup.querySelectorAll('script[type="application/ld+json"]')) {
+      try {
+        entries.push(JSON.parse(script.textContent));
+      } catch {
+        // Open Graph and the document title remain available.
+      }
+    }
+    const queue = [...entries];
+    let product;
+    for (let index = 0; index < queue.length && index < 200; index++) {
+      const node = queue[index];
+      if (Array.isArray(node)) {
+        queue.push(...node.slice(0, 200));
+      } else if (node && typeof node === 'object') {
+        const types = [node['@type']].flat();
+        if (types.some(type => typeof type === 'string' && /(?:^|\/)Product$/i.test(type))) {
+          product = node;
+          break;
+        }
+        queue.push(node['@graph'], node.mainEntity);
+      }
+    }
+    const title = [product?.name, meta('og:title'), markup.querySelector('title')?.textContent]
+      .find(text => typeof text === 'string' && text.trim());
+    const caption = [title, product?.color, product?.category]
+      .flat().filter(text => typeof text === 'string').join(' ').slice(0, 1200);
+    const images = [product?.image, meta('og:image:secure_url'), meta('og:image'), meta('twitter:image')]
+      .flat().map(image => typeof image === 'object' && image !== null ? image.contentUrl || image.url : image)
+      .filter(image => typeof image === 'string' && image.trim());
+    return { caption, images };
+  }
+
+  async function readSource(value, signal) {
+    const url = new URL(value);
+    let caption = urlCaption(url);
+    if (!['https:', 'http:'].includes(url.protocol) || url.username || url.password) {
+      return { photo: null, caption: '' };
+    }
+    if (signal?.aborted) throw signal.reason;
+    const controller = new AbortController();
+    const abort = () => controller.abort();
+    const timer = setTimeout(abort, 12000);
+    signal?.addEventListener('abort', abort, { once: true });
+    const request = target => fetch(target, {
+      signal: controller.signal,
+      credentials: 'omit',
+      referrerPolicy: 'no-referrer'
+    });
+
+    function imageType(response, target) {
+      const type = response.headers.get('content-type')?.split(';')[0].trim();
+      if (photoType.test(type || '')) return type;
+      if ((!type || type === 'application/octet-stream') && photoExtension.test(target.pathname)) return '';
+      return null;
+    }
+
+    try {
+      const response = await request(url);
+      if (!response.ok) return { photo: null, caption };
+      const type = imageType(response, url);
+      if (type !== null) return { photo: await readBody(response, photoLimit, type), caption };
+
+      if (!/^text\/html\b|^application\/xhtml\+xml\b/i.test(response.headers.get('content-type') || '')) {
+        return { photo: null, caption };
+      }
+      const html = await (await readBody(response, pageLimit, 'text/html')).text();
+      const data = productData(html);
+      caption = data.caption || caption;
+      for (const source of [...new Set(data.images)].slice(0, 3)) {
+        try {
+          const target = new URL(source, response.url || url);
+          if (!['https:', 'http:'].includes(target.protocol) || target.username || target.password) continue;
+          const image = await request(target);
+          const type = imageType(image, target);
+          if (image.ok && type !== null) return { photo: await readBody(image, photoLimit, type), caption };
+        } catch (error) {
+          if (controller.signal.aborted) throw error;
+        }
+      }
+    } catch (error) {
+      if (signal?.aborted) throw error;
+    } finally {
+      clearTimeout(timer);
+      signal?.removeEventListener('abort', abort);
+    }
+    return { photo: null, caption };
+  }
+
+  function rgbAt(data, index) {
+    return [data[index * 4], data[index * 4 + 1], data[index * 4 + 2]];
+  }
+
+  function dominantColor(data, indices, weightOf = () => 1) {
+    const bins = new Map();
+    let total = 0;
+    for (const index of indices) {
+      if (data[index * 4 + 3] < 128) continue;
+      const rgb = rgbAt(data, index);
+      const key = rgb.map(value => Math.round(value / 16)).join('/');
+      const weight = weightOf(index);
+      const bin = bins.get(key) || { weight: 0, channels: [0, 0, 0] };
+      total += weight;
+      bin.weight += weight;
+      rgb.forEach((value, channel) => { bin.channels[channel] += value * weight; });
+      bins.set(key, bin);
+    }
+    const largest = [...bins.values()].reduce((best, bin) => !best || bin.weight > best.weight ? bin : best, null);
+    return largest && {
+      rgb: largest.channels.map(value => Math.round(value / largest.weight)),
+      share: largest.weight / total
+    };
+  }
+
+  function imageSample(canvas) {
+    const scale = 128 / Math.max(canvas.width, canvas.height);
+    const sample = document.createElement('canvas');
+    sample.width = Math.max(1, Math.round(canvas.width * scale));
+    sample.height = Math.max(1, Math.round(canvas.height * scale));
+    const context = sample.getContext('2d', { willReadFrequently: true });
+    context.drawImage(canvas, 0, 0, sample.width, sample.height);
+    return context.getImageData(0, 0, sample.width, sample.height);
+  }
+
+  function foreground({ data, width, height }) {
+    const edges = [];
+    for (let x = 0; x < width; x++) edges.push(x, x + (height - 1) * width);
+    for (let y = 1; y < height - 1; y++) edges.push(y * width, (y + 1) * width - 1);
+    const transparent = edges.filter(index => data[index * 4 + 3] < 128).length / edges.length > 0.4;
+    const background = dominantColor(data, edges);
+    if (!transparent && (!background || background.share < 0.54)) return null;
+
+    const area = width * height;
+    const mask = new Uint8Array(area);
+    const threshold = background?.share > 0.87 ? 11 : 25;
+    for (let index = 0; index < area; index++) {
+      if (data[index * 4 + 3] < 128) continue;
+      const delta = transparent ? Infinity : rgbAt(data, index)
+        .reduce((total, value, channel) => total + Math.abs(value - background.rgb[channel]), 0);
+      mask[index] = Number(delta > threshold);
+    }
+    const queue = new Int32Array(area);
+    let best;
+    for (let index = 0; index < area; index++) {
+      if (!mask[index]) continue;
+      let end = 0;
+      let left = width;
+      let right = 0;
+      let top = height;
+      let bottom = 0;
+      function enqueue(pixel) {
+        if (!mask[pixel]) return;
+        mask[pixel] = 0;
+        queue[end++] = pixel;
+      }
+      enqueue(index);
+      for (let head = 0; head < end; head++) {
+        const pixel = queue[head];
+        const x = pixel % width;
+        const y = Math.floor(pixel / width);
+        left = Math.min(left, x);
+        right = Math.max(right, x);
+        top = Math.min(top, y);
+        bottom = Math.max(bottom, y);
+        if (x > 0) enqueue(pixel - 1);
+        if (x < width - 1) enqueue(pixel + 1);
+        if (y > 0) enqueue(pixel - width);
+        if (y < height - 1) enqueue(pixel + width);
+      }
+
+      if (end < area * 0.018) continue;
+      const centerDistance = Math.hypot((left + right + 1) / (2 * width) - 0.5, (top + bottom + 1) / (2 * height) - 0.5);
+      const score = end * (1 - 0.6 * centerDistance);
+      if (!best || score > best.score) {
+        best = { left, right, top, bottom, score, pixels: queue.slice(0, end) };
+      }
+    }
+    return best || null;
+  }
+
+  function shapeStyle({ width, height }, shape, current) {
+    if (!shape) return null;
+    const { left, right, top, bottom, pixels } = shape;
+    const span = right - left + 1;
+    const rise = bottom - top + 1;
+    if (span < 16 || rise < 16 || pixels.length > width * height * 0.86) return null;
+    if (left === 0 || right === width - 1 || top === 0 || bottom === height - 1) return null;
+
+    const ratio = span / rise;
+    const rows = Array.from({ length: rise }, () => []);
+    for (const pixel of pixels) {
+      const x = (pixel % width - left) / span;
+      const y = Math.floor(pixel / width) - top;
+      rows[y].push(x);
+    }
+    const rowAt = fraction => rows[Math.round((rise - 1) * fraction)];
+    const rowSpan = fraction => {
+      const row = rowAt(fraction);
+      return row.length ? Math.max(...row) - Math.min(...row) : 0;
+    };
+    const isSplit = row => row.some(x => x < 0.35) && row.some(x => x > 0.65)
+      && !row.some(x => x > 0.465 && x < 0.535);
+    const splitRows = [0.59, 0.68, 0.77, 0.86, 0.93].filter(level => isSplit(rowAt(level))).length;
+    const solidWaist = rowAt(0.18).some(x => x > 0.44 && x < 0.56);
+    if (splitRows >= 4 && solidWaist) {
+      if (ratio < 0.69) return ['pants', 'straight'];
+      if (ratio <= 1.5 && ratio >= 0.76) return ['pants', 'shorts'];
+    }
+
+    const broadShoulders = rowSpan(0.28) > 0.8;
+    const solidTorso = [0.34, 0.48, 0.62].every(level => rowAt(level).some(x => x > 0.44 && x < 0.56));
+    if (!broadShoulders || !solidTorso || splitRows) return null;
+    if (current.garment === 'outerwear') {
+      if (ratio < 0.68 && rowSpan(0.8) < 0.73) return ['outerwear', 'coat'];
+      if (ratio > 0.85 && rowSpan(0.65) > 0.74) return ['outerwear', 'jacket'];
+      return null;
+    }
+    if (ratio > 0.91 && rowSpan(0.58) < 0.68 && rowSpan(0.81) > 0.33 && rowSpan(0.81) < 0.68) {
+      return ['top', 'tee'];
+    }
+    if (current.garment === 'top' && rowSpan(0.71) > 0.76 && rowSpan(0.9) < 0.69
+        && current.style !== 'shirt' && current.style !== 'sweater') {
+      return ['top', 'long-sleeve'];
+    }
+    return null;
+  }
+
+  function namedColor(caption) {
+    const matches = new Set();
+    // Remove compound names before trying broader terms such as white or blue.
+    let rest = caption;
+    for (const [pattern, color] of colorHints) {
+      rest = rest.replace(pattern, () => {
+        matches.add(color);
+        return ' ';
+      });
+    }
+    return matches.size === 1 ? [...matches][0] : null;
+  }
+
+  function match(canvas, garmentStyles, current, caption = '') {
+    const source = caption.slice(0, 1600).replace(/[_–—-]+/g, ' ');
+    const hint = styleHints.find(([garment, style, pattern]) => garmentStyles[garment]?.[style] && pattern.test(source));
+    let styleMatch = hint;
+    let color;
+    if (canvas?.width && canvas.height) {
+      const sample = imageSample(canvas);
+      const shape = foreground(sample);
+      styleMatch ||= shapeStyle(sample, shape, current);
+      const area = sample.width * sample.height;
+      const center = index => {
+        const x = (index % sample.width + 0.5) / sample.width;
+        const y = (Math.floor(index / sample.width) + 0.5) / sample.height;
+        return 1 - Math.hypot(x - 0.5, y - 0.5);
+      };
+      // With a busy background there is no reliable silhouette. Use a clear
+      // color cluster in the center only if it substantially dominates.
+      const indices = shape?.pixels || Array.from({ length: area }, (_, index) => index)
+        .filter(index => center(index) > 0.76);
+      const winner = dominantColor(sample.data, indices, center);
+      if (winner && winner.share >= (shape ? 0.15 : 0.5)) {
+        color = '#' + winner.rgb.map(value => value.toString(16).padStart(2, '0')).join('');
+      }
+    }
+    const garment = styleMatch?.[0] || current.garment;
+    const options = garmentStyles[garment];
+    const style = styleMatch?.[1] || (current.style !== 'none' && options[current.style]
+      ? current.style : Object.keys(options).find(value => value !== 'none'));
+    return { garment, style, color: color || namedColor(source), styleMatched: Boolean(styleMatch) };
+  }
+
+  window.styleGarmentImport = { readSource, match };
+})();

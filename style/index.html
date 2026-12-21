@@ -8,11 +8,12 @@
   <title>穿搭和配色 | Life Coach</title>
   <link rel="stylesheet" href="../assets/styles/site.css?v=20261220-map-palette">
   <link rel="stylesheet" href="../assets/styles/chongqing-history.css?v=20261216-industry-context">
-  <link rel="stylesheet" href="../assets/styles/style-studio.css?v=neutral-colors">
+  <link rel="stylesheet" href="../assets/styles/style-studio.css?v=garment-import">
   <script src="../assets/scripts/daylight-theme.js?v=daylight-compass" defer></script>
-  <script src="../assets/scripts/style-wardrobe.js" defer></script>
-  <script src="../assets/scripts/style-measurements.js?v=20261221-fit" defer></script>
-  <script src="../assets/scripts/style-studio.js?v=neutral-colors" defer></script>
+  <script src="../assets/scripts/style-wardrobe.js?v=garment-import" defer></script>
+  <script src="../assets/scripts/style-measurements.js?v=garment-import" defer></script>
+  <script src="../assets/scripts/style-garment-import.js?v=garment-import" defer></script>
+  <script src="../assets/scripts/style-studio.js?v=garment-import" defer></script>
 </head>
 <body class="city-history">
   <div class="city-shell city-with-toc">
@@ -56,7 +57,7 @@
             <p id="fit-status" role="status"></p>
           </fieldset>
           <div class="studio-mannequin">
-            <svg viewBox="0 -34 216 354" role="img" aria-label="古巨基 Q 版人台的身材和穿搭预览">
+            <svg viewBox="0 -44 216 364" role="img" aria-label="古巨基 Q 版人台的身材和穿搭预览">
               <ellipse cx="108" cy="304" rx="54" ry="5" fill="#674f43" opacity=".13"></ellipse>
               <g id="studio-model-body">
                 <g class="studio-model-skin">
@@ -122,8 +123,61 @@
                     <path d="M86,107 C93,125 123,125 130,107 M91,110 L95,116 M100,113 L102,119 M111,113 L111,120 M121,110 L119,118 M60,124 Q70,136 71,155 M156,124 Q146,136 145,155 M42,181 L65,184 M174,181 L151,184 M69,191 Q108,199 147,191 M75,193 L76,202 M81,194 L82,203 M88,195 L88,203 M95,195 L95,204 M102,195 L102,204 M109,196 L109,205 M116,195 L116,204 M123,195 L123,204 M130,194 L130,203 M137,193 L137,202 M143,192 L143,201"></path>
                   </g>
                 </g>
+                <g data-model-garment="top" data-model-style="shirt" hidden>
+                  <path class="studio-model-top" d="M91,106 Q78,110 66,115 Q55,119 51,134 L40,181 L62,186 L72,151 Q74,174 69,196 Q89,203 108,199 Q127,203 147,196 Q142,174 144,151 L154,186 L176,181 L165,134 Q161,119 150,115 Q138,110 125,106 Q119,115 108,119 Q97,115 91,106 Z"></path>
+                  <path fill="#50362c" opacity=".12" d="M105,120 L112,120 L112,199 L105,199 Z M42,174 L64,178 L62,186 L40,181 Z M174,174 L152,178 L154,186 L176,181 Z"></path>
+                  <path class="studio-model-top" d="M91,104 Q98,114 108,119 L98,130 Q88,122 85,111 Z M125,104 Q118,114 108,119 L118,130 Q128,122 131,111 Z"></path>
+                  <g class="studio-model-seams">
+                    <path d="M108,119 L108,199 M71,124 Q75,135 72,151 M145,124 Q141,135 144,151 M42,174 L64,178 M174,174 L152,178 M117,140 L133,140 L132,151 Q125,155 118,151 Z"></path>
+                  </g>
+                  <path fill="#51372e" opacity=".72" d="M109,135 Q111,135 111,137 Q111,139 109,139 Q107,139 107,137 Q107,135 109,135 Z M109,151 Q111,151 111,153 Q111,155 109,155 Q107,155 107,153 Q107,151 109,151 Z M109,167 Q111,167 111,169 Q111,171 109,171 Q107,171 107,169 Q107,167 109,167 Z M109,183 Q111,183 111,185 Q111,187 109,187 Q107,187 107,185 Q107,183 109,183 Z"></path>
+                </g>
+                <g data-model-garment="outerwear" data-model-style="jacket" hidden>
+                  <path class="studio-model-outerwear" d="M91,104 Q75,107 60,114 Q50,120 46,134 L35,180 Q34,185 39,188 L60,192 Q64,192 66,186 L68,166 L71,151 Q71,176 65,195 L66,204 Q84,208 101,205 L99,147 Q96,126 91,104 Z M125,104 Q141,107 156,114 Q166,120 170,134 L181,180 Q182,185 177,188 L156,192 Q152,192 150,186 L148,166 L145,151 Q145,176 151,195 L150,204 Q132,208 115,205 L117,147 Q120,126 125,104 Z"></path>
+                  <path fill="#50362c" opacity=".14" d="M67,195 Q85,199 100,197 L101,205 Q84,208 66,204 Z M149,195 Q131,199 116,197 L115,205 Q132,208 150,204 Z M36,181 L66,185 Q64,192 60,192 L39,188 Q34,185 36,181 Z M180,181 L150,185 Q152,192 156,192 L177,188 Q182,185 180,181 Z"></path>
+                  <path class="studio-model-outerwear" d="M91,103 Q94,113 99,124 L86,130 L80,111 Z M125,103 Q122,113 117,124 L130,130 L136,111 Z"></path>
+                  <g class="studio-model-seams">
+                    <path d="M94,132 Q96,163 97,198 M122,132 Q120,163 119,198 M77,174 L91,170 M139,174 L125,170 M59,119 Q65,134 71,151 M157,119 Q151,134 145,151 M36,181 L66,185 M180,181 L150,185 M67,195 Q85,199 100,197 M149,195 Q131,199 116,197"></path>
+                  </g>
+                </g>
+                <g data-model-garment="outerwear" data-model-style="coat" hidden>
+                  <path class="studio-model-outerwear" d="M90,104 Q72,107 58,114 Q47,121 43,138 L35,182 Q34,187 39,190 L60,194 Q65,194 67,187 L71,152 Q71,174 66,195 L61,228 Q79,234 102,232 L101,151 Q95,125 90,104 Z M126,104 Q144,107 158,114 Q169,121 173,138 L181,182 Q182,187 177,190 L156,194 Q151,194 149,187 L145,152 Q145,174 150,195 L155,228 Q137,234 114,232 L115,151 Q121,125 126,104 Z"></path>
+                  <path class="studio-model-outerwear" d="M90,104 L101,151 L79,137 L84,127 L75,120 L82,107 Z M126,104 L115,151 L137,137 L132,127 L141,120 L134,107 Z"></path>
+                  <path fill="#50362c" opacity=".12" d="M90,104 L101,151 L79,137 L84,127 L75,120 L82,107 Z M126,104 L115,151 L137,137 L132,127 L141,120 L134,107 Z M62,222 Q80,227 102,226 L102,232 Q79,234 61,228 Z M154,222 Q136,227 114,226 L114,232 Q137,234 155,228 Z"></path>
+                  <g class="studio-model-seams">
+                    <path d="M58,117 Q65,133 71,152 M158,117 Q151,133 145,152 M36,182 L67,187 M180,182 L149,187 M73,193 L90,188 M143,193 L126,188 M62,222 Q80,227 102,226 M154,222 Q136,227 114,226"></path>
+                  </g>
+                  <path fill="#51372e" opacity=".74" d="M96,164 Q98,164 98,166 Q98,168 96,168 Q94,168 94,166 Q94,164 96,164 Z M97,184 Q99,184 99,186 Q99,188 97,188 Q95,188 95,186 Q95,184 97,184 Z M98,204 Q100,204 100,206 Q100,208 98,208 Q96,208 96,206 Q96,204 98,204 Z"></path>
+                </g>
+                <g data-model-garment="scarf" data-model-style="wrapped" hidden>
+                  <path class="studio-model-scarf" d="M119,105 Q134,112 137,128 L144,152 L130,157 L123,144 L120,165 L104,163 L107,130 Q108,114 119,105 Z"></path>
+                  <path fill="#50362c" opacity=".15" d="M118,126 L122,139 L120,165 L115,164 Z M126,113 Q136,119 139,135 L144,152 L139,154 L132,132 Z"></path>
+                  <path class="studio-model-scarf" d="M92,95 Q108,102 124,95 Q131,99 133,107 Q131,118 118,119 Q101,122 86,113 Q81,110 85,102 Q87,98 92,95 Z"></path>
+                  <g class="studio-model-seams">
+                    <path d="M85,105 Q99,116 119,111 M93,103 Q106,109 124,102 M104,157 L121,159 M128,151 L142,146"></path>
+                  </g>
+                </g>
               </g>
               <image id="studio-model-head" href="../assets/images/style/leo-ku-chibi-flat.webp" x="58" y="1" width="100" height="99" preserveAspectRatio="xMidYMax meet"></image>
+              <g id="studio-model-hats">
+                <g data-model-garment="hat" data-model-style="cap" hidden>
+                  <path class="studio-model-hat" d="M65,45 Q61,26 74,9 Q86,-7 108,-8 Q130,-8 144,9 Q155,24 150,44 Q134,39 113,45 Q91,39 65,45 Z"></path>
+                  <path fill="#fff" opacity=".12" d="M69,36 Q68,17 84,5 Q94,-2 105,-4 Q93,4 89,18 L86,35 Z"></path>
+                  <path class="studio-model-hat" d="M64,45 Q86,35 109,38 Q132,35 153,44 Q158,47 154,51 Q146,56 130,51 Q110,46 91,50 Q72,54 65,50 Q61,48 64,45 Z"></path>
+                  <path fill="#50362c" opacity=".2" d="M65,47 Q81,48 100,44 Q128,41 151,47 L155,48 Q151,55 130,51 Q110,46 91,50 Q72,54 65,50 Z"></path>
+                  <g class="studio-model-seams">
+                    <path d="M108,-6 Q94,7 91,35 M108,-6 Q125,9 129,35 M70,45 Q90,38 108,41 Q132,38 150,44"></path>
+                  </g>
+                </g>
+                <g data-model-garment="hat" data-model-style="beanie" hidden>
+                  <path class="studio-model-hat" d="M66,46 Q60,20 76,5 Q87,-7 108,-8 Q130,-7 142,7 Q155,22 150,46 Q137,45 108,45 Q78,45 66,46 Z"></path>
+                  <path fill="#fff" opacity=".12" d="M70,42 Q67,26 79,11 Q85,4 97,0 Q85,10 84,23 L82,41 Z"></path>
+                  <path class="studio-model-hat" d="M65,40 Q105,32 151,40 L152,51 Q151,55 146,55 Q108,50 70,55 Q65,55 64,51 Z"></path>
+                  <g class="studio-model-seams">
+                    <path d="M90,4 Q79,16 78,38 M126,4 Q137,16 138,38 M72,42 L73,51 M79,41 L80,50 M86,40 L87,49 M93,39 L94,48 M100,39 L100,48 M108,39 L108,48 M116,39 L116,48 M123,39 L122,48 M130,40 L129,49 M137,41 L136,50 M144,42 L143,51"></path>
+                  </g>
+                </g>
+              </g>
             </svg>
           </div>
           <div class="studio-controls">
@@ -132,12 +186,16 @@
               <button type="button" data-garment="top" aria-pressed="true"><span aria-hidden="true"></span>上衣</button>
               <button type="button" data-garment="pants" aria-pressed="false"><span aria-hidden="true"></span>裤子</button>
               <button type="button" data-garment="shoes" aria-pressed="false"><span aria-hidden="true"></span>鞋子</button>
+              <button type="button" data-garment="outerwear" data-equipped="false" aria-pressed="false"><span aria-hidden="true"></span>外套</button>
+              <button type="button" data-garment="hat" data-equipped="false" aria-pressed="false"><span aria-hidden="true"></span>帽子</button>
+              <button type="button" data-garment="scarf" data-equipped="false" aria-pressed="false"><span aria-hidden="true"></span>围巾</button>
             </div>
             <label class="studio-style-field" for="studio-garment-style">款式
               <select id="studio-garment-style">
                 <option value="tee">短袖 T 恤</option>
                 <option value="long-sleeve">长袖 T 恤</option>
                 <option value="sweater">圆领毛衣</option>
+                <option value="shirt">衬衫</option>
               </select>
             </label>
             <div class="studio-color-row">
@@ -164,14 +222,26 @@
             </div>
           </div>
           <section class="studio-reference" aria-labelledby="studio-reference-title">
-            <h3 id="studio-reference-title">实物参考</h3>
+            <h3 id="studio-reference-title">导入衣物</h3>
+            <form id="studio-import-form">
+              <label for="studio-import-url">商品链接或图片地址</label>
+              <div class="studio-import-row">
+                <input id="studio-import-url" type="url" placeholder="https://…" autocomplete="url" required>
+                <button class="btn" type="submit">导入</button>
+              </div>
+            </form>
+            <div class="studio-actions studio-import-actions">
+              <input class="studio-upload" type="file" id="studio-photo-upload" accept="image/png,image/jpeg,image/webp">
+              <label class="btn" for="studio-photo-upload">导入图片</label>
+              <button class="btn ghost" id="studio-download-garment" type="button">下载 Q 版 PNG</button>
+            </div>
+            <p class="studio-status" id="studio-import-status" role="status"></p>
+            <a class="studio-import-source" id="studio-import-source" target="_blank" rel="noopener noreferrer" hidden>打开原链接</a>
             <div class="studio-photo-stage">
               <canvas id="studio-photo" width="480" height="480" data-loaded="false" role="img" aria-label="取色用的衣物参考照片" aria-describedby="studio-photo-hint">请使用支持 Canvas 的浏览器查看和取色。</canvas>
             </div>
             <p class="studio-muted" id="studio-photo-hint">AI 生成的示例图。点照片可直接取色。</p>
             <div class="studio-actions">
-              <input class="studio-upload" type="file" id="studio-photo-upload" accept="image/png,image/jpeg,image/webp">
-              <label class="btn" for="studio-photo-upload">上传照片</label>
               <button class="btn" id="studio-eyedropper" type="button">吸管取色</button>
               <button class="btn ghost" id="studio-photo-reset" type="button">恢复示例</button>
             </div>
@@ -200,6 +270,9 @@
               <option value="top">上衣</option>
               <option value="pants">裤子</option>
               <option value="shoes">鞋子</option>
+              <option value="outerwear">外套</option>
+              <option value="hat">帽子</option>
+              <option value="scarf">围巾</option>
             </select>
           </label>
           <div id="studio-wardrobe-items">

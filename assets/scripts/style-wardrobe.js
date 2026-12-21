@@ -8,6 +8,16 @@
     window.open(search.href, '_blank', 'noopener,noreferrer');
   }
 
+  function sourceHref(value) {
+    if (!value) return '';
+    try {
+      const url = new URL(value);
+      return ['https:', 'http:'].includes(url.protocol) && !url.username && !url.password ? url.href : '';
+    } catch {
+      return '';
+    }
+  }
+
   function garmentImage(studio, { garment, style, color }) {
     const model = studio.querySelector(
       '[data-model-garment="' + CSS.escape(garment) + '"][data-model-style="' + CSS.escape(style) + '"]'
@@ -19,7 +29,8 @@
     shapes.removeAttribute('hidden');
     const appearance = document.createElementNS(svgNamespace, 'style');
     appearance.textContent = `
-      .studio-model-top, .studio-model-pants, .studio-model-shoes {
+      .studio-model-top, .studio-model-pants, .studio-model-shoes,
+      .studio-model-outerwear, .studio-model-hat, .studio-model-scarf {
         fill: ${color}; stroke: #28232a; stroke-opacity: .38;
         stroke-width: 1.35; stroke-linejoin: round;
       }
@@ -63,6 +74,12 @@
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
+  window.downloadStyleGarment = async (studio, item, name) => {
+    const image = garmentImage(studio, item);
+    if (!image) throw new Error('Garment preview unavailable');
+    await downloadImage(image, name);
+  };
+
   window.initStyleWardrobe = ({ studio, garmentNames, garmentStyles, getCurrentGarment, applyGarment, wardrobeData, say }) => {
     const form = document.getElementById('studio-wardrobe-form');
     const nameInput = document.getElementById('studio-wardrobe-name');
@@ -81,10 +98,10 @@
     let busy = false;
 
     function syncForm() {
-      const { photo, loading } = getCurrentGarment();
+      const { style, photo, loading } = getCurrentGarment();
       withPhoto.disabled = loading || !photo;
       if (!photo && !loading) withPhoto.checked = false;
-      save.disabled = loading || busy;
+      save.disabled = loading || busy || style === 'none';
     }
 
     function resetForm() {
@@ -144,6 +161,15 @@
       details.className = 'studio-muted';
       details.textContent = [garmentStyles[item.garment]?.[item.style] || garmentNames[item.garment], item.color.toUpperCase(),
         item.brand, item.model, item.photo && '含参考照片'].filter(Boolean).join(' · ');
+      const source = sourceHref(item.sourceUrl);
+      if (source) {
+        const link = document.createElement('a');
+        link.href = source;
+        link.textContent = '来源链接';
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        details.append(' · ', link);
+      }
       info.append(title, details);
 
       const actions = document.createElement('div');
@@ -196,12 +222,14 @@
 
     form.addEventListener('submit', async event => {
       event.preventDefault();
-      const { garment, style, color, photo, loading } = getCurrentGarment();
-      if (loading || busy) return;
+      const { garment, style, color, photo, loading, sourceUrl } = getCurrentGarment();
+      if (loading || busy || style === 'none') return;
       const brand = brandInput.value.trim();
       const model = modelInput.value.trim();
       const name = nameInput.value.trim() || [brand, model].filter(Boolean).join(' ') || garmentStyles[garment][style];
       const entry = { name, brand, model, garment, style, color, photo: withPhoto.checked ? photo : null };
+      const source = sourceHref(sourceUrl);
+      if (source) entry.sourceUrl = source;
       const id = editingId;
       busy = true;
       syncForm();
@@ -236,6 +264,7 @@
     });
     filter.addEventListener('change', renderItems);
     studio.addEventListener('style-studio-photo-change', syncForm);
+    studio.addEventListener('style-studio-garment-change', syncForm);
     syncForm();
     readItems().catch(() => { list.textContent = '此浏览器暂时无法读取本地衣橱。'; });
   };
