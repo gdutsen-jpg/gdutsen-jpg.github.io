@@ -211,8 +211,9 @@
 
     for (const reference of keywordReferences) {
       const image = reference.querySelector('[data-reference-image]');
-      reference.querySelector('button')?.addEventListener('click', () => {
-        importPiece({ link: image.dataset.referenceImage, keywords: reference.querySelector('strong').textContent });
+      reference.querySelector('button')?.addEventListener('click', async () => {
+        await importPiece({ link: image.src, keywords: reference.querySelector('strong').textContent });
+        if (!result.hidden) result.scrollIntoView({ block: 'nearest' });
       });
     }
 
