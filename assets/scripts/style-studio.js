@@ -23,6 +23,8 @@
   const styles = { ...defaultStyles };
   const colors = { ...defaultColors };
   const garmentButtons = [...studio.querySelectorAll('button[data-garment]')];
+  const swatches = [...studio.querySelectorAll('button[data-studio-color]')];
+  const colorNames = new Map(swatches.map(button => [button.dataset.studioColor, button.textContent.trim()]));
   const garmentStyle = document.getElementById('studio-garment-style');
   const variants = studio.querySelectorAll('[data-model-garment][data-model-style]');
   const eyedropper = document.getElementById('studio-eyedropper');
@@ -56,9 +58,27 @@
   let saving = false;
   let pendingImport = null;
   let sourceUrls = {};
+  let triedOn = {};
 
   function say(message) {
     status.textContent = message;
+  }
+
+  function suggestedOutfitName() {
+    const upper = styles.outerwear === 'none' ? 'top' : 'outerwear';
+    return [upper, 'pants', 'shoes'].map(garment => {
+      const item = triedOn[garment];
+      const style = styles[garment];
+      const color = colors[garment];
+      if (item && item.style === style && item.color === color && item.name) {
+        const words = [...item.name.trim().replace(/\s+/g, ' ')];
+        if (words.length) return words.length <= 18 ? words.join('') : words.slice(0, 17).join('') + '…';
+      }
+
+      const styleName = garmentStyles[garment][style] || garmentNames[garment];
+      const colorName = colorNames.get(color);
+      return [colorName, styleName].filter(Boolean).join(/^[A-Za-z]/.test(styleName) ? ' ' : '');
+    }).join(' · ');
   }
 
   function renderColors(updateRgb = true) {
@@ -74,6 +94,7 @@
     const color = colors[activeGarment];
     colorInput.value = color;
     hexOutput.textContent = color.toUpperCase();
+    outfitName.placeholder = suggestedOutfitName();
     if (updateRgb) {
       rgbInputs.forEach((input, index) => {
         input.value = parseInt(color.slice(index * 2 + 1, index * 2 + 3), 16);
@@ -90,6 +111,7 @@
     }
     removeOuterwear.hidden = styles.outerwear === 'none';
     downloadGarment.disabled = styles[activeGarment] === 'none' || Boolean(pendingImport);
+    outfitName.placeholder = suggestedOutfitName();
     studio.dispatchEvent(new Event('style-studio-garment-change'));
   }
 
@@ -126,7 +148,7 @@
   });
   colorInput.addEventListener('input', () => setColor(colorInput.value));
   colorInput.addEventListener('change', () => setColor(colorInput.value));
-  for (const swatch of studio.querySelectorAll('button[data-studio-color]')) {
+  for (const swatch of swatches) {
     swatch.addEventListener('click', () => setColor(swatch.dataset.studioColor));
   }
 
@@ -405,8 +427,9 @@
         Object.assign(colors, defaultColors, outfit.colors);
         Object.assign(styles, defaultStyles, outfit.styles);
         sourceUrls = { ...outfit.sourceUrls };
+        triedOn = { ...outfit.triedOn };
         selectGarment(activeGarment);
-        outfitName.value = outfit.name;
+        outfitName.value = outfit.autoNamed ? '' : outfit.name;
         garmentButtons.find(button => button.dataset.garment === activeGarment).focus();
         say('已载入「' + outfit.name + '」。');
       } catch {
@@ -445,11 +468,17 @@
   saveForm.addEventListener('submit', async event => {
     event.preventDefault();
     if (saveButton.disabled) return;
-    const timeLabel = new Intl.DateTimeFormat('zh-CN', {
-      month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit'
-    }).format(new Date());
-    const name = outfitName.value.trim() || '搭配 ' + timeLabel;
-    const outfit = { name, colors: { ...colors }, styles: { ...styles }, photo: referenceBlob, sourceUrls: { ...sourceUrls } };
+    const customName = outfitName.value.trim();
+    const name = customName || suggestedOutfitName();
+    const outfit = {
+      name,
+      autoNamed: !customName,
+      colors: { ...colors },
+      styles: { ...styles },
+      photo: referenceBlob,
+      sourceUrls: { ...sourceUrls },
+      triedOn: { ...triedOn }
+    };
     saving = true;
     updateSaveButton();
     outfitStatus.textContent = '正在保存搭配…';
@@ -492,6 +521,7 @@
       reportImport('');
       styles[item.garment] = item.style;
       colors[item.garment] = item.color;
+      triedOn[item.garment] = { name: item.name, style: item.style, color: item.color };
       selectGarment(item.garment);
       if (item.photo) await showPhoto(item.photo);
     },

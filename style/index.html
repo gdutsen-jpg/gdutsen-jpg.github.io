@@ -13,7 +13,7 @@
   <script src="../assets/scripts/style-wardrobe.js?v=wardrobe-direct-import" defer></script>
   <script src="../assets/scripts/style-measurements.js?v=garment-import" defer></script>
   <script src="../assets/scripts/style-garment-import.js?v=wardrobe-direct-import" defer></script>
-  <script src="../assets/scripts/style-studio.js?v=wardrobe-direct-import" defer></script>
+  <script src="../assets/scripts/style-studio.js?v=outfit-names" defer></script>
 </head>
 <body class="city-history">
   <div class="city-shell city-with-toc">
@@ -416,9 +416,9 @@
           <h3 id="studio-saved-title">已保存的搭配</h3>
           <p class="studio-muted">保存在当前浏览器里，方便下次取用。</p>
           <form id="studio-save-form">
-            <label for="studio-outfit-name">搭配名称（选填）</label>
+            <label for="studio-outfit-name">搭配名称（留空自动生成）</label>
             <div class="studio-save-row">
-              <input id="studio-outfit-name" type="text" maxlength="60" placeholder="例如周末穿搭" autocomplete="off">
+              <input id="studio-outfit-name" type="text" maxlength="60" autocomplete="off">
               <button class="btn primary" type="submit">保存搭配</button>
             </div>
           </form>
