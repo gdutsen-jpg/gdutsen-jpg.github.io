@@ -22,7 +22,8 @@
   padding: .55rem;
   place-items: center;
   border-radius: .55rem;
-  background: linear-gradient(160deg, var(--paper), var(--soft) 80%);
+  background: var(--soft);
+  background: color-mix(in srgb, var(--soft) 76%, var(--paper));
 }
 
 .studio-mannequin svg {
@@ -38,21 +39,21 @@
 .studio-model-top,
 .studio-model-pants,
 .studio-model-shoes {
-  stroke: #28232a;
-  stroke-opacity: .28;
-  stroke-width: 1.35;
+  stroke: #5b4239;
+  stroke-opacity: .72;
+  stroke-width: 1.65;
   stroke-linejoin: round;
 }
 
-.studio-model-skin { fill: #dfc1a7; }
+.studio-model-skin { fill: #e4ad92; }
 .studio-model-top { fill: var(--outfit-top); }
 .studio-model-pants { fill: var(--outfit-pants); }
 .studio-model-shoes { fill: var(--outfit-shoes); }
 
 .studio-model-seams {
   fill: none;
-  stroke: #171b26;
-  stroke-opacity: .29;
+  stroke: #5b4239;
+  stroke-opacity: .43;
   stroke-width: 1.5;
   stroke-linecap: round;
 }
