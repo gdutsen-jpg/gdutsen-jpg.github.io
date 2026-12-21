@@ -4,7 +4,16 @@
   const garmentStyles = {
     top: { tee: '短袖', 'long-sleeve': '长袖', sweater: '毛衣', shirt: '衬衫' },
     pants: { straight: '直筒裤', 'pinstripe-wide': '细条纹阔腿裤', shorts: '短裤' },
-    shoes: { loafers: '休闲鞋', sneakers: '运动鞋' },
+    shoes: {
+      loafers: '休闲鞋',
+      sneakers: '运动鞋',
+      'combat-boots': '马丁靴',
+      'hiking-shoes': 'Salomon 登山鞋',
+      dunk: 'Nike Dunk',
+      'air-force-1': 'Nike Air Force 1（空军一号）',
+      'german-trainers': '德训鞋',
+      'dress-shoes': '系带皮鞋'
+    },
     outerwear: { none: '不穿外套', 'knit-zip': '拉链针织外套', jacket: '夹克', coat: '长外套' },
     hat: { none: '不戴帽子', cap: '棒球帽', beanie: '针织帽' },
     scarf: { none: '不戴围巾', wrapped: '绕颈围巾' }
