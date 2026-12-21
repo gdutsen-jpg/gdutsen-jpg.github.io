@@ -6,6 +6,8 @@
   const photoExtension = /\.(?:jpe?g|png|webp|avif|gif|bmp)$/i;
 
   const styleHints = [
+    ['outerwear', 'hardshell', /冲锋衣|硬壳|\b(?:hard\s*shell|rain\s*shell|shell\s+jacket|gore\s*tex)\b/i],
+    ['top', 'cable-sweater', /绞花|麻花(?:针织|毛衣)|\bcable\s*(?:knit|knitted)\b/i],
     ['outerwear', 'knit-zip', /拉链针织|针织[^，。]{0,10}拉链|(?:zip(?:pered)?|zip up)\s+(?:knit|cardigan)|(?:knit|cardigan)\b.{0,18}\bzip/i],
     ['pants', 'pinstripe-wide', /细条纹阔腿裤|条纹(?:西裤|长裤)|\bpinstripe(?:d|s)?\b/i],
     ['outerwear', 'coat', /大衣|风衣|羽绒服|\b(?:trench\s*coat|overcoat|long\s+coat|puffer\s+coat|coats?)\b/i],
@@ -380,5 +382,139 @@
     }
   }
 
-  window.styleGarmentImport = { readSource, match, photoCanvas, uploadLimit };
+  const searchAliases = [
+    [/始祖鸟|arc\s*[’']\s*teryx|arcteryx/gi, " Arc'teryx "],
+    [/拉(?:尔)?夫[·．.\s-]*劳伦/gi, ' Ralph Lauren '],
+    [/优衣库/gi, ' Uniqlo '],
+    [/北面|乐斯菲斯/gi, ' The North Face '],
+    [/巴塔哥尼亚/gi, ' Patagonia '],
+    [/耐克/gi, ' Nike '],
+    [/阿迪达斯/gi, ' Adidas '],
+    [/新百伦/gi, ' New Balance '],
+    [/冲锋衣/gi, ' jacket '],
+    [/绞花毛衣|麻花毛衣/gi, ' cable knit sweater '],
+    [/毛衣|针织衫/gi, ' sweater '],
+    [/针织开衫|开衫/gi, ' cardigan '],
+    [/衬衫|衬衣/gi, ' shirt '],
+    [/外套|夹克/gi, ' jacket '],
+    [/长裤|西裤/gi, ' trousers '],
+    [/牛仔裤/gi, ' jeans '],
+    [/运动鞋/gi, ' sneakers '],
+    [/皮鞋/gi, ' leather shoes '],
+    [/黑色/gi, ' black '],
+    [/蓝色/gi, ' blue '],
+    [/白色/gi, ' white '],
+    [/灰色/gi, ' gray '],
+    [/米色/gi, ' beige ']
+  ];
+  const imageSearchCache = new Map();
+
+  function httpsLink(value) {
+    if (typeof value !== 'string') return '';
+    try {
+      const url = new URL(value);
+      return url.protocol === 'https:' && !url.username && !url.password ? url.href : '';
+    } catch {
+      return '';
+    }
+  }
+
+  async function getSearchJson(url, signal) {
+    if (signal.aborted) throw signal.reason;
+    const controller = new AbortController();
+    const abort = () => controller.abort();
+    const timer = setTimeout(abort, 8000);
+    signal.addEventListener('abort', abort, { once: true });
+    try {
+      const response = await fetch(url, {
+        signal: controller.signal,
+        headers: { Accept: 'application/json' },
+        credentials: 'omit',
+        referrerPolicy: 'no-referrer',
+      });
+      if (!response.ok) throw new Error('Image search failed');
+      return await response.json();
+    } finally {
+      clearTimeout(timer);
+      signal.removeEventListener('abort', abort);
+    }
+  }
+
+  async function searchOpenverse(query, signal) {
+    const url = new URL('https://api.openverse.org/v1/images/');
+    url.search = new URLSearchParams({ q: query, page_size: '6' });
+    const data = await getSearchJson(url, signal);
+    const candidates = [];
+    for (const item of Array.isArray(data.results) ? data.results : []) {
+      if (!item) continue;
+      const image = httpsLink(item.thumbnail);
+      const source = httpsLink(item.foreign_landing_url);
+      if (!image || !source) continue;
+      const title = typeof item.title === 'string' ? item.title.trim().slice(0, 110) : '';
+      const creator = typeof item.creator === 'string' ? item.creator.trim().slice(0, 55) : '';
+      const license = typeof item.license === 'string' ? item.license.toUpperCase().slice(0, 16) : '';
+      const version = typeof item.license_version === 'string' ? item.license_version.slice(0, 8) : '';
+      candidates.push({ image, source, title: title || '衣物参考图', creator, provider: 'Openverse',
+        license: license && (['CC0', 'PDM'].includes(license) ? license : ['CC', license, version].filter(Boolean).join(' ')) });
+      if (candidates.length === 6) break;
+    }
+    return candidates;
+  }
+
+  async function searchCommons(query, signal) {
+    const url = new URL('https://commons.wikimedia.org/w/api.php');
+    url.search = new URLSearchParams({
+      origin: '*', format: 'json', formatversion: '2', action: 'query',
+      generator: 'search', gsrnamespace: '6', gsrlimit: '6', gsrsearch: query,
+      prop: 'imageinfo', iiprop: 'url|mime|extmetadata', iiurlwidth: '320',
+      iiextmetadatafilter: 'Artist|LicenseShortName',
+    });
+    const data = await getSearchJson(url, signal);
+    if (data.error) throw new Error('Wikimedia image search failed');
+    const metadataText = entry => String(entry?.value || '').replace(/<[^>]*>/g, '').trim().slice(0, 55);
+    const pages = Array.isArray(data.query?.pages) ? data.query.pages : [];
+    return pages.sort((a, b) => (a.index ?? 0) - (b.index ?? 0)).flatMap(page => {
+      const details = page.imageinfo?.[0];
+      if (!/^image\/(?:jpeg|png|webp)$/i.test(details?.mime || '')) return [];
+      const image = httpsLink(details.thumburl || details.url);
+      const source = httpsLink(details.descriptionurl);
+      if (!image || !source) return [];
+      return [{
+        image, source, provider: 'Wikimedia Commons',
+        title: (page.title || '').replace(/^File:/i, '').replace(/\.[a-z]+$/i, '').slice(0, 110) || '衣物参考图',
+        creator: metadataText(details.extmetadata?.Artist),
+        license: metadataText(details.extmetadata?.LicenseShortName),
+      }];
+    });
+  }
+
+  async function searchImages(keywords, signal) {
+    const query = searchAliases.reduce((term, [pattern, alias]) => term.replace(pattern, alias), keywords)
+      .replace(/\s+/g, ' ').trim();
+    const cacheKey = query.toLowerCase();
+    if (imageSearchCache.has(cacheKey)) return imageSearchCache.get(cacheKey);
+
+    let candidates = [];
+    let openverseFailed = false;
+    try {
+      candidates = await searchOpenverse(query, signal);
+    } catch (error) {
+      if (signal.aborted) throw error;
+      openverseFailed = true;
+    }
+    if (!candidates.length) {
+      try {
+        candidates = await searchCommons(query, signal);
+      } catch (error) {
+        if (signal.aborted || openverseFailed) throw error;
+      }
+    }
+    if (candidates.length) {
+      if (imageSearchCache.size >= 8) imageSearchCache.delete(imageSearchCache.keys().next().value);
+      imageSearchCache.set(cacheKey, candidates);
+    }
+    return candidates;
+  }
+
+  window.styleGarmentImport = { readSource, match, photoCanvas, searchImages, uploadLimit };
 })();

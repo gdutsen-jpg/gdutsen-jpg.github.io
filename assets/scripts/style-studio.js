@@ -2,7 +2,7 @@
   const studio = document.getElementById('style-studio');
   const garmentNames = { top: '内搭', pants: '裤子', shoes: '鞋子', outerwear: '外套', hat: '帽子', scarf: '围巾' };
   const garmentStyles = {
-    top: { tee: '短袖', 'long-sleeve': '长袖', sweater: '毛衣', shirt: '衬衫' },
+    top: { tee: '短袖', 'long-sleeve': '长袖', sweater: '毛衣', 'cable-sweater': '绞花圆领毛衣', shirt: '衬衫' },
     pants: { straight: '直筒裤', 'pinstripe-wide': '细条纹阔腿裤', shorts: '短裤' },
     shoes: {
       loafers: '休闲鞋',
@@ -14,7 +14,7 @@
       'german-trainers': '德训鞋',
       'dress-shoes': '系带皮鞋'
     },
-    outerwear: { none: '不穿外套', 'knit-zip': '拉链针织外套', jacket: '夹克', coat: '长外套' },
+    outerwear: { none: '不穿外套', 'knit-zip': '拉链针织外套', jacket: '夹克', hardshell: '连帽冲锋衣', coat: '长外套' },
     hat: { none: '不戴帽子', cap: '棒球帽', beanie: '针织帽' },
     scarf: { none: '不戴围巾', wrapped: '绕颈围巾' }
   };

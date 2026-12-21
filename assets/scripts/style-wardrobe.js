@@ -94,7 +94,13 @@
     const cancel = document.getElementById('studio-wardrobe-import-cancel');
     const save = document.getElementById('studio-wardrobe-import-save');
     const urlSubmit = urlForm.querySelector('button[type="submit"]');
-    const { readSource, match, photoCanvas, uploadLimit } = window.styleGarmentImport;
+    const keywordForm = document.getElementById('studio-wardrobe-keyword-form');
+    const keyword = document.getElementById('studio-wardrobe-keyword');
+    const keywordStatus = document.getElementById('studio-wardrobe-keyword-status');
+    const keywordResults = document.getElementById('studio-wardrobe-keyword-results');
+    const bing = document.getElementById('studio-wardrobe-keyword-bing');
+    const { readSource, match, photoCanvas, searchImages, uploadLimit } = window.styleGarmentImport;
+    let keywordRequest;
     let activeRequest;
     let draft;
     let saving = false;
@@ -114,6 +120,15 @@
       name.value = '';
     }
 
+    function stopKeywordSearch() {
+      keywordRequest?.abort();
+      keywordRequest = null;
+      keywordResults.replaceChildren();
+      keywordResults.hidden = true;
+      bing.hidden = true;
+      keywordStatus.textContent = '';
+    }
+
     function showPreview() {
       name.placeholder = garmentStyles[garment.value][style.value] || '';
       const image = garmentImage(studio, pickedGarment());
@@ -129,9 +144,10 @@
       showPreview();
     }
 
-    async function importPiece({ file, link }) {
+    async function importPiece({ file, link, reference, keywords }) {
       if (saving) return;
       clearDraft();
+      if (!reference) stopKeywordSearch();
       if (file && file.size > uploadLimit) {
         status.textContent = '请选择小于 24 MB 的图片。';
         return;
@@ -152,19 +168,23 @@
           return null;
         });
         if (request.signal.aborted) return;
-        const detected = match(canvas, garmentStyles, current, source.caption);
+        const caption = [keywords, reference?.title, source.caption].filter(Boolean).join(' ');
+        const detected = match(canvas, garmentStyles, current, caption);
         if (!canvas && !detected.styleMatched && !detected.color) {
           status.textContent = '这个链接读不到衣物资料。可以上传商品图或截图继续。';
           return;
         }
-        draft = { sourceUrl: link };
+        draft = { sourceUrl: reference?.source || link };
+        if (reference) name.value = keywords.slice(0, 60);
         garment.value = detected.garment;
         color.value = detected.color || current.color;
         result.hidden = false;
         updateStyles(detected.style);
+        const clues = reference ? '关键词和图片标题' : '链接文字';
         status.textContent = canvas
           ? '检查部位、款式和颜色，再存入衣橱。'
-          : '链接里的图片无法读取。当前预览参考链接文字，可以调整，或上传商品图取色。';
+          : '图片无法读取。当前预览参考' + clues + '，可以调整，或上传截图取色。';
+        if (reference) result.scrollIntoView({ block: 'nearest' });
       } catch {
         if (request.signal.aborted) return;
         status.textContent = link
@@ -174,6 +194,72 @@
         if (activeRequest === request) activeRequest = null;
       }
     }
+
+
+    function showKeywordResults(candidates, keywords) {
+      keywordResults.replaceChildren(...candidates.map(reference => {
+        const card = document.createElement('li');
+        card.className = 'studio-keyword-card';
+
+        const image = document.createElement('img');
+        image.src = reference.image;
+        image.alt = reference.title;
+        image.loading = 'lazy';
+        image.referrerPolicy = 'no-referrer';
+        image.addEventListener('error', () => { image.hidden = true; }, { once: true });
+
+        const title = document.createElement('strong');
+        title.textContent = reference.title;
+
+        const source = document.createElement('a');
+        source.className = 'city-source';
+        source.href = reference.source;
+        source.target = '_blank';
+        source.rel = 'noopener noreferrer';
+        source.textContent = [reference.creator, reference.license, '查看来源'].filter(Boolean).join(' · ');
+
+        const choose = document.createElement('button');
+        choose.className = 'btn';
+        choose.type = 'button';
+        choose.textContent = '用这张图';
+        choose.setAttribute('aria-label', '用这张图 ' + reference.title);
+        choose.addEventListener('click', () => importPiece({ link: reference.image, reference, keywords }));
+        card.append(image, title, source, choose);
+        return card;
+      }));
+      keywordResults.hidden = candidates.length === 0;
+    }
+
+    keywordForm.addEventListener('submit', async event => {
+      event.preventDefault();
+      const keywords = keyword.value.trim();
+      if (!keywords || saving) return;
+      clearDraft();
+      stopKeywordSearch();
+
+      const request = new AbortController();
+      keywordRequest = request;
+      const bingUrl = new URL('https://www.bing.com/images/search');
+      bingUrl.searchParams.set('q', keywords);
+      bing.href = bingUrl.href;
+      bing.hidden = false;
+      keywordStatus.textContent = '正在搜索参考图片…';
+      status.textContent = '';
+      try {
+        const candidates = await searchImages(keywords, request.signal);
+        if (request.signal.aborted) return;
+        showKeywordResults(candidates, keywords);
+        keywordStatus.textContent = candidates.length
+          ? '从 ' + candidates[0].provider + ' 找到 ' + candidates.length + ' 张参考图。选一张生成 Q 版预览。'
+          : '没找到参考图。可以换关键词，或在 Bing 找到图片后粘贴地址或上传截图。';
+      } catch {
+        if (!request.signal.aborted) {
+          keywordStatus.textContent = '暂时无法搜图。可以用 Bing 找图后粘贴地址或上传截图。';
+        }
+      } finally {
+        if (keywordRequest === request) keywordRequest = null;
+      }
+    });
 
     urlForm.addEventListener('submit', event => {
       event.preventDefault();
