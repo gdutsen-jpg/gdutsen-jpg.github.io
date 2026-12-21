@@ -13,6 +13,8 @@
 }
 
 .training-exercise {
+  display: flex;
+  flex-direction: column;
   min-width: 0;
   overflow: hidden;
   border: 1px solid var(--line);
@@ -20,10 +22,12 @@
   background: var(--paper);
 }
 
-.training-exercise img {
+.training-pose {
   display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: contain;
   background: var(--soft);
 }
 
@@ -50,6 +54,54 @@
   font-weight: 650;
 }
 
+.training-target {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: .6rem;
+  align-items: center;
+  margin: auto 0 0;
+  padding: .55rem .7rem;
+  border-top: 1px solid var(--line);
+  background: color-mix(in srgb, var(--soft) 62%, var(--paper));
+}
+
+.training-target-art {
+  display: flex;
+  align-items: center;
+}
+
+.training-target-art img {
+  display: block;
+  width: 4.35rem;
+  height: 4.35rem;
+  object-fit: contain;
+}
+
+.training-target-art img:not(:only-child) {
+  width: 2.7rem;
+}
+
+.training-target figcaption {
+  min-width: 0;
+  font-size: .88rem;
+  line-height: 1.45;
+}
+
+.training-target figcaption > * {
+  display: block;
+}
+
+.training-target-label {
+  margin-bottom: .12rem;
+  color: var(--accent-dark);
+  font-size: .76rem;
+}
+
+.training-target-note {
+  margin-top: .16rem;
+  color: var(--muted);
+}
+
 @media (max-width: 44rem) {
   .training-exercises {
     grid-template-columns: minmax(0, 1fr);
@@ -60,12 +112,14 @@
   .training-exercise {
     display: grid;
     grid-template-columns: minmax(7.5rem, 37%) minmax(0, 1fr);
-    align-items: center;
   }
 
-  .training-exercise img {
+  .training-target {
+    grid-column: 1 / -1;
+  }
+
+  .training-pose {
     height: 100%;
-    object-fit: contain;
   }
 }
 
