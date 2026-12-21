@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-Hans" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="在深圳观察簕杜鹃和风铃木，认识常见中药的原植物、药用部位和传统性味，记录自己的本草笔记。">
+  <meta name="color-scheme" content="light">
+  <title>植物与中药 | Life Coach</title>
+  <link rel="icon" href="/favicon.ico?v=1" sizes="16x16 32x32 48x48" type="image/x-icon">
+  <link rel="stylesheet" href="../assets/styles/site.css?v=20261220-map-palette">
+  <link rel="stylesheet" href="../assets/styles/chongqing-history.css?v=guangdong-tower-highlight">
+  <link rel="stylesheet" href="../assets/styles/plants.css">
+  <script src="../assets/scripts/daylight-theme.js?v=daylight-compass" defer></script>
+  <script src="../assets/scripts/plants.js" defer></script>
+</head>
+<body class="city-history">
+  <div class="city-shell city-shell-with-contents">
+    <header class="city-header">
+      <a class="city-return" href="../#plants-and-herbs"><span aria-hidden="true">←</span> 返回植物与中药栏目</a>
+      <span class="city-brand" lang="en">Life Coach</span>
+    </header>
+    <main class="plant-guide">
+      <div class="city-intro">
+        <h1>植物与中药</h1>
+        <p>簕杜鹃的花藏在哪里？同一棵橘树，为什么能出陈皮和青皮？</p>
+        <div class="plant-search" role="search" hidden>
+          <input type="search" id="plant-search" aria-label="搜索植物、药材与笔记" placeholder="搜索植物、药材、药用部位或笔记">
+          <button type="button" id="clear-search" hidden>清除</button>
+        </div>
+        <p id="search-status" role="status"></p>
+      </div>
+      <nav class="city-contents" aria-label="页内目录">
+        <details open>
+          <summary>目录</summary>
+          <ul role="list">
+            <li><a href="#flowers">植物观察</a></li>
+            <li><a href="#herbs">中药图鉴</a></li>
+            <li id="notes-link" hidden><a href="#notes">我的笔记</a></li>
+          </ul>
+        </details>
+      </nav>
+      <section class="city-culture" id="flowers" aria-labelledby="flowers-title">
+        <h2 id="flowers-title">植物观察</h2>
+        <p class="plant-intro">在深圳看花，留意花冠的形状和新叶出现的时间。赏花月份供参考，每年花期略有不同。</p>
+        <div class="specimens">
+          <article class="specimen" id="bougainvillea" data-alias="勒杜鹃 ledujuan 叶子花">
+            <div class="botanical" aria-hidden="true"></div>
+            <h3>簕杜鹃</h3>
+            <p class="plant-part">深圳市花 · 三角梅</p>
+            <p>「簕」读 lè。枝头显眼的玫红色薄片是苞片。凑近看，苞片中间藏着几朵小花。</p>
+            <p class="plant-fact">10 月至次年 4 月 · 莲花山公园</p>
+            <div class="plant-actions">
+              <a class="city-source" href="https://cgj.sz.gov.cn/xsmh/gysz/shhd/content/post_10774341.html" aria-label="簕杜鹃资料 · 深圳市城管局">深圳市城管局</a>
+              <button type="button" class="add-note" aria-label="记一笔，簕杜鹃" hidden>记一笔</button>
+            </div>
+          </article>
+          <article class="specimen" id="yellow-trumpet">
+            <div class="botanical" aria-hidden="true"></div>
+            <h3>黄花风铃木</h3>
+            <p class="plant-part">紫葳科 · 先花后叶</p>
+            <p>常在新叶展开前开出金黄色的花。侧看像一只只小喇叭，花冠的边缘带着细密的褶皱。</p>
+            <p class="plant-fact">3 月 · 笔架山公园、中心公园</p>
+            <div class="plant-actions">
+              <a class="city-source" href="https://cgj.sz.gov.cn/xsmh/gysz/shhd/content/post_10774401.html" aria-label="黄花风铃木资料 · 深圳市城管局">深圳市城管局</a>
+              <button type="button" class="add-note" aria-label="记一笔，黄花风铃木" hidden>记一笔</button>
+            </div>
+          </article>
+          <article class="specimen" id="pink-trumpet">
+            <div class="botanical" aria-hidden="true"></div>
+            <h3>粉花风铃木</h3>
+            <p class="plant-part">紫葳科 · 粉花黄心</p>
+            <p>枝头的粉红色花朵聚成一簇。顺着钟形花冠向里看，喉部是黄色的。小叶像手指一样展开。</p>
+            <p class="plant-fact">4 至 5 月 · 莲花山公园、儿童乐园</p>
+            <div class="plant-actions">
+              <a class="city-source" href="https://cgj.sz.gov.cn/xsmh/gysz/shhd/content/post_10774410.html" aria-label="粉花风铃木资料 · 深圳市城管局">深圳市城管局</a>
+              <button type="button" class="add-note" aria-label="记一笔，粉花风铃木" hidden>记一笔</button>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section class="city-culture" id="herbs" aria-labelledby="herbs-title">
+        <h2 id="herbs-title">中药图鉴</h2>
+        <p class="plant-intro">先认原植物，再看取用哪个部位。传统中药用「性」描述寒、热、温、凉等药性，用「味」区分酸、苦、甘、辛、咸等类别。<a class="city-source" href="https://www.yantai.gov.cn/art/2025/8/15/art_95621_3297476.html">四气五味</a></p>
+        <p class="plant-caution">插图仅供学习，请勿据此采食或自行用药。用药问题请咨询中医师或中药师。<a class="city-source" href="https://wjw.hubei.gov.cn/bmdt/jkhb/spyy/201910/t20191030_153193.shtml">误采风险</a></p>
+        <div class="specimens">
+          <article class="specimen" id="mandarin" data-alias="橘子 柑橘">
+            <div class="botanical" aria-hidden="true" style="background-position: 0% 0%"></div>
+            <h3>陈皮与青皮</h3>
+            <p class="plant-part">橘 · 果皮与幼果</p>
+            <p>两味药材都来自橘及其栽培变种。果实成熟后取皮干燥，得到陈皮。青皮则取幼果或未成熟果实的果皮干燥而成。</p>
+            <p class="plant-fact"><strong>性味</strong>　两者都味苦、辛，性温。</p>
+            <div class="plant-actions">
+              <a class="city-source" href="https://www.anan.gov.cn/anan/mrkpnew/202406/62109012ccf6444493f6cbc74a17449a.shtml" aria-label="陈皮与青皮资料 · 安安网">安安网</a>
+              <button type="button" class="add-note" aria-label="记一笔，陈皮与青皮" hidden>记一笔</button>
+            </div>
+          </article>
+          <article class="specimen" id="honeysuckle">
+            <div class="botanical" aria-hidden="true" style="background-position: 50% 0%"></div>
+            <h3>金银花</h3>
+            <p class="plant-part">忍冬 · 花蕾</p>
+            <p>忍冬的花初开时是白色，随后转黄，同一枝上能看到两种颜色。药材取干燥的花蕾，有时也带着初开的花。</p>
+            <p class="plant-fact"><strong>性味</strong>　味甘，性寒。</p>
+            <div class="plant-actions">
+              <a class="city-source" href="https://zybb.njucm.edu.cn/yaocai_info.asp?unid=134" aria-label="金银花资料 · 南京中医药大学中药标本馆">标本馆</a>
+              <a class="city-source" href="https://ylj.zhengzhou.gov.cn/kpzs/10040023.jhtml">花色</a>
+              <button type="button" class="add-note" aria-label="记一笔，金银花" hidden>记一笔</button>
+            </div>
+          </article>
+          <article class="specimen" id="mint">
+            <div class="botanical" aria-hidden="true" style="background-position: 100% 0%"></div>
+            <h3>薄荷</h3>
+            <p class="plant-part">薄荷 · 地上部分</p>
+            <p>看茎和叶的位置。茎有四条棱，每一节上两片叶子相对而生。药材取干燥的地上部分，茎和叶都在其中。</p>
+            <p class="plant-fact"><strong>性味</strong>　味辛，性凉。</p>
+            <div class="plant-actions">
+              <a class="city-source" href="https://zybb.njucm.edu.cn/yaocai_info.asp?unid=3" aria-label="薄荷资料 · 南京中医药大学中药标本馆">标本馆</a>
+              <button type="button" class="add-note" aria-label="记一笔，薄荷" hidden>记一笔</button>
+            </div>
+          </article>
+          <article class="specimen" id="lotus">
+            <div class="botanical" aria-hidden="true" style="background-position: 0% 100%"></div>
+            <h3>莲子与莲子心</h3>
+            <p class="plant-part">莲 · 种子</p>
+            <p>莲子取莲的干燥成熟种子。种子里那一小段绿色的芯，含有幼叶和胚根，干燥后另称莲子心。</p>
+            <p class="plant-fact"><strong>性味</strong>　莲子甘、涩，性平。莲子心苦，性寒。</p>
+            <div class="plant-actions">
+              <a class="city-source" href="https://tcmculture.bucm.edu.cn/zyywhkp/ysty/76686.htm" aria-label="莲子与莲子心资料 · 莲子">莲子</a>
+              <a class="city-source" href="https://wdbcy.hbmu.edu.cn/2026/0630/c2245a170310/page.htm">莲子心</a>
+              <button type="button" class="add-note" aria-label="记一笔，莲子与莲子心" hidden>记一笔</button>
+            </div>
+          </article>
+          <article class="specimen" id="ginger">
+            <div class="botanical" aria-hidden="true" style="background-position: 50% 100%"></div>
+            <h3>生姜与干姜</h3>
+            <p class="plant-part">姜 · 根茎</p>
+            <p>姜埋在地下、带着节和芽的部分叫根茎。生姜和干姜都取这个部位。生姜用新鲜根茎，干姜用干燥根茎。</p>
+            <p class="plant-fact"><strong>性味</strong>　两者都味辛。生姜微温，干姜热。</p>
+            <div class="plant-actions">
+              <a class="city-source" href="https://www.anan.gov.cn/anan/yydg/202307/c1e293c8c1114b21b7233541ca8389db.shtml" aria-label="生姜与干姜资料 · 安安网">安安网</a>
+              <button type="button" class="add-note" aria-label="记一笔，生姜与干姜" hidden>记一笔</button>
+            </div>
+          </article>
+          <article class="specimen" id="chrysanthemum">
+            <div class="botanical" aria-hidden="true" style="background-position: 100% 100%"></div>
+            <h3>菊花</h3>
+            <p class="plant-part">菊 · 头状花序</p>
+            <p>一朵菊花其实由许多小花组成。外围常见舌状花，中央多是细小的管状花。药材取整个干燥的头状花序。</p>
+            <p class="plant-fact"><strong>性味</strong>　味甘、苦，性微寒。</p>
+            <div class="plant-actions">
+              <a class="city-source" href="https://zybb.njucm.edu.cn/yaocai_info.asp?unid=140" aria-label="菊花资料 · 南京中医药大学中药标本馆">标本馆</a>
+              <button type="button" class="add-note" aria-label="记一笔，菊花" hidden>记一笔</button>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section class="city-culture" id="notes" aria-labelledby="notes-title" hidden>
+        <div class="notes-heading">
+          <h2 id="notes-title">我的笔记</h2>
+          <button id="export-notes" class="btn" type="button" hidden>导出全部笔记</button>
+        </div>
+        <p class="plant-intro" id="storage-hint">笔记只保存在当前浏览器，清理浏览器数据前请先导出。</p>
+        <form id="note-form">
+          <label>植物或药材名<input name="plant" placeholder="例如，簕杜鹃" required maxlength="70"></label>
+          <label>地点或资料来源（选填）<input name="reference" placeholder="公园、书名或网址" maxlength="500"></label>
+          <label class="note-body">笔记内容<textarea name="body" rows="3" placeholder="写下观察到的细节、学到的知识，或还想查证的问题。" required maxlength="6000"></textarea></label>
+          <div class="note-controls">
+            <button class="btn primary" type="submit">保存笔记</button>
+            <button class="btn" type="button" id="cancel-edit" hidden>取消编辑</button>
+            <span id="note-status" role="status"></span>
+          </div>
+        </form>
+        <ul id="note-list" role="list"></ul>
+      </section>
+      <noscript>启用 JavaScript 后可搜索图鉴和记录笔记。</noscript>
+    </main>
+    <footer class="city-footer">
+      <a href="../#plants-and-herbs">返回植物与中药栏目</a>
+      <a href="#top">回到顶部 ↑</a>
+    </footer>
+  </div>
+</body>
+</html>
