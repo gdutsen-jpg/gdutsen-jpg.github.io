@@ -412,7 +412,7 @@
   const referenceSamples = new Map([
     ["arc'teryx jacket", {
       title: "Arc'teryx Alpha SV 橙色冲锋衣",
-      image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Arcteryx_AlphaSV_orange_jacket_men.jpg/250px-Arcteryx_AlphaSV_orange_jacket_men.jpg',
+      image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Arcteryx_AlphaSV_orange_jacket_men.jpg/500px-Arcteryx_AlphaSV_orange_jacket_men.jpg',
       source: 'https://commons.wikimedia.org/wiki/File:Arcteryx_AlphaSV_orange_jacket_men.jpg',
       provider: 'Wikimedia Commons',
       creator: 'Jjanhone',
