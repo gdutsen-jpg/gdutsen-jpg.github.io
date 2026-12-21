@@ -216,7 +216,17 @@
         source.href = reference.source;
         source.target = '_blank';
         source.rel = 'noopener noreferrer';
-        source.textContent = [reference.creator, reference.license, '查看来源'].filter(Boolean).join(' · ');
+        source.textContent = [reference.creator, reference.licenseUrl ? '' : reference.license, '查看来源'].filter(Boolean).join(' · ');
+        card.append(image, title, source);
+        if (reference.licenseUrl) {
+          const license = document.createElement('a');
+          license.className = 'city-source';
+          license.target = '_blank';
+          license.rel = 'noopener noreferrer';
+          license.href = reference.licenseUrl;
+          license.textContent = reference.license;
+          card.append(license);
+        }
 
         const choose = document.createElement('button');
         choose.className = 'btn';
@@ -224,7 +234,7 @@
         choose.textContent = '用这张图';
         choose.setAttribute('aria-label', '用这张图 ' + reference.title);
         choose.addEventListener('click', () => importPiece({ link: reference.image, reference, keywords }));
-        card.append(image, title, source, choose);
+        card.append(choose);
         return card;
       }));
       keywordResults.hidden = candidates.length === 0;
@@ -249,9 +259,13 @@
         const candidates = await searchImages(keywords, request.signal);
         if (request.signal.aborted) return;
         showKeywordResults(candidates, keywords);
-        keywordStatus.textContent = candidates.length
-          ? '从 ' + candidates[0].provider + ' 找到 ' + candidates.length + ' 张参考图。选一张生成 Q 版预览。'
-          : '没找到参考图。可以换关键词，或在 Bing 找到图片后粘贴地址或上传截图。';
+        if (candidates[0]?.sample) {
+          keywordStatus.textContent = '实时搜索暂未找到图片。你可以先用这张已核对的公开参考图。';
+        } else {
+          keywordStatus.textContent = candidates.length
+            ? '从 ' + candidates[0].provider + ' 找到 ' + candidates.length + ' 张参考图。选一张生成 Q 版预览。'
+            : '没找到参考图。可以换关键词，或在 Bing 找到图片后粘贴地址或上传截图。';
+        }
       } catch {
         if (!request.signal.aborted) {
           keywordStatus.textContent = '暂时无法搜图。可以用 Bing 找图后粘贴地址或上传截图。';
