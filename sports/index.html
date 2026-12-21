@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="了解有氧、力量训练和恢复的入门方法，查阅高尔夫与羽毛球的基本规则和练习。">
+  <meta name="description" content="了解有氧与无氧活动、体脂率等健身指标，查看人体肌群图和腹部、胸部训练指南。">
   <meta name="color-scheme" content="light">
   <title>运动与健身 | Life Coach</title>
   <link rel="stylesheet" href="../assets/styles/site.css?v=20261220-map-palette">
@@ -22,6 +22,15 @@
       <div class="city-intro">
         <h1>运动与健身</h1>
         <p>了解有氧、力量和恢复怎么安排，也可以从高尔夫或羽毛球开始。</p>
+        <nav aria-label="健身知识页内目录">
+          <ul class="muscle-detail-nav" role="list">
+            <li><a href="#muscle-map">人体肌群图</a></li>
+            <li><a href="#activity-types">有氧与无氧</a></li>
+            <li><a href="#fitness-metrics">体脂率与其他指标</a></li>
+            <li><a href="#abdominal-training">腹部训练指南</a></li>
+            <li><a href="#chest-training">胸部训练指南</a></li>
+          </ul>
+        </nav>
       </div>
       <section class="city-culture" id="fitness" aria-labelledby="fitness-title">
         <h2 id="fitness-title">健身知识</h2>
@@ -145,31 +154,122 @@
             </aside>
           </div>
         </section>
-        <div class="city-culture-grid">
+        <section class="city-culture-group" id="activity-types" aria-labelledby="activity-types-title">
+          <h3 id="activity-types-title">有氧与无氧活动</h3>
+          <p>这是按运动时的主要供能方式来理解活动。两种供能同时参与，所占比例随强度和持续时间改变。比如打羽毛球时，短距离加速和起跳会提高无氧供能的比重，回合之间则靠有氧供能帮助恢复。</p>
+          <div class="city-culture-grid">
+            <article class="city-culture-entry">
+              <h4>有氧活动</h4>
+              <p>身体以利用氧气的供能方式为主，适合持续较长时间。快走、匀速骑车、慢跑和游泳都是常见例子，通常用来练心肺耐力。</p>
+              <a class="city-source" href="https://www.cdc.gov/physical-activity-basics/measuring/index.html">美国疾控中心 · 有氧活动与强度</a>
+            </article>
+            <article class="city-culture-entry">
+              <h4>无氧活动</h4>
+              <p>短时间用力很大时，无氧供能的贡献会上升。短跑冲刺、跳跃和较重负荷的短组力量训练都是例子。力量训练侧重肌力，短冲和跳跃也会用到爆发力。</p>
+              <a class="city-source" href="https://health.clevelandclinic.org/metabolic-pathways-metabolic-conditioning">克利夫兰诊所 · 运动供能</a>
+            </article>
+          </div>
+        </section>
+
+        <section class="city-culture-group" id="fitness-metrics" aria-labelledby="fitness-metrics-title">
+          <h3 id="fitness-metrics-title">体脂率与其他健身指标</h3>
+          <p>按目标挑几项记录即可。关注体型变化可以看腰围和体重趋势，想知道体能有没有进步，就对比同一项活动的表现。</p>
+          <div class="city-culture-grid">
+            <article class="city-culture-entry" id="body-fat">
+              <h4>体脂率</h4>
+              <p>体脂率是脂肪重量占总体重的百分比。比如体重 60 公斤，估计有 12 公斤脂肪，体脂率就是 20%。这个数字反映脂肪占比，脂肪主要分布在哪儿可以另外看腰围。</p>
+              <p>家用体脂秤用生物电阻抗（BIA）估算体脂，水分、饮食和刚运动完都可能影响读数。记录趋势时，尽量用同一台设备，在相近时段和条件下测量。双能 X 射线吸收法（DXA）是另一种评估身体成分的方法。</p>
+              <a class="city-source" href="https://nutritionsource.hsph.harvard.edu/healthy-weight/measuring-fat/">哈佛大学公共卫生学院 · 体脂测量</a>
+            </article>
+            <article class="city-culture-entry">
+              <h4>体重与 BMI</h4>
+              <p>体重适合在相近条件下记录多次、观察趋势。BMI 是体重（公斤）除以身高（米）的平方，是按身高换算的体重筛查指标。解读时可以结合腰围和身体成分。</p>
+              <a class="city-source" href="https://www.cdc.gov/bmi/about/index.html">美国疾控中心 · BMI 的计算和用途</a>
+            </article>
+            <article class="city-culture-entry">
+              <h4>腰围与腰高比</h4>
+              <p>腰围反映腹部围度。自然呼气后，在最低肋骨与髋骨上缘之间的中点量一圈。腰高比就是腰围除以身高，两者用同一单位。每次在相同位置测，便于比较变化。</p>
+              <a class="city-source" href="https://www.nice.org.uk/guidance/ng246/chapter/Identifying-and-assessing-overweight-obesity-and-central-adiposity">NICE · 腰围和腰高比测法</a>
+            </article>
+            <article class="city-culture-entry">
+              <h4>静息心率</h4>
+              <p>安静休息时每分钟的心跳次数。可以在早上醒来、活动前记录个人趋势。情绪、体温和某些药物都会影响心率。</p>
+              <a class="city-source" href="https://www.heart.org/en/health-topics/high-blood-pressure/The-facts-about-high-blood-pressure/all-about-heart-rate-pulse">美国心脏协会 · 心率的测量和影响因素</a>
+            </article>
+            <article class="city-culture-entry">
+              <h4>心肺耐力</h4>
+              <p>可以记录同一路线、相近条件下的步行或跑步用时和主观费力程度。最大摄氧量（VO₂max）也是心肺适能指标，运动手表通常给出估算值。</p>
+              <a class="city-source" href="https://www.nature.com/articles/s44325-025-00082-6">npj Cardiovascular Health · 可穿戴设备的估算</a>
+            </article>
+            <article class="city-culture-entry">
+              <h4>力量训练表现</h4>
+              <p>把动作版本、重量和每组完成次数写下来。比如记录同一高度的上斜俯卧撑做了几次。动作幅度和控制相近时，两次记录更容易比较。</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="city-culture-group" id="abdominal-training" aria-labelledby="abdominal-training-title">
+          <h3 id="abdominal-training-title">腹部训练指南</h3>
           <article class="city-culture-entry">
-            <h3>每周动多少</h3>
-            <p>世界卫生组织建议成年人每周做 150–300 分钟中等强度有氧活动，或 75–150 分钟高强度有氧活动，也可以搭配两种强度。可以把时间分散到一周，刚开始时先安排几段短时间活动，再逐步增加。</p>
-            <a class="city-source" href="https://www.who.int/europe/news-room/fact-sheets/item/physical-activity/">世界卫生组织 · 身体活动建议</a>
-          </article>
-          <article class="city-culture-entry">
-            <h3>怎么判断有氧强度</h3>
-            <p>快走、骑车和游泳都可以练有氧。可以用说话测试判断强度。活动时还能交谈、唱歌却吃力，通常是中等强度。如果说几句就需要停下来换气，往往已达到高强度。</p>
-            <a class="city-source" href="https://www.cdc.gov/physical-activity-basics/measuring/index.html">美国疾控中心 · 怎么判断运动强度</a>
-          </article>
-          <article class="city-culture-entry">
-            <h3>力量训练怎么起步</h3>
-            <p>成年人每周宜安排至少 2 天肌力训练，照顾腿、臀、背、胸、肩、手臂和腹部等主要肌群。初学可以从椅子坐站、靠墙俯卧撑等简单动作开始，先把动作做稳，再慢慢增加难度。</p>
+            <p>从能稳定呼吸、控制躯干的动作开始。可以先选两项各试一组，熟悉后逐步增加次数或支撑时间。</p>
+            <ol>
+              <li><strong>死虫式</strong>。仰卧，双手指向天花板，屈髋屈膝。缓慢放下一侧手和对侧腿，回到起点后换边。腰背开始拱起时就缩小幅度。</li>
+              <li><strong>屈膝平板支撑</strong>。前臂和膝盖支撑，肩膀在手肘上方，头、躯干和大腿保持一条线。保持自然呼吸。</li>
+              <li><strong>小幅卷腹</strong>。仰卧屈膝，双臂交叉。收紧腹部，让头和肩缓慢抬起一点，再轻轻放下。</li>
+            </ol>
             <div class="city-event-links">
-              <a class="city-source" href="https://www.cdc.gov/physical-activity-basics/adding-adults/index.html">美国疾控中心 · 成人肌力训练</a>
-              <a class="city-source" href="https://www.nhs.uk/live-well/exercise/strength-exercises/">英国国民保健署 · 入门动作</a>
+              <a class="city-source" href="muscles/#abs">查看腹直肌与躯干肌群</a>
+              <a class="city-source" href="https://www.nasm.org/resource-center/exercise-library/dead-bug">NASM · 死虫式</a>
+              <a class="city-source" href="https://www.mayoclinic.org/healthy-lifestyle/fitness/in-depth/core-strength/art-20546851">梅奥诊所 · 核心训练</a>
             </div>
           </article>
+        </section>
+
+        <section class="city-culture-group" id="chest-training" aria-labelledby="chest-training-title">
+          <h3 id="chest-training-title">胸部训练指南</h3>
           <article class="city-culture-entry">
-            <h3>热身与恢复</h3>
-            <p>训练前先做几分钟轻松的活动，让身体逐渐进入状态。可以把费力的训练和轻松活动分开安排，给恢复留出时间。增加训练量时，可以先延长一点活动时间，适应后再提高强度。</p>
-            <a class="city-source" href="https://www.nhs.uk/live-well/exercise/how-to-warm-up-before-exercising/">英国国民保健署 · 运动前热身</a>
+            <p>推的动作会用到胸大肌、肩部前侧和肱三头肌。可以从靠墙俯卧撑开始，能稳定控制动作后再降低支撑面。手边有轻哑铃，也可以选地板卧推。</p>
+            <ol>
+              <li><strong>靠墙俯卧撑</strong>。掌心放在胸口高度的墙面上，身体保持一条线，慢慢屈肘靠近墙面，再推回原位。</li>
+              <li><strong>上斜俯卧撑</strong>。双手撑在稳固台面上，让胸部缓慢靠近台面再推起。台面越低，动作通常越难。</li>
+              <li><strong>哑铃地板卧推</strong>。仰卧，双脚踩地，轻哑铃在胸部两侧。平稳向上推，再慢慢下放，直到上臂轻触地面。</li>
+            </ol>
+            <div class="city-event-links">
+              <a class="city-source" href="muscles/#chest">查看胸大肌</a>
+              <a class="city-source" href="https://www.nhs.uk/live-well/exercise/strength-exercises/">英国国民保健署 · 靠墙俯卧撑</a>
+              <a class="city-source" href="https://www.nasm.org/resource-center/exercise-library/incline-push-up">NASM · 上斜俯卧撑</a>
+              <a class="city-source" href="https://www.mayoclinic.org/healthy-lifestyle/fitness/multimedia/chest-press/vid-20084677">梅奥诊所 · 哑铃胸推</a>
+            </div>
           </article>
-        </div>
+        </section>
+        <section class="city-culture-group" id="training-basics" aria-labelledby="training-basics-title">
+          <h3 id="training-basics-title">训练安排与恢复</h3>
+          <div class="city-culture-grid">
+            <article class="city-culture-entry">
+              <h4>每周动多少</h4>
+              <p>世界卫生组织建议成年人每周做 150–300 分钟中等强度有氧活动，或 75–150 分钟高强度有氧活动，也可以搭配两种强度。可以把时间分散到一周，刚开始时先安排几段短时间活动，再逐步增加。</p>
+              <a class="city-source" href="https://www.who.int/europe/news-room/fact-sheets/item/physical-activity/">世界卫生组织 · 身体活动建议</a>
+            </article>
+            <article class="city-culture-entry">
+              <h4>怎么判断有氧强度</h4>
+              <p>快走、骑车和游泳都可以练有氧。可以用说话测试判断强度。活动时还能交谈、唱歌却吃力，通常是中等强度。如果说几句就需要停下来换气，往往已达到高强度。</p>
+              <a class="city-source" href="https://www.cdc.gov/physical-activity-basics/measuring/index.html">美国疾控中心 · 怎么判断运动强度</a>
+            </article>
+            <article class="city-culture-entry">
+              <h4>力量训练怎么起步</h4>
+              <p>成年人每周宜安排至少 2 天肌力训练，照顾腿、臀、背、胸、肩、手臂和腹部等主要肌群。初学可以从椅子坐站、靠墙俯卧撑等简单动作开始，先把动作做稳，再慢慢增加难度。</p>
+              <div class="city-event-links">
+                <a class="city-source" href="https://www.cdc.gov/physical-activity-basics/adding-adults/index.html">美国疾控中心 · 成人肌力训练</a>
+                <a class="city-source" href="https://www.nhs.uk/live-well/exercise/strength-exercises/">英国国民保健署 · 入门动作</a>
+              </div>
+            </article>
+            <article class="city-culture-entry">
+              <h4>热身与恢复</h4>
+              <p>训练前先做几分钟轻松的活动，让身体逐渐进入状态。可以把费力的训练和轻松活动分开安排，给恢复留出时间。增加训练量时，可以先延长一点活动时间，适应后再提高强度。</p>
+              <a class="city-source" href="https://www.nhs.uk/live-well/exercise/how-to-warm-up-before-exercising/">英国国民保健署 · 运动前热身</a>
+            </article>
+          </div>
+        </section>
       </section>
       <section class="city-culture" id="ball-sports" aria-labelledby="ball-sports-title">
         <h2 id="ball-sports-title">球类运动</h2>
