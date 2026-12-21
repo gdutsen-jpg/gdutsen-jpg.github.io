@@ -265,6 +265,17 @@
     column-gap: clamp(1.25rem, 4vw, 3rem);
   }
 
+  .guangdong-history-layout {
+    grid-template-areas:
+      "contents intro"
+      "contents skyscrapers"
+      "contents timeline"
+      "contents industries"
+      "contents sights";
+  }
+
+  .guangdong-history-layout > .shenzhen-skyscrapers { grid-area: skyscrapers; }
+
   .city-history-layout > .city-intro {
     grid-area: intro;
     padding-bottom: clamp(2rem, 5vw, 3.5rem);
@@ -750,13 +761,27 @@
 }
 
 .shenzhen-skyscrapers {
-  margin-block-start: .75rem;
+  margin: 0 0 clamp(1.5rem, 4vw, 2.65rem);
+}
+
+.shenzhen-skyscrapers > h2 {
+  margin: 0;
+  font-size: clamp(1.18rem, 2.7vw, 1.55rem);
+  line-height: 1.4;
 }
 
 .shenzhen-tower-list {
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+@media (min-width: 1040px) {
+  .shenzhen-tower-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(1.1rem, 2vw, 1.6rem);
+  }
 }
 
 .shenzhen-tower-list > li {
@@ -792,7 +817,7 @@
 #tower-cr-tower .shenzhen-tower-thumb,
 #tower-hanking .shenzhen-tower-thumb { background-position-y: 85.62%; }
 
-.shenzhen-tower-list h5 {
+.shenzhen-tower-list h3 {
   margin: 0;
   font-size: .98rem;
 }
