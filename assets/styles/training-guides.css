@@ -1,0 +1,71 @@
+.training-guide-intro {
+  margin: 0 0 .85rem;
+  color: var(--muted);
+}
+
+.training-exercises {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.training-exercise {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  background: var(--paper);
+}
+
+.training-exercise img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--soft);
+}
+
+.training-exercise-copy {
+  padding: .8rem .9rem .95rem;
+}
+
+.training-exercise-copy h4 {
+  margin: 0 0 .5rem;
+  color: var(--accent-dark);
+  line-height: 1.4;
+}
+
+.training-exercise-copy ul {
+  display: grid;
+  gap: .36rem;
+  margin: 0;
+  padding-inline-start: 1.1rem;
+  font-size: .9rem;
+  line-height: 1.65;
+}
+
+.training-exercise-copy strong {
+  font-weight: 650;
+}
+
+@media (max-width: 44rem) {
+  .training-exercises {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 23rem) and (max-width: 44rem) {
+  .training-exercise {
+    display: grid;
+    grid-template-columns: minmax(7.5rem, 37%) minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .training-exercise img {
+    height: 100%;
+    object-fit: contain;
+  }
+}
+
