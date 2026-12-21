@@ -10,8 +10,91 @@
   const list = byId('note-list');
   const download = byId('export-notes');
   const specimens = [...document.querySelectorAll('.specimen')];
+  const rxFilter = document.querySelector('.rx-filter');
+  const rxButtons = [...rxFilter.querySelectorAll('button')];
+  const rxRows = [...document.querySelectorAll('.rx-list li')].map(row => {
+    const name = row.querySelector('.rx-name');
+    const names = name.textContent;
+    const tags = [...row.querySelectorAll('.rx-codes > span')];
+    const count = document.createElement('small');
+    count.className = 'rx-count';
+    name.append(count);
+    return { row, tags, count, names, name: name.querySelector('strong').textContent };
+  });
+  let selectedRx = '';
   let editing = null;
   let notes = [];
+
+  const viewer = byId('plant-photo');
+  if (viewer.showModal) {
+    for (const link of document.querySelectorAll('.field-photo')) {
+      link.setAttribute('aria-haspopup', 'dialog');
+      link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        const { author, source, license } = link.dataset;
+        const image = viewer.querySelector('img');
+        image.src = link.href;
+        image.alt = link.querySelector('img').alt;
+        byId('photo-title').textContent = image.alt;
+        byId('photo-source').textContent = author;
+        byId('photo-source').href = source;
+        byId('photo-license').textContent = 'CC ' + license.toUpperCase().replace('/', ' ');
+        byId('photo-license').href = 'https://creativecommons.org/licenses/' + license + '/';
+        viewer.showModal();
+      });
+    }
+    viewer.addEventListener('click', event => {
+      if (event.target !== viewer) return;
+      const rect = viewer.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right ||
+          event.clientY < rect.top || event.clientY > rect.bottom) viewer.close();
+    });
+  }
+
+  function filterPrescriptions(query) {
+    const codes = new Set();
+    let herbs = 0;
+    let products = 0;
+    for (const { row, tags, count, names } of rxRows) {
+      const nameMatches = names.includes(query);
+      let matches = 0;
+      count.hidden = !!selectedRx;
+      for (const tag of tags) {
+        const code = tag.firstChild.textContent;
+        tag.hidden = selectedRx ? selectedRx !== code :
+          !nameMatches && !tag.textContent.toLowerCase().includes(query);
+        if (tag.hidden) continue;
+        matches++;
+        codes.add(code);
+      }
+      count.textContent = matches + ' 次';
+      row.hidden = !matches;
+      if (!matches) continue;
+      if (row.closest('#rx-herbs')) herbs++;
+      else products++;
+    }
+    rxButtons.forEach((button, i) => {
+      button.setAttribute('aria-pressed', String(i ? button.textContent === selectedRx : !selectedRx));
+    });
+    byId('prescriptions').hidden = !(herbs + products) && !selectedRx;
+    byId('rx-herbs').hidden = !herbs;
+    byId('rx-products').hidden = !products;
+    byId('rx-status').textContent = (selectedRx || codes.size + ' 张药方') +
+      ' · ' + herbs + ' 味中药 · ' + products + ' 种中成药';
+    return herbs + products;
+  }
+
+  rxFilter.hidden = false;
+  rxButtons.forEach((button, i) => {
+    button.onclick = () => {
+      const top = rxFilter.getBoundingClientRect().top;
+      search.value = '';
+      selectedRx = i ? button.textContent : '';
+      filter();
+      window.scrollBy({ top: rxFilter.getBoundingClientRect().top - top, behavior: 'instant' });
+    };
+  });
 
   function readNotes() {
     const saved = JSON.parse(localStorage.getItem(storageKey) || '[]');
@@ -53,6 +136,7 @@
 
   function filter() {
     const query = search.value.trim().toLowerCase();
+    const medicines = filterPrescriptions(query);
     let cards = 0;
     let found = 0;
     for (const card of specimens) {
@@ -68,13 +152,14 @@
       if (!item.hidden) found++;
     }
     clear.hidden = !query;
-    byId('search-status').textContent = !query ? '' : cards + found
-      ? '找到 ' + cards + ' 张图鉴卡片、' + found + ' 条笔记。'
+    byId('search-status').textContent = !query ? '' : cards + medicines + found
+      ? '找到 ' + cards + ' 张图鉴卡片、' + medicines + ' 个药名、' + found + ' 条笔记。'
       : '没有找到匹配的记录。可以换个词，或在下方记一笔。';
   }
 
   function clearSearch() {
     search.value = '';
+    selectedRx = '';
     filter();
   }
 
@@ -136,10 +221,17 @@
   }
 
   search.parentElement.hidden = false;
-  search.addEventListener('input', filter);
+  search.addEventListener('input', () => {
+    const query = search.value.trim().toLowerCase();
+    selectedRx = rxButtons.slice(1).find(button => button.textContent.toLowerCase() === query)?.textContent || '';
+    filter();
+  });
   clear.onclick = () => { clearSearch(); search.focus(); };
   document.querySelector('.city-contents').addEventListener('click', event => {
     if (event.target.closest('a')) clearSearch();
+  });
+  document.querySelectorAll('.plant-actions a[href^="#rx-"]').forEach(link => {
+    link.addEventListener('click', clearSearch);
   });
   byId('notes').hidden = false;
   byId('notes-link').hidden = false;
@@ -155,6 +247,11 @@
     const button = card.querySelector('.add-note');
     button.hidden = false;
     button.onclick = () => startNote(card.querySelector('h3').textContent);
+  }
+  for (const { row, name } of rxRows) {
+    const button = row.querySelector('.add-note');
+    button.hidden = false;
+    button.onclick = () => startNote(name);
   }
   window.addEventListener('storage', event => {
     if (event.key && event.key !== storageKey) return;
