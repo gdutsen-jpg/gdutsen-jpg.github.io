@@ -87,7 +87,7 @@
   max-height: 22rem;
 }
 
-.studio-mannequin [hidden] { display: none; }
+.outfit-studio [data-model-garment][hidden] { display: none; }
 
 .studio-model-skin,
 .studio-model-top,
@@ -431,6 +431,55 @@
 
 .studio-wardrobe { scroll-margin-top: 1rem; }
 
+#saved-outfits { scroll-margin-top: 1rem; }
+
+.studio-wardrobe-picking {
+  display: grid;
+  grid-template-columns: minmax(8rem, 10rem) minmax(0, 1fr);
+  align-items: start;
+  gap: .75rem;
+}
+
+.studio-wardrobe-preview {
+  position: sticky;
+  top: .7rem;
+  z-index: 1;
+  padding: .5rem;
+  border: 1px solid var(--line);
+  border-radius: .52rem;
+  background: var(--soft);
+  background: color-mix(in srgb, var(--soft) 76%, var(--paper));
+}
+
+.studio-wardrobe-preview svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 12rem;
+}
+
+.studio-wardrobe-preview-copy h4,
+.studio-wardrobe-form-title {
+  margin: 0 0 .4rem;
+  font-size: .88rem;
+}
+
+.studio-wardrobe-preview .studio-muted { margin: 0 0 .4rem; overflow-wrap: anywhere; }
+.studio-wardrobe-preview .studio-muted:empty,
+.studio-wardrobe-preview [hidden] { display: none; }
+
+.studio-wardrobe-preview .btn {
+  min-height: 2rem;
+  padding: .2rem .45rem;
+  font-size: .78rem;
+}
+
+.studio-wardrobe-form-title {
+  margin-top: .9rem;
+  padding-top: .65rem;
+  border-top: 1px solid var(--line);
+}
+
 .studio-wardrobe-fields {
   display: grid;
   grid-template-columns: 1.2fr minmax(0, 1fr) minmax(0, 1fr);
@@ -469,11 +518,7 @@
   accent-color: var(--accent);
 }
 
-.studio-wardrobe-filter {
-  margin-top: .72rem;
-  padding-top: .6rem;
-  border-top: 1px solid var(--line);
-}
+.studio-wardrobe-filter { margin-bottom: .15rem; }
 
 #studio-wardrobe-items > article {
   display: grid;
@@ -531,7 +576,18 @@
   .studio-mannequin { min-height: 0; }
   .studio-mannequin svg { max-height: 19rem; }
   .studio-fit-fields .btn { padding-inline: .15rem; }
-  .studio-wardrobe-fields { grid-template-columns: minmax(0, 1fr); }
+  .studio-wardrobe-fields,
+  .studio-wardrobe-picking { grid-template-columns: minmax(0, 1fr); }
+
+  .studio-wardrobe-preview {
+    display: grid;
+    grid-template-columns: 5rem minmax(0, 1fr);
+    align-items: center;
+    gap: .55rem;
+  }
+
+  .studio-wardrobe-preview svg { max-height: 7rem; }
+  #studio-wardrobe-items > article { scroll-margin-top: 9rem; }
   #studio-wardrobe-items > article { grid-template-columns: 3.7rem minmax(0, 1fr); }
   #studio-wardrobe-items .studio-saved-actions { grid-column: 2; }
 }

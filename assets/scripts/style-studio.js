@@ -1,11 +1,11 @@
 (() => {
   const studio = document.getElementById('style-studio');
-  const garmentNames = { top: '上衣', pants: '裤子', shoes: '鞋子', outerwear: '外套', hat: '帽子', scarf: '围巾' };
+  const garmentNames = { top: '内搭', pants: '裤子', shoes: '鞋子', outerwear: '外套', hat: '帽子', scarf: '围巾' };
   const garmentStyles = {
     top: { tee: '短袖', 'long-sleeve': '长袖', sweater: '毛衣', shirt: '衬衫' },
-    pants: { straight: '直筒裤', shorts: '短裤' },
+    pants: { straight: '直筒裤', 'pinstripe-wide': '细条纹阔腿裤', shorts: '短裤' },
     shoes: { loafers: '休闲鞋', sneakers: '运动鞋' },
-    outerwear: { none: '不穿外套', jacket: '夹克', coat: '长外套' },
+    outerwear: { none: '不穿外套', 'knit-zip': '拉链针织外套', jacket: '夹克', coat: '长外套' },
     hat: { none: '不戴帽子', cap: '棒球帽', beanie: '针织帽' },
     scarf: { none: '不戴围巾', wrapped: '绕颈围巾' }
   };
@@ -34,6 +34,8 @@
   const saveButton = saveForm.querySelector('button[type="submit"]');
   const outfitName = document.getElementById('studio-outfit-name');
   const saved = document.getElementById('studio-saved');
+  const wardrobeStatus = document.getElementById('studio-wardrobe-status');
+  const removeOuterwear = document.getElementById('studio-remove-outerwear');
   const status = document.getElementById('studio-status');
   let activeGarment = 'top';
   let referenceBlob = null;
@@ -74,6 +76,7 @@
     for (const button of garmentButtons) {
       button.dataset.equipped = String(styles[button.dataset.garment] !== 'none');
     }
+    removeOuterwear.hidden = styles.outerwear === 'none';
     downloadGarment.disabled = styles[activeGarment] === 'none' || Boolean(pendingImport);
     studio.dispatchEvent(new Event('style-studio-garment-change'));
   }
@@ -103,6 +106,11 @@
   garmentStyle.addEventListener('change', () => {
     styles[activeGarment] = garmentStyle.value;
     renderVariants();
+  });
+  removeOuterwear.addEventListener('click', () => {
+    styles.outerwear = 'none';
+    renderStyles();
+    wardrobeStatus.textContent = '已脱下外套。';
   });
   colorInput.addEventListener('input', () => setColor(colorInput.value));
   colorInput.addEventListener('change', () => setColor(colorInput.value));
@@ -315,12 +323,27 @@
     photo.scrollIntoView({ block: 'nearest' });
   });
 
+  const referencePieces = [
+    { name: '深蓝长袖衬衫', garment: 'top', style: 'shirt', color: '#3c5985' },
+    { name: '灰米色拉链针织外套', garment: 'outerwear', style: 'knit-zip', color: '#bab09f' },
+    { name: '炭灰细条纹阔腿裤', garment: 'pants', style: 'pinstripe-wide', color: '#383b42' },
+    { name: '黑色皮鞋', garment: 'shoes', style: 'loafers', color: '#232428' },
+  ];
+
   const library = new Promise((resolve, reject) => {
-    const request = indexedDB.open('wzqls-style-studio', 2);
+    const request = indexedDB.open('wzqls-style-studio', 3);
     request.onupgradeneeded = event => {
-      if (event.oldVersion < 1) request.result.createObjectStore('outfits', { keyPath: 'id', autoIncrement: true });
-      request.result.createObjectStore('wardrobe', { keyPath: 'id', autoIncrement: true });
+      const database = request.result;
+      if (event.oldVersion < 1) database.createObjectStore('outfits', { keyPath: 'id', autoIncrement: true });
+      if (event.oldVersion < 2) database.createObjectStore('wardrobe', { keyPath: 'id', autoIncrement: true });
+      if (event.oldVersion < 3) {
+        const wardrobe = request.transaction.objectStore('wardrobe');
+        for (const piece of [...referencePieces].reverse()) {
+          wardrobe.add({ ...piece, brand: '', model: '', photo: null });
+        }
+      }
     };
+    request.onblocked = () => say('请关闭其他打开的穿搭页，电子衣橱才能完成更新。');
     request.onsuccess = () => {
       const database = request.result;
       database.onversionchange = () => database.close();

@@ -88,6 +88,7 @@
     const withPhoto = document.getElementById('studio-wardrobe-with-photo');
     const filter = document.getElementById('studio-wardrobe-filter');
     const list = document.getElementById('studio-wardrobe-items');
+    const tryOnStatus = document.getElementById('studio-wardrobe-status');
     const save = form.querySelector('button[type="submit"]');
     const cancel = document.createElement('button');
     cancel.type = 'button';
@@ -177,10 +178,9 @@
       actions.append(itemButton('试穿', item, async () => {
         try {
           await applyGarment(item);
-          studio.querySelector('button[data-garment="' + CSS.escape(item.garment) + '"]').focus();
-          say('已试穿「' + item.name + '」。');
+          tryOnStatus.textContent = '已试穿「' + item.name + '」。';
         } catch {
-          say('暂时无法试穿这件单品。');
+          tryOnStatus.textContent = '暂时无法试穿这件单品。';
         }
       }), itemButton('编辑', item, () => beginEdit(item)));
       if (item.brand || item.model) {
