@@ -28,6 +28,45 @@
     width: auto;
     height: clamp(5.25rem, 10vw, 6.25rem);
   }
+  /* Keep the original illustrations as fallbacks. The page theme already
+     interpolates these colors throughout the day. */
+  @supports (color: color-mix(in srgb, white, black)) {
+    #sports .guide-entry img { filter: url(#guide-training); }
+    #style-and-color .guide-entry img { filter: url(#guide-outfit); }
+  }
+  #guide-training {
+    --kit: color-mix(in srgb, var(--accent) 62%, #101c32);
+    --muscles: color-mix(in srgb, var(--daylight-tint) 76%, var(--accent));
+  }
+  #guide-outfit {
+    --pastel: color-mix(in srgb, var(--daylight-tint) 70%, var(--accent));
+    --denim: color-mix(in srgb, #263750 62%, var(--accent));
+    --sand: color-mix(in srgb, #ead5ae 65%, var(--daylight-tint));
+    --leather: color-mix(in srgb, #6a3e29 65%, var(--accent));
+    --ink-shoes: color-mix(in srgb, #161a23 68%, var(--accent));
+    --tee: var(--pastel);
+    --pants: var(--denim);
+    --shoes: var(--leather);
+  }
+  #guide-outfit[data-look="chinos"] {
+    --tee: var(--accent);
+    --pants: var(--sand);
+    --shoes: var(--ink-shoes);
+  }
+  #guide-outfit[data-look="tonal"] {
+    --tee: var(--daylight-tint);
+    --pants: var(--accent);
+    --shoes: var(--ink-shoes);
+  }
+  #guide-outfit[data-look="navy"] {
+    --tee: var(--denim);
+    --pants: var(--pastel);
+  }
+  #guide-outfit[data-look="linen"] {
+    --tee: var(--sand);
+    --pants: var(--accent-dark);
+    --shoes: var(--denim);
+  }
 </style>
 </head>
 <body>
@@ -51,6 +90,53 @@
 <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
 <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H5v20h14V7ZM14 2v6h5M8 13h8M8 17h5"/></symbol>
 </defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Key the navy fabric by blue minus red, and the turquoise patches by
+         green minus red. Leave the face, skin, shoes and transparency intact. -->
+    <filter id="guide-training" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feColorMatrix in="SourceGraphic" y="24%" height="49%" result="fabric"
+        values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -7 0 7 0 -.1"/>
+      <feFlood style="flood-color:var(--kit)"/>
+      <feComposite in2="fabric" operator="in"/>
+      <feComposite in2="SourceGraphic" operator="atop" result="uniform"/>
+      <feColorMatrix in="SourceGraphic" y="24%" height="49%" result="patches"
+        values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1.55 1.55 0 0 -.1"/>
+      <feFlood style="flood-color:var(--muscles)"/>
+      <feComposite in2="patches" operator="in"/>
+      <feComposite in2="uniform" operator="atop"/>
+    </filter>
+    <!-- The white tee, charcoal trousers and black shoes occupy separate
+         height bands in style-chibi.webp. Keep the dark seams and shading. -->
+    <filter id="guide-outfit" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feColorMatrix in="SourceGraphic" y="34%" height="30.4%" result="shirt"
+        values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2 0 3 0 -.04"/>
+      <feFlood style="flood-color:var(--tee)"/>
+      <feComposite in2="shirt" operator="in" result="top"/>
+      <feColorMatrix in="SourceGraphic" y="64.4%" height="26.7%" result="trousers"
+        values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2 2 3.7 0 -.2"/>
+      <feFlood style="flood-color:var(--pants)"/>
+      <feComposite in2="trousers" operator="in" result="bottom"/>
+      <feColorMatrix in="SourceGraphic" y="91.1%" height="6.5%" result="loafers"
+        values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1 0 0 .96 0"/>
+      <feFlood style="flood-color:var(--shoes)"/>
+      <feComposite in2="loafers" operator="in" result="footwear"/>
+      <feMerge>
+        <feMergeNode in="top"/>
+        <feMergeNode in="bottom"/>
+        <feMergeNode in="footwear"/>
+      </feMerge>
+      <feComposite in2="SourceGraphic" operator="atop"/>
+    </filter>
+  </defs>
+</svg>
+<script>
+  // Pick a combination once per visit so the daylight updates only shift its colors.
+  (() => {
+    const looks = ['jeans', 'chinos', 'tonal', 'navy', 'linen'];
+    document.getElementById('guide-outfit').dataset.look = looks[Math.floor(Math.random() * looks.length)];
+  })();
+</script>
 <div class="wrap">
 <header class="topbar"><a class="brand" href="#" aria-labelledby="brand-title"><span><span class="brand-title" id="brand-title">TBD</span></span></a><div class="top-actions"><button class="btn" id="backup-button" aria-label="Save & backup"><svg class="icon"><use href="#i-download"/></svg><span class="label">Save & backup</span></button></div></header>
 <div id="storage-notice" class="notice" hidden role="status"></div>
