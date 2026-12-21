@@ -41,6 +41,9 @@
   const canvas = photo.getContext('2d', { willReadFrequently: true });
   const saveForm = document.getElementById('studio-save-form');
   const saveButton = saveForm.querySelector('button[type="submit"]');
+  const tryOnSaveButton = document.getElementById('studio-save-try-on');
+  const outfitSection = document.getElementById('saved-outfits');
+  const outfitStatus = document.getElementById('studio-outfit-status');
   const outfitName = document.getElementById('studio-outfit-name');
   const saved = document.getElementById('studio-saved');
   const wardrobeStatus = document.getElementById('studio-wardrobe-status');
@@ -143,7 +146,9 @@
   }
 
   function updateSaveButton() {
-    saveButton.disabled = loadingPhoto || saving || Boolean(pendingImport);
+    const disabled = loadingPhoto || saving || Boolean(pendingImport);
+    saveButton.disabled = disabled;
+    tryOnSaveButton.disabled = disabled;
   }
 
   function setPendingImport(request) {
@@ -352,7 +357,11 @@
         }
       }
     };
-    request.onblocked = () => say('请关闭其他打开的穿搭页，电子衣橱才能完成更新。');
+    request.onblocked = () => {
+      const message = '请关闭其他打开的穿搭页，才能继续保存搭配和单品。';
+      outfitStatus.textContent = message;
+      say(message);
+    };
     request.onsuccess = () => {
       const database = request.result;
       database.onversionchange = () => database.close();
@@ -422,9 +431,9 @@
         await libraryData('outfits', 'readwrite', store => store.delete(outfit.id));
         await showSavedOutfits();
         outfitName.focus({ preventScroll: true });
-        say('已删除「' + outfit.name + '」。');
+        outfitStatus.textContent = '已删除「' + outfit.name + '」。';
       } catch {
-        say('暂时无法删除这套搭配。');
+        outfitStatus.textContent = '暂时无法删除这套搭配。';
       }
     });
     actions.append(restore, remove);
@@ -451,12 +460,17 @@
     const outfit = { name, colors: { ...colors }, styles: { ...styles }, photo: referenceBlob, sourceUrls: { ...sourceUrls } };
     saving = true;
     updateSaveButton();
+    outfitStatus.textContent = '正在保存搭配…';
+    if (event.submitter === tryOnSaveButton) {
+      outfitSection.scrollIntoView({ block: 'start' });
+      outfitSection.focus({ preventScroll: true });
+    }
     try {
       await libraryData('outfits', 'readwrite', store => store.add(outfit));
       await showSavedOutfits();
-      say('已保存「' + name + '」。');
+      outfitStatus.textContent = '已保存「' + name + '」。';
     } catch {
-      say('无法保存搭配，请检查浏览器是否允许本地存储，或尝试使用较小的照片。');
+      outfitStatus.textContent = '无法保存搭配，请检查浏览器是否允许本地存储，或尝试使用较小的照片。';
     } finally {
       saving = false;
       updateSaveButton();

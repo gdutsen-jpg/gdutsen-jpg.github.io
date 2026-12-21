@@ -13,7 +13,7 @@
   <script src="../assets/scripts/style-wardrobe.js?v=wardrobe-layers" defer></script>
   <script src="../assets/scripts/style-measurements.js?v=garment-import" defer></script>
   <script src="../assets/scripts/style-garment-import.js?v=shoe-styles" defer></script>
-  <script src="../assets/scripts/style-studio.js?v=shoe-styles" defer></script>
+  <script src="../assets/scripts/style-studio.js?v=save-try-on" defer></script>
 </head>
 <body class="city-history">
   <div class="city-shell city-with-toc">
@@ -342,7 +342,7 @@
                 <h4>当前试穿</h4>
                 <p class="studio-muted" id="studio-wardrobe-status" role="status"></p>
                 <div class="studio-actions">
-                  <a class="btn primary" href="#saved-outfits">保存为搭配</a>
+                  <button class="btn primary" id="studio-save-try-on" type="submit" form="studio-save-form">保存为搭配</button>
                   <button class="btn ghost" type="button" id="studio-remove-outerwear" hidden>脱下外套</button>
                 </div>
               </div>
@@ -380,16 +380,17 @@
             </div>
           </form>
         </section>
-        <section class="studio-card" id="saved-outfits" aria-labelledby="studio-saved-title">
+        <section class="studio-card" id="saved-outfits" aria-labelledby="studio-saved-title" tabindex="-1">
           <h3 id="studio-saved-title">已保存的搭配</h3>
           <p class="studio-muted">保存在当前浏览器里，方便下次取用。</p>
           <form id="studio-save-form">
-            <label for="studio-outfit-name">搭配名称</label>
+            <label for="studio-outfit-name">搭配名称（选填）</label>
             <div class="studio-save-row">
               <input id="studio-outfit-name" type="text" maxlength="60" placeholder="例如周末穿搭" autocomplete="off">
               <button class="btn primary" type="submit">保存搭配</button>
             </div>
           </form>
+          <p class="studio-status" id="studio-outfit-status" role="status"></p>
           <div id="studio-saved">
             <p class="studio-muted">还没有保存的搭配。</p>
           </div>
