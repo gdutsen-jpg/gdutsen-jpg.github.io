@@ -3,48 +3,201 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="四套日常穿搭与可换用的三色配色，适合通勤、散步、聚餐和短途出行。">
+  <meta name="description" content="在穿搭配色台试换上衣、裤子和鞋子的款式与颜色，从照片取色，并将单品和搭配存进电子衣橱。">
   <meta name="color-scheme" content="light">
   <title>穿搭和配色 | Life Coach</title>
   <link rel="stylesheet" href="../assets/styles/site.css?v=20261220-map-palette">
   <link rel="stylesheet" href="../assets/styles/chongqing-history.css?v=20261216-industry-context">
+  <link rel="stylesheet" href="../assets/styles/style-studio.css">
   <script src="../assets/scripts/daylight-theme.js?v=20261211-reverse-daylight" defer></script>
-  <style>
-    .outfit-colors {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: .55rem;
-      margin: .5rem 0 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    .outfit-colors li {
-      color: var(--ink);
-      font-size: .875rem;
-    }
-
-    .outfit-swatch {
-      display: block;
-      height: 2.3rem;
-      margin-bottom: .25rem;
-      border: 1px solid var(--line);
-      border-radius: .35rem;
-      background: var(--swatch);
-    }
-  </style>
+  <script src="../assets/scripts/style-wardrobe.js" defer></script>
+  <script src="../assets/scripts/style-studio.js" defer></script>
 </head>
 <body class="city-history">
-  <div class="city-shell">
+  <div class="city-shell city-with-toc">
     <header class="city-header">
       <a href="../#style-and-color" class="city-return"><span aria-hidden="true">←</span> 返回穿搭和配色</a>
       <span class="city-brand" lang="en">Life Coach</span>
     </header>
+    <nav class="city-toc" aria-label="本页目录">
+      <details open>
+        <summary>本页目录</summary>
+        <div class="city-toc-grid">
+          <div class="city-toc-group">
+            <ul>
+              <li><a href="#style-studio">穿搭配色台</a></li>
+              <li><a href="#wardrobe">电子衣橱</a></li>
+              <li><a href="#outfits">日常怎么穿</a></li>
+              <li><a href="#palettes">四组配色</a></li>
+            </ul>
+          </div>
+        </div>
+      </details>
+    </nav>
     <main>
       <div class="city-intro">
         <h1>穿搭和配色</h1>
-        <p>按场合选一套组合，再用手头相近的衣服和颜色替换。</p>
+        <p>给上衣、裤子和鞋子试换款式与颜色，也可以从照片里取色，把单品存进衣橱。</p>
       </div>
+      <section class="city-culture outfit-studio" id="style-studio" aria-labelledby="studio-title">
+        <h2 id="studio-title">穿搭配色台</h2>
+        <div class="studio-board">
+          <div class="studio-mannequin">
+            <svg viewBox="0 0 216 326" role="img" aria-label="古巨基 Q 版人台的上衣、裤子和鞋子预览">
+              <ellipse cx="108" cy="313" rx="62" ry="6" fill="#332b36" opacity=".09"></ellipse>
+              <g transform="translate(0 76) scale(1 .73) translate(0 -76)">
+                <g class="studio-model-skin">
+                  <path d="M94 58v22l-13 7 16 20h22l16-20-13-7V58z"></path>
+                  <path d="m59 133-9 43-3 17c-1 6 0 13 5 16 3 2 5-1 6-5l3-13c2 4 4 4 5 1l4-13 11-40z"></path>
+                  <path d="m157 133 9 43 3 17c1 6 0 13-5 16-3 2-5-1-6-5l-3-13c-2 4-4 4-5 1l-4-13-11-40z"></path>
+                  <path d="M78 244h28l-8 62-3 65H82l-3-59zM110 244h28l-1 68-3 59h-13l-3-65z"></path>
+                </g>
+                <g data-model-garment="pants" data-model-style="straight">
+                  <path class="studio-model-pants" d="M74 199h68c4 15 6 32 4 49l-7 123h-24l-7-113-7 113H77l-7-123c-2-17 0-34 4-49z"></path>
+                  <g class="studio-model-seams" aria-hidden="true">
+                    <path d="M108 216v42m-19-40-9 14m47-14 9 14m-59 128h23m16 0h23"></path>
+                    <path d="m93 239-5 111m35-111 5 111" opacity=".55"></path>
+                  </g>
+                </g>
+                <g data-model-garment="pants" data-model-style="shorts" hidden>
+                  <path class="studio-model-pants" d="M73 199h70c4 16 6 32 6 50l-2 32-34 1-5-34-5 34-34-1-2-32c0-18 2-34 6-50z"></path>
+                  <g class="studio-model-seams" aria-hidden="true">
+                    <path d="M108 211v37m-19-33-11 13m49-13 11 13m-68 47 32 1m12 0 32-1"></path>
+                  </g>
+                </g>
+                <g data-model-garment="shoes" data-model-style="loafers">
+                  <g class="studio-model-shoes">
+                    <path d="M77 368h24l3 22c0 5-3 8-8 8H60c-5 0-8-3-7-7 1-5 7-8 14-11z"></path>
+                    <path d="M115 368h24l10 12c7 3 13 6 14 11 1 4-2 7-7 7h-36c-5 0-8-3-8-8z"></path>
+                  </g>
+                  <g class="studio-model-seams" aria-hidden="true">
+                    <path d="M54 392h49m10 0h49m-89-15 15 3m55-3-15 3"></path>
+                  </g>
+                </g>
+                <g data-model-garment="shoes" data-model-style="sneakers" hidden>
+                  <g class="studio-model-shoes">
+                    <path d="M79 363h19l5 8 3 21c0 5-3 8-8 8H56c-5 0-8-3-8-7v-4c0-8 9-10 17-12l10-6z"></path>
+                    <path d="M118 363h19l4 8 10 6c8 2 17 4 17 12v4c0 4-3 7-8 7h-42c-5 0-8-3-8-8l3-21z"></path>
+                  </g>
+                  <g class="studio-model-seams" aria-hidden="true">
+                    <path d="M49 391h56m7 0h55M63 379q5 2 7 9m83-9q-5 2-7 9M77 373l12 2m-15 2 12 2m-15 2 12 2m56-10-12 2m15 2-12 2m15 2-12 2"></path>
+                  </g>
+                </g>
+                <g data-model-garment="top" data-model-style="tee">
+                  <path class="studio-model-top" d="m85 81-19 7c-7 3-12 9-14 16l-10 35 28 8 5-11-3 68q35 8 72 0l-3-68 5 11 28-8-10-35c-2-7-7-13-14-16l-19-7c-5 11-13 16-23 16s-18-5-23-16z"></path>
+                  <g class="studio-model-seams" aria-hidden="true">
+                    <path d="M85 86c6 11 13 17 23 17s17-6 23-17M75 109l-2 27m68-27 2 27M45 133l25 7m101-7-25 7m-72 58q34 7 68 0"></path>
+                  </g>
+                </g>
+                <g data-model-garment="top" data-model-style="long-sleeve" hidden>
+                  <path class="studio-model-top" d="m85 81-19 7c-8 3-13 10-16 20l-15 76 30 7 10-47-3 61q35 7 72 0l-3-61 10 47 30-7-15-76c-3-10-8-17-16-20l-19-7c-5 10-13 15-23 15s-18-5-23-15z"></path>
+                  <g class="studio-model-seams" aria-hidden="true">
+                    <path d="M85 86c6 10 13 15 23 15s17-5 23-15M74 113l1 31m67-31-1 31M37 177l29 7m113-7-29 7m-76 15q34 7 68 0"></path>
+                  </g>
+                </g>
+                <g data-model-garment="top" data-model-style="sweater" hidden>
+                  <path class="studio-model-top" d="M88 79c-8 4-21 7-30 13-9 6-13 15-15 25l-12 66 5 11 29 3 7-14 2-33-4 50 5 13q33 8 66 0l5-13-4-50 2 33 7 14 29-3 5-11-12-66c-2-10-6-19-15-25-9-6-22-9-30-13-5 5-11 7-20 7s-15-2-20-7z"></path>
+                  <g class="studio-model-seams" aria-hidden="true">
+                    <path d="M88 79c3 10 10 16 20 16s17-6 20-16m-35 3 5 10m9-6v9m15-13-5 10M57 105l17 45m85-45-17 45M32 182l40 2m112-2-40 2m-74 16q38 7 76 0"></path>
+                    <path d="m43 183-2 10m10-10-2 11m10-11-2 12m116-12 2 10m-10-10 2 11m-10-11 2 12m-76 7 2 12m9-11 1 12m10-12v13m10-13v13m10-13-1 12m12-13-2 12"></path>
+                  </g>
+                </g>
+              </g>
+              <image href="../assets/images/style/leo-ku-chibi.webp" x="63" y="0" width="90" height="85" preserveAspectRatio="xMidYMid meet"></image>
+            </svg>
+          </div>
+          <div class="studio-controls">
+            <h3>选择换色部位</h3>
+            <div class="studio-garments" role="group" aria-label="衣服部位">
+              <button type="button" data-garment="top" aria-pressed="true"><span aria-hidden="true"></span>上衣</button>
+              <button type="button" data-garment="pants" aria-pressed="false"><span aria-hidden="true"></span>裤子</button>
+              <button type="button" data-garment="shoes" aria-pressed="false"><span aria-hidden="true"></span>鞋子</button>
+            </div>
+            <label class="studio-style-field" for="studio-garment-style">款式
+              <select id="studio-garment-style">
+                <option value="tee">短袖 T 恤</option>
+                <option value="long-sleeve">长袖 T 恤</option>
+                <option value="sweater">圆领毛衣</option>
+              </select>
+            </label>
+            <div class="studio-color-row">
+              <label class="studio-color-picker" for="studio-color"><input type="color" id="studio-color" value="#f0e7d6">自定义颜色</label>
+              <output id="studio-hex" for="studio-color">#F0E7D6</output>
+            </div>
+            <fieldset class="studio-rgb">
+              <legend>RGB 数值</legend>
+              <label>R <input id="studio-red" type="number" min="0" max="255" step="1" inputmode="numeric" value="240" aria-label="红色 R"></label>
+              <label>G <input id="studio-green" type="number" min="0" max="255" step="1" inputmode="numeric" value="231" aria-label="绿色 G"></label>
+              <label>B <input id="studio-blue" type="number" min="0" max="255" step="1" inputmode="numeric" value="214" aria-label="蓝色 B"></label>
+            </fieldset>
+            <div class="studio-presets" role="group" aria-label="常用颜色">
+              <button type="button" data-studio-color="#f0e7d6" style="--swatch: #f0e7d6">米白</button>
+              <button type="button" data-studio-color="#273650" style="--swatch: #273650">海军蓝</button>
+              <button type="button" data-studio-color="#76503b" style="--swatch: #76503b">棕色</button>
+              <button type="button" data-studio-color="#45474f" style="--swatch: #45474f">炭灰</button>
+              <button type="button" data-studio-color="#792d45" style="--swatch: #792d45">酒红</button>
+              <button type="button" data-studio-color="#666e48" style="--swatch: #666e48">橄榄绿</button>
+            </div>
+          </div>
+          <section class="studio-reference" aria-labelledby="studio-reference-title">
+            <h3 id="studio-reference-title">实物参考</h3>
+            <div class="studio-photo-stage">
+              <canvas id="studio-photo" width="480" height="480" data-loaded="false" role="img" aria-label="取色用的衣物参考照片" aria-describedby="studio-photo-hint">请使用支持 Canvas 的浏览器查看和取色。</canvas>
+            </div>
+            <p class="studio-muted" id="studio-photo-hint">AI 生成的示例图。点照片可直接取色。</p>
+            <div class="studio-actions">
+              <input class="studio-upload" type="file" id="studio-photo-upload" accept="image/png,image/jpeg,image/webp">
+              <label class="btn" for="studio-photo-upload">上传照片</label>
+              <button class="btn" id="studio-eyedropper" type="button">吸管取色</button>
+              <button class="btn ghost" id="studio-photo-reset" type="button">恢复示例</button>
+            </div>
+          </section>
+        </div>
+        <section class="studio-card studio-wardrobe" id="wardrobe" aria-labelledby="studio-wardrobe-title">
+          <h3 id="studio-wardrobe-title">电子衣橱</h3>
+          <p class="studio-muted">把当前选中的部位、款式和颜色存成单品。可以填写品牌和型号，再搜索商品资料核对。</p>
+          <form id="studio-wardrobe-form">
+            <div class="studio-wardrobe-fields">
+              <label>单品名称 <input id="studio-wardrobe-name" type="text" maxlength="60" placeholder="例如米白短袖" autocomplete="off"></label>
+              <label>品牌 <input id="studio-wardrobe-brand" type="text" maxlength="60" autocomplete="off"></label>
+              <label>型号 <input id="studio-wardrobe-model" type="text" maxlength="60" autocomplete="off"></label>
+            </div>
+            <div class="studio-wardrobe-toolbar">
+              <label class="studio-wardrobe-photo"><input id="studio-wardrobe-with-photo" type="checkbox" disabled>同时保存已上传的参考照片</label>
+              <div class="studio-actions">
+                <button class="btn" id="studio-product-search" type="button">搜商品资料</button>
+                <button class="btn primary" type="submit">存入衣橱</button>
+              </div>
+            </div>
+          </form>
+          <label class="studio-wardrobe-filter" for="studio-wardrobe-filter">筛选单品
+            <select id="studio-wardrobe-filter">
+              <option value="all">全部</option>
+              <option value="top">上衣</option>
+              <option value="pants">裤子</option>
+              <option value="shoes">鞋子</option>
+            </select>
+          </label>
+          <div id="studio-wardrobe-items">
+            <p class="studio-muted">衣橱里还没有保存的单品。</p>
+          </div>
+        </section>
+        <section class="studio-card" aria-labelledby="studio-saved-title">
+          <h3 id="studio-saved-title">已保存的搭配</h3>
+          <p class="studio-muted">保存在当前浏览器里，方便下次取用。</p>
+          <form id="studio-save-form">
+            <label for="studio-outfit-name">搭配名称</label>
+            <div class="studio-save-row">
+              <input id="studio-outfit-name" type="text" maxlength="60" placeholder="例如周末穿搭" autocomplete="off">
+              <button class="btn primary" type="submit">保存搭配</button>
+            </div>
+          </form>
+          <div id="studio-saved">
+            <p class="studio-muted">还没有保存的搭配。</p>
+          </div>
+        </section>
+        <p id="studio-status" class="studio-status" role="status"></p>
+      </section>
       <section class="city-culture" id="outfits" aria-labelledby="outfits-title">
         <h2 id="outfits-title">日常怎么穿</h2>
         <div class="city-culture-grid">
