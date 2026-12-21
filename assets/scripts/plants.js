@@ -10,6 +10,9 @@
   const list = byId('note-list');
   const download = byId('export-notes');
   const specimens = [...document.querySelectorAll('.specimen')];
+  const atlasPart = byId('atlas-part');
+  const atlasSource = byId('atlas-source');
+  const atlasClear = byId('atlas-clear');
   const rxFilter = document.querySelector('.rx-filter');
   const rxButtons = [...rxFilter.querySelectorAll('button')];
   const rxRows = [...document.querySelectorAll('.rx-list li')].map(row => {
@@ -25,6 +28,66 @@
   let editing = null;
   let notes = [];
 
+  // Use the index as the single source for prescription numbers and alternate names.
+  for (const button of rxButtons.slice(1)) {
+    atlasSource.add(new Option(button.textContent, button.textContent));
+  }
+  const records = new Map();
+  for (const { row, tags, names } of rxRows) {
+    const reference = row.querySelector('.rx-actions a');
+    if (!reference) continue;
+    const card = byId(reference.hash.slice(1));
+    if (!card) continue;
+    const codes = tags.map(tag => tag.firstChild.textContent);
+    records.set(card, { codes, aliases: [names, ...tags.map(tag => tag.textContent)].join(' ') });
+    const label = document.createElement('div');
+    label.className = 'rx-codes atlas-codes';
+    label.setAttribute('role', 'group');
+    label.setAttribute('aria-label', '收录药方');
+    for (const code of codes) {
+      const badge = document.createElement('span');
+      badge.textContent = code;
+      label.append(badge);
+    }
+    card.querySelector('.plant-actions').before(label);
+  }
+
+  function resetAtlas() {
+    atlasPart.value = '';
+    atlasSource.value = '';
+  }
+
+  function filterSpecimens(query) {
+    const part = atlasPart.value;
+    const source = atlasSource.value;
+    let herbs = 0;
+    let cards = 0;
+    for (const card of specimens) {
+      const record = records.get(card);
+      const text = [card.textContent, card.dataset.alias, record?.aliases].join(' ');
+      const include = !source || (source === 'recorded' ? !!record : record?.codes.includes(source));
+      const inAtlas = !!card.dataset.part;
+      card.hidden = !text.toLowerCase().includes(query) ||
+        (inAtlas && (!include || (part && card.dataset.part !== part)));
+      if (card.hidden) continue;
+      cards++;
+      if (inAtlas) herbs++;
+    }
+    atlasClear.hidden = !part && !source;
+    byId('atlas-count').textContent = herbs ? herbs + ' 个条目' : '当前筛选下没有条目';
+    byId('flowers').hidden = cards === herbs;
+    byId('herbs').hidden = !herbs && atlasClear.hidden;
+    return cards;
+  }
+
+  document.querySelector('.atlas-filters').hidden = false;
+  atlasPart.onchange = atlasSource.onchange = () => filter();
+  atlasClear.onclick = () => {
+    resetAtlas();
+    filter();
+    atlasPart.focus({ preventScroll: true });
+  };
+
   const viewer = byId('plant-photo');
   if (viewer.showModal) {
     for (const link of document.querySelectorAll('.field-photo')) {
@@ -39,8 +102,11 @@
         byId('photo-title').textContent = image.alt;
         byId('photo-source').textContent = author;
         byId('photo-source').href = source;
-        byId('photo-license').textContent = 'CC ' + license.toUpperCase().replace('/', ' ');
-        byId('photo-license').href = 'https://creativecommons.org/licenses/' + license + '/';
+        const publicDomain = license === 'zero/1.0';
+        byId('photo-license').textContent = publicDomain ? 'CC0 1.0' :
+          'CC ' + license.toUpperCase().replace('/', ' ');
+        byId('photo-license').href = 'https://creativecommons.org/' +
+          (publicDomain ? 'publicdomain/' : 'licenses/') + license + '/';
         viewer.showModal();
       });
     }
@@ -137,16 +203,8 @@
   function filter() {
     const query = search.value.trim().toLowerCase();
     const medicines = filterPrescriptions(query);
-    let cards = 0;
+    const cards = filterSpecimens(query);
     let found = 0;
-    for (const card of specimens) {
-      const text = card.textContent + ' ' + (card.dataset.alias || '');
-      card.hidden = !text.toLowerCase().includes(query);
-      if (!card.hidden) cards++;
-    }
-    for (const group of [byId('flowers'), byId('herbs')]) {
-      group.hidden = !group.querySelector('.specimen:not([hidden])');
-    }
     for (const item of list.children) {
       item.hidden = !item.textContent.toLowerCase().includes(query);
       if (!item.hidden) found++;
@@ -160,6 +218,7 @@
   function clearSearch() {
     search.value = '';
     selectedRx = '';
+    resetAtlas();
     filter();
   }
 
@@ -223,6 +282,7 @@
   search.parentElement.hidden = false;
   search.addEventListener('input', () => {
     const query = search.value.trim().toLowerCase();
+    resetAtlas();
     selectedRx = rxButtons.slice(1).find(button => button.textContent.toLowerCase() === query)?.textContent || '';
     filter();
   });
@@ -230,8 +290,10 @@
   document.querySelector('.city-contents').addEventListener('click', event => {
     if (event.target.closest('a')) clearSearch();
   });
-  document.querySelectorAll('.plant-actions a[href^="#rx-"]').forEach(link => {
-    link.addEventListener('click', clearSearch);
+  document.querySelectorAll('.herb-record, #rx-herbs .rx-actions a').forEach(link => {
+    link.addEventListener('click', () => {
+      if (byId(link.hash.slice(1))?.closest('[hidden]')) clearSearch();
+    });
   });
   byId('notes').hidden = false;
   byId('notes-link').hidden = false;

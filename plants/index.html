@@ -9,9 +9,9 @@
   <link rel="icon" href="/favicon.ico?v=1" sizes="16x16 32x32 48x48" type="image/x-icon">
   <link rel="stylesheet" href="../assets/styles/site.css?v=20261220-map-palette">
   <link rel="stylesheet" href="../assets/styles/chongqing-history.css?v=guangdong-tower-highlight">
-  <link rel="stylesheet" href="../assets/styles/plants.css?v=plant-pairs-1">
+  <link rel="stylesheet" href="../assets/styles/plants.css?v=herb-atlas-2">
   <script src="../assets/scripts/daylight-theme.js?v=daylight-compass" defer></script>
-  <script src="../assets/scripts/plants.js?v=plant-pairs-1" defer></script>
+  <script src="../assets/scripts/plants.js?v=herb-atlas-2" defer></script>
 </head>
 <body class="city-history">
   <div class="city-shell city-shell-with-contents">
@@ -50,7 +50,7 @@
             <div class="plant-pair">
               <figure>
                 <div class="botanical" aria-hidden="true"></div>
-                <figcaption>Q 版</figcaption>
+                <figcaption>插画</figcaption>
               </figure>
               <a class="field-photo" href="../assets/art/plants/snake-plant.webp" aria-label="放大实拍，金边虎尾兰的直立叶片与金黄色叶缘"
                  data-author="Roman A. Lagazyuk" data-license="by/4.0" data-source="https://www.inaturalist.org/observations/265912972">
@@ -71,7 +71,7 @@
             <div class="plant-pair">
               <figure>
                 <div class="botanical" aria-hidden="true"></div>
-                <figcaption>Q 版</figcaption>
+                <figcaption>插画</figcaption>
               </figure>
               <a class="field-photo" href="../assets/art/plants/bougainvillea.webp" aria-label="放大实拍，簕杜鹃枝头的玫红色苞片和小花"
                  data-author="Simon Scotland" data-license="by/4.0" data-source="https://www.inaturalist.org/observations/197765025">
@@ -92,7 +92,7 @@
             <div class="plant-pair">
               <figure>
                 <div class="botanical" aria-hidden="true"></div>
-                <figcaption>Q 版</figcaption>
+                <figcaption>插画</figcaption>
               </figure>
               <a class="field-photo" href="../assets/art/plants/yellow-trumpet.webp" aria-label="放大实拍，黄花风铃木的金黄色花簇"
                  data-author="Francisco Farriols Sarabia" data-license="by/4.0" data-source="https://www.inaturalist.org/observations/555844">
@@ -113,7 +113,7 @@
             <div class="plant-pair">
               <figure>
                 <div class="botanical" aria-hidden="true"></div>
-                <figcaption>Q 版</figcaption>
+                <figcaption>插画</figcaption>
               </figure>
               <a class="field-photo" href="../assets/art/plants/pink-trumpet.webp" aria-label="放大实拍，粉花风铃木枝头的漏斗状粉色花"
                  data-author="Juan Carlos Caicedo Hernández" data-license="by/4.0" data-source="https://www.inaturalist.org/observations/162891521">
@@ -132,38 +132,809 @@
       </section>
       <section class="city-culture" id="herbs" aria-labelledby="herbs-title">
         <h2 id="herbs-title">中药图鉴</h2>
-        <p class="plant-intro">先认原植物，再看取用哪个部位。传统中药用「性」描述寒、热、温、凉等药性，用「味」区分酸、苦、甘、辛、咸等类别。<a class="city-source" href="https://zybbg.hbucm.edu.cn/info/1023/1105.htm">四气五味</a></p>
+        <p class="plant-intro">按药用部位或药方编号查找，点开实拍可看原图和出处。原植物与动物照片用来认识来源，药材的取用部位和炮制方式见各条目。<a class="city-source" href="https://zybbg.hbucm.edu.cn/info/1023/1105.htm">四气五味</a></p>
         <p class="plant-caution">插画和实拍仅供学习，请勿据此采食或自行用药。用药问题请咨询中医师或中药师。<a class="city-source" href="https://wjw.hubei.gov.cn/bmdt/jkhb/spyy/201910/t20191030_153193.shtml">误采风险</a></p>
+        <div class="atlas-filters" hidden>
+          <label>药用部位
+            <select id="atlas-part">
+              <option value="">全部部位</option>
+              <option value="root">根、根茎与根皮</option>
+              <option value="leaf">茎、叶与花</option>
+              <option value="fruit">果实、果皮与种子</option>
+              <option value="animal">动物药</option>
+            </select>
+          </label>
+          <label>药方
+            <select id="atlas-source">
+              <option value="">全部条目</option>
+              <option value="recorded">药方收录</option>
+            </select>
+          </label>
+          <span id="atlas-count" role="status"></span>
+          <button type="button" id="atlas-clear" hidden>重置</button>
+        </div>
         <div class="specimens">
-          <article class="specimen" id="mandarin" data-alias="橘子 柑橘">
-            <h3>陈皮与青皮</h3>
-            <p class="plant-part">橘 · 果皮与幼果</p>
+          <article class="specimen" id="jiegeng" data-part="root" data-alias="包袱花">
+            <h3>桔梗</h3>
+            <p class="plant-part">桔梗 · 根</p>
             <div class="plant-pair">
               <figure>
-                <div class="botanical" aria-hidden="true" style="background-position: 0% 0%"></div>
-                <figcaption>Q 版</figcaption>
+                <div class="botanical plate-roots" aria-hidden="true" style="background-position: 0% 0%"></div>
+                <figcaption>插画</figcaption>
+              </figure>
+              <a class="field-photo" href="../assets/art/plants/atlas/jiegeng.webp" aria-label="放大实拍，桔梗的蓝紫色钟形花"
+                 data-author="Николай Соболев" data-license="by/4.0" data-source="https://www.inaturalist.org/observations/72160685">
+                <img src="../assets/art/plants/atlas/jiegeng.webp" alt="桔梗的蓝紫色钟形花" loading="lazy">
+                <span>原植物实拍 <span aria-hidden="true">⤢</span></span>
+              </a>
+            </div>
+            <p>桔梗开蓝紫色的钟形花，药用的是地下的根。根上粗下细，有的会分叉。横切后，可以看见较浅的外圈和淡黄的中心。</p>
+            <p class="plant-fact"><strong>性味</strong>　味苦、辛，性平。</p>
+            <div class="plant-actions">
+              <a class="herb-record city-source" href="#rx-jiegeng">药方记录</a>
+              <a class="city-source" href="https://zybb.njucm.edu.cn/yaocai_info.asp?unid=37" aria-label="桔梗资料 · 标本馆">标本馆</a>
+              <button type="button" class="add-note" aria-label="记一笔，桔梗" hidden>记一笔</button>
+            </div>
+          </article>
+          <article class="specimen" id="mint" data-part="leaf">
+            <h3>薄荷</h3>
+            <p class="plant-part">薄荷 · 地上部分</p>
+            <div class="plant-pair">
+              <figure>
+                <div class="botanical" aria-hidden="true" style="background-position: 100% 0%"></div>
+                <figcaption>插画</figcaption>
+              </figure>
+              <a class="field-photo" href="../assets/art/plants/mint.webp" aria-label="放大实拍，薄荷的对生叶片和淡紫色花簇"
+                 data-author="Alex Abair" data-license="by/4.0" data-source="https://www.inaturalist.org/photos/566086169">
+                <img src="../assets/art/plants/mint.webp" alt="薄荷的对生叶片和淡紫色花簇" loading="lazy">
+                <span>原植物实拍 <span aria-hidden="true">⤢</span></span>
+              </a>
+            </div>
+            <p>看茎和叶的位置。茎有四条棱，每一节上两片叶子相对而生。药材取干燥的地上部分，茎和叶都在其中。</p>
+            <p class="plant-fact"><strong>性味</strong>　味辛，性凉。</p>
+            <div class="plant-actions">
+              <a class="herb-record city-source" href="#rx-mint">药方记录</a>
+              <a class="city-source" href="https://zybb.njucm.edu.cn/yaocai_info.asp?unid=3" aria-label="薄荷资料 · 标本馆">标本馆</a>
+              <button type="button" class="add-note" aria-label="记一笔，薄荷" hidden>记一笔</button>
+            </div>
+          </article>
+          <article class="specimen" id="fangfeng" data-part="root">
+            <h3>防风</h3>
+            <p class="plant-part">防风 · 根</p>
+            <div class="plant-pair">
+              <figure>
+                <div class="botanical plate-roots" aria-hidden="true" style="background-position: 50% 0%"></div>
+                <figcaption>插画</figcaption>
+              </figure>
+              <a class="field-photo" href="../assets/art/plants/atlas/fangfeng.webp" aria-label="放大实拍，防风的白色复伞形花序"
+                 data-author="Святослав Власенко" data-license="by/4.0" data-source="https://www.inaturalist.org/observations/299108058">
+                <img src="../assets/art/plants/atlas/fangfeng.webp" alt="防风的白色复伞形花序" loading="lazy">
+                <span>原植物实拍 <span aria-hidden="true">⤢</span></span>
+              </a>
+            </div>
+            <p>防风的根从上到下逐渐变细。靠近茎的一端挤着一圈圈横纹，有时还留着纤维状的叶鞘，往下则更容易看到纵向皱纹。</p>
+            <p class="plant-fact"><strong>性味</strong>　味辛、甘，性微温。</p>
+            <div class="plant-actions">
+              <a class="herb-record city-source" href="#rx-fangfeng">药方记录</a>
+              <a class="city-source" href="https://zybb.njucm.edu.cn/yaocai_info.asp?unid=28" aria-label="防风资料 · 标本馆">标本馆</a>
+              <button type="button" class="add-note" aria-label="记一笔，防风" hidden>记一笔</button>
+            </div>
+          </article>
+          <article class="specimen" id="yiyiren" data-part="fruit">
+            <h3>薏苡仁</h3>
+            <p class="plant-part">薏苡 · 成熟种仁</p>
+            <div class="plant-pair">
+              <figure>
+                <div class="botanical plate-fruits" aria-hidden="true" style="background-position: 100% 0%"></div>
+                <figcaption>插画</figcaption>
+              </figure>
+              <a class="field-photo sheet-photo" href="../assets/art/plants/atlas/yiyiren.webp" aria-label="放大实拍，薏苡的叶片和果序（植物标本）"
+                 data-author="Herbier Louis-Marie" data-license="zero/1.0" data-source="https://www.gbif.org/occurrence/6391647246">
+                <img src="../assets/art/plants/atlas/yiyiren.webp" alt="薏苡的叶片和果序（植物标本）" loading="lazy">
+                <span>标本实拍 <span aria-hidden="true">⤢</span></span>
+              </a>
+            </div>
+            <p>薏苡的果实外面裹着一层硬壳。去掉外壳和种皮，里面乳白色的部分就是薏苡仁。翻到另一侧，能看到一道宽而深的纵沟。</p>
+            <p class="plant-fact"><strong>性味</strong>　味甘、淡，性凉。</p>
+            <div class="plant-actions">
+              <a class="herb-record city-source" href="#rx-yiyiren">药方记录</a>
+              <a class="city-source" href="https://zybb.njucm.edu.cn/yaocai_info.asp?unid=187" aria-label="薏苡仁资料 · 标本馆">标本馆</a>
+              <button type="button" class="add-note" aria-label="记一笔，薏苡仁" hidden>记一笔</button>
+            </div>
+          </article>
+          <article class="specimen" id="baiqian" data-part="root">
+            <h3>白前</h3>
+            <p class="plant-part">柳叶白前、芫花叶白前 · 根茎和根</p>
+            <div class="plant-pair">
+              <figure>
+                <div class="botanical plate-roots" aria-hidden="true" style="background-position: 100% 0%"></div>
+                <figcaption>插画</figcaption>
+              </figure>
+              <a class="field-photo sheet-photo" href="../assets/art/plants/atlas/baiqian.webp" aria-label="放大实拍，柳叶白前的腊叶标本和狭长的对生叶"
+                 data-author="US National Herbarium, Smithsonian Institution" data-license="zero/1.0" data-source="https://www.gbif.org/occurrence/2235800850">
+                <img src="../assets/art/plants/atlas/baiqian.webp" alt="柳叶白前的腊叶标本和狭长的对生叶" loading="lazy">
+                <span>标本实拍 <span aria-hidden="true">⤢</span></span>
+              </a>
+            </div>
+            <p>柳叶白前的根茎细长，折断后中间是空的，因而有「鹅管白前」的叫法。沿着根茎看，每个节上都能长出一小束细根。</p>
+            <p class="plant-fact"><strong>性味</strong>　味辛、苦，性微温。</p>
+            <div class="plant-actions">
+              <a class="herb-record city-source" href="#rx-baiqian">药方记录</a>
+              <a class="city-source" href="https://zybb.njucm.edu.cn/yaocai_info.asp?unid=84" aria-label="白前资料 · 标本馆">标本馆</a>
+              <button type="button" class="add-note" aria-label="记一笔，白前" hidden>记一笔</button>
+            </div>
+          </article>
+          <article class="specimen" id="mandarin" data-part="fruit" data-alias="柑橘 橘子">
+            <h3>陈皮</h3>
+            <p class="plant-part">橘及其栽培变种 · 成熟果皮</p>
+            <div class="plant-pair">
+              <figure>
+                <div class="botanical plate-dishes" aria-hidden="true" style="background-position: 100% 0%"></div>
+                <figcaption>插画</figcaption>
               </figure>
               <a class="field-photo" href="../assets/art/plants/mandarin.webp" aria-label="放大实拍，枝头尚未成熟的橘果"
                  data-author="Charmaine Thomas" data-license="by/4.0" data-source="https://www.gbif.org/occurrence/2423546081">
                 <img src="../assets/art/plants/mandarin.webp" alt="枝头尚未成熟的橘果" loading="lazy">
-                <span>实拍 <span aria-hidden="true">⤢</span></span>
+                <span>原植物实拍 <span aria-hidden="true">⤢</span></span>
               </a>
             </div>
-            <p>两味药材都来自橘及其栽培变种。果实成熟后取皮干燥，得到陈皮。青皮则取幼果或未成熟果实的果皮干燥而成。</p>
-            <p class="plant-fact"><strong>性味</strong>　两者都味苦、辛，性温。</p>
+            <p>陈皮取橘的成熟果皮。外侧有细小的油点，内侧能看到浅色的筋络。对照青皮，后者取幼果或未成熟果实的果皮，采收更早。</p>
+            <p class="plant-fact"><strong>性味</strong>　味苦、辛，性温。</p>
             <div class="plant-actions">
-              <a class="city-source" href="#rx-chenpi">陈皮记录</a>
-              <a class="city-source" href="https://www.anan.gov.cn/anan/mrkpnew/202406/62109012ccf6444493f6cbc74a17449a.shtml" aria-label="陈皮与青皮资料 · 安安网">安安网</a>
-              <button type="button" class="add-note" aria-label="记一笔，陈皮与青皮" hidden>记一笔</button>
+              <a class="herb-record city-source" href="#rx-chenpi">药方记录</a>
+              <a class="city-source" href="https://zybb.njucm.edu.cn/yaocai_info.asp?unid=167" aria-label="陈皮资料 · 标本馆">标本馆</a>
+              <a class="city-source" href="https://www.anan.gov.cn/anan/mrkpnew/202406/62109012ccf6444493f6cbc74a17449a.shtml">青皮</a>
+              <button type="button" class="add-note" aria-label="记一笔，陈皮" hidden>记一笔</button>
             </div>
           </article>
-          <article class="specimen" id="honeysuckle">
+          <article class="specimen" id="jiangcan" data-part="animal">
+            <h3>僵蚕</h3>
+            <p class="plant-part">家蚕 · 幼虫的干燥体</p>
+            <div class="plant-pair">
+              <figure>
+                <div class="botanical plate-stems" aria-hidden="true" style="background-position: 100% 98.5%"></div>
+                <figcaption>插画</figcaption>
+              </figure>
+              <a class="field-photo" href="../assets/art/plants/atlas/jiangcan.webp" aria-label="放大实拍，桑叶上的家蚕幼虫，展示僵蚕的来源动物"
+                 data-author="Andrew J. Crawford" data-license="zero/1.0" data-source="https://www.inaturalist.org/observations/37212913">
+                <img src="../assets/art/plants/atlas/jiangcan.webp" alt="桑叶上的家蚕幼虫，展示僵蚕的来源动物" loading="lazy">
+                <span>家蚕实拍 <span aria-hidden="true">⤢</span></span>
+              </a>
+            </div>
+            <p>僵蚕来源于感染白僵菌后死亡、干燥的家蚕幼虫。药材多呈弯曲的圆柱状，表面常覆白色粉霜。配图展示的是活体家蚕。</p>
+            <p class="plant-fact"><strong>性味</strong>　味咸、辛，性平。</p>
+            <div class="plant-actions">
+              <a class="herb-record city-source" href="#rx-jiangcan">药方记录</a>
+              <a class="city-source" href="https://zybb.njucm.edu.cn/yaocai_info.asp?unid=252" aria-label="僵蚕资料 · 标本馆">标本馆</a>
+              <button type="button" class="add-note" aria-label="记一笔，僵蚕" hidden>记一笔</button>
+            </div>
+          </article>
+          <article class="specimen" id="mujingzi" data-part="fruit">
+            <h3>牡荆子</h3>
+            <p class="plant-part">牡荆 · 果实</p>
+            <div class="plant-pair">
+              <figure>
+                <div class="botanical plate-fruits" aria-hidden="true" style="background-position: 0% 0%"></div>
+                <figcaption>插画</figcaption>
+              </figure>
+              <a class="field-photo" href="../assets/art/plants/atlas/mujingzi.webp" aria-label="放大实拍，牡荆的掌状复叶"
+                 data-author="CYL" data-license="by/4.0" data-source="https://www.inaturalist.org/observations/228844535">
+                <img src="../assets/art/plants/atlas/mujingzi.webp" alt="牡荆的掌状复叶" loading="lazy">
+                <span>原植物实拍 <span aria-hidden="true">⤢</span></span>
+              </a>
+            </div>
+            <p>牡荆的叶子像张开的手掌，常由五枚小叶组成，居中的一枚最大。花序长在枝顶，花后结出一粒粒小果实，入药取果实。</p>
+            <p class="plant-fact"><strong>性味</strong>　味苦、辛，性温。</p>
+            <div class="plant-actions">
+              <a class="herb-record city-source" href="#rx-mujingzi">药方记录</a>
+              <a class="city-source" href="https://sioc.cas.cn/kxcb/kxtp/tryw/201508/t20150831_4418184.html" aria-label="牡荆子资料 · 中科院上海有机所">中科院上海有机所</a>
+              <button type="button" class="add-note" aria-label="记一笔，牡荆子" hidden>记一笔</button>
+            </div>
+          </article>
+          <article class="specimen" id="ziwan" data-part="root">
+            <h3>紫菀</h3>
+            <p class="plant-part">紫菀 · 根和根茎</p>
+            <div class="plant-pair">
+              <figure>
+                <div class="botanical plate-roots middle" aria-hidden="true" style="background-position: 0% 49.4%"></div>
+                <figcaption>插画</figcaption>
+              </figure>
+              <a class="field-photo" href="../assets/art/plants/atlas/ziwan.webp" aria-label="放大实拍，紫菀茎顶成簇的浅紫色头状花序"
+                 data-author="Nina Filippova" data-license="by/4.0" data-source="https://www.inaturalist.org/observations/93999625">
+                <img src="../assets/art/plants/atlas/ziwan.webp" alt="紫菀茎顶成簇的浅紫色头状花序" loading="lazy">
+                <span>原植物实拍 <span aria-hidden="true">⤢</span></span>
+              </a>
+            </div>
+            <p>紫菀开浅紫色的小花。挖出地下部分，短而粗的根茎下连着许多细根。晒干后细根常呈紫红色，有时会编成辫状。</p>
+            <p class="plant-fact"><strong>性味</strong>　味辛、苦，性温。</p>
+            <div class="plant-actions">
+              <a class="herb-record city-source" href="#rx-ziwan">药方记录</a>
+              <a class="city-source" href="https://zybb.njucm.edu.cn/yaocai_info.asp?unid=92" aria-label="紫菀资料 · 标本馆">标本馆</a>
+              <button type="button" class="add-note" aria-label="记一笔，紫菀" hidden>记一笔</button>
+            </div>
+          </article>
+          <article class="specimen" id="baibiandou" data-part="fruit">
+            <h3>白扁豆</h3>
+            <p class="plant-part">扁豆 · 成熟种子</p>
+            <div class="plant-pair">
+              <figure>
+                <div class="botanical plate-fruits middle" aria-hidden="true" style="background-position: 0% 49.4%"></div>
+                <figcaption>插画</figcaption>
+              </figure>
+              <a class="field-photo" href="../assets/art/plants/atlas/baibiandou.webp" aria-label="放大实拍，扁豆的白花和三出复叶"
+                 data-author="沈玟伶(Wen-Ling Shen)" data-license="by/4.0" data-source="https://www.inaturalist.org/observations/357059953">
+                <img src="../assets/art/plants/atlas/baibiandou.webp" alt="扁豆的白花和三出复叶" loading="lazy">
+                <span>原植物实拍 <span aria-hidden="true">⤢</span></span>
+              </a>
+            </div>
+            <p>从成熟豆荚里取出的白扁豆呈扁椭圆形，表面淡黄白色。仔细看一侧边缘，有一条隆起的白色弧线，形状像眉毛。</p>
+            <p class="plant-fact"><strong>性味</strong>　味甘，性微温。</p>
+            <div class="plant-actions">
+              <a class="herb-record city-source" href="#rx-baibiandou">药方记录</a>
+              <a class="city-source" href="https://zybb.njucm.edu.cn/yaocai_info.asp?unid=745" aria-label="白扁豆资料 · 标本馆">标本馆</a>
+              <button type="button" class="add-note" aria-label="记一笔，白扁豆" hidden>记一笔</button>
+            </div>
+          </article>
+          <article class="specimen" id="lugen" data-part="root" data-alias="芦苇根">
+            <h3>芦根</h3>
+            <p class="plant-part">芦苇 · 根茎</p>
+            <div class="plant-pair">
+              <figure>
+                <div class="botanical plate-roots middle" aria-hidden="true" style="background-position: 100% 49.4%"></div>
+                <figcaption>插画</figcaption>
+              </figure>
+              <a class="field-photo" href="../assets/art/plants/atlas/lugen.webp" aria-label="放大实拍，芦苇丛的直立茎秆和圆锥花序"
+                 data-author="Stanislav Murashkin" data-license="by/4.0" data-source="https://www.inaturalist.org/observations/207016317">
+                <img src="../assets/art/plants/atlas/lugen.webp" alt="芦苇丛的直立茎秆和圆锥花序" loading="lazy">
+                <span>原植物实拍 <span aria-hidden="true">⤢</span></span>
+              </a>
+            </div>
+            <p>芦苇在水边长出高高的秆，泥里还有横走的地下茎。药名里的「根」指这段根茎。它有一圈圈明显的节，横切能见到中间的空腔。</p>
+            <p class="plant-fact"><strong>性味</strong>　味甘，性寒。</p>
+            <div class="plant-actions">
+              <a class="herb-record city-source" href="#rx-lugen">药方记录</a>
+              <a class="city-source" href="https://portal.smu.edu.cn/lnzcykpjd/info/1048/1066.htm" aria-label="芦根资料 · 南方医科大学">南方医科大学</a>
+              <button type="button" class="add-note" aria-label="记一笔，芦根" hidden>记一笔</button>
+            </div>
+          </article>
+          <article class="specimen" id="jingjiesui" data-part="leaf">
+            <h3>荆芥穗</h3>
+            <p class="plant-part">荆芥 · 花穗</p>
+            <div class="plant-pair">
+              <figure>
+                <div class="botanical plate-dishes" aria-hidden="true" style="background-position: 100% 100%"></div>
+                <figcaption>插画</figcaption>
+              </figure>
+              <a class="field-photo sheet-photo" href="../assets/art/plants/atlas/jingjiesui.webp" aria-label="放大实拍，荆芥枝头的穗状花序（植物标本）"
+                 data-author="Royal Botanic Garden Edinburgh" data-license="zero/1.0" data-source="https://www.gbif.org/occurrence/4420492978">
+                <img src="../assets/art/plants/atlas/jingjiesui.webp" alt="荆芥枝头的穗状花序（植物标本）" loading="lazy">
+                <span>标本实拍 <span aria-hidden="true">⤢</span></span>
+              </a>
+            </div>
+            <p>顺着荆芥的枝条往上看，顶端有一段细长的穗状花序。单独收取这部分并干燥，就是荆芥穗。放大后能看见密集的小花萼。</p>
+            <p class="plant-fact"><strong>性味</strong>　味辛，性微温。</p>
+            <div class="plant-actions">
+              <a class="herb-record city-source" href="#rx-jingjiesui">药方记录</a>
+              <a class="city-source" href="https://shennongalpha.westlake.edu.cn/knowledge/nmm-01db" aria-label="荆芥穗资料 · 西湖大学">西湖大学</a>
+              <button type="button" class="add-note" aria-label="记一笔，荆芥穗" hidden>记一笔</button>
+            </div>
+          </article>
+          <article class="specimen" id="baibu" data-part="root">
+            <h3>百部</h3>
+            <p class="plant-part">直立百部、蔓生百部等 · 块根</p>
+            <div class="plant-pair">
+              <figure>
+                <div class="botanical plate-roots middle" aria-hidden="true" style="background-position: 50% 49.4%"></div>
+                <figcaption>插画</figcaption>
+              </figure>
+              <a class="field-photo" href="../assets/art/plants/atlas/baibu.webp" aria-label="放大实拍，蔓生百部的叶片和花"
+                 data-author="王天明" data-license="by/4.0" data-source="https://www.inaturalist.org/observations/307908458">
+                <img src="../assets/art/plants/atlas/baibu.webp" alt="蔓生百部的叶片和花" loading="lazy">
+                <span>原植物实拍 <span aria-hidden="true">⤢</span></span>
+              </a>
+            </div>
+            <p>百部的药用部分是膨大的块根。以直立百部为例，块根两端渐细，中间较粗，像一枚纺锤。干燥后表面常有深浅不一的纵沟。</p>
+            <p class="plant-fact"><strong>性味</strong>　味甘、苦，性微温。</p>
+            <div class="plant-actions">
+              <a class="herb-record city-source" href="#rx-baibu">药方记录</a>
+              <a class="city-source" href="https://zybb.njucm.edu.cn/yaocai_info.asp?unid=97" aria-label="百部资料 · 标本馆">标本馆</a>
+              <button type="button" class="add-note" aria-label="记一笔，百部" hidden>记一笔</button>
+            </div>
+          </article>
+          <article class="specimen" id="zhigancao" data-part="root">
+            <h3>炙甘草</h3>
+            <p class="plant-part">甘草 · 根和根茎的蜜炙品</p>
+            <div class="plant-pair">
+              <figure>
+                <div class="botanical plate-dishes" aria-hidden="true" style="background-position: 0% 100%"></div>
+                <figcaption>插画</figcaption>
+              </figure>
+              <a class="field-photo" href="../assets/art/plants/atlas/gancao.webp" aria-label="放大实拍，甘草的羽状复叶和淡紫色花"
+                 data-author="Oleg Kosterin" data-license="by/4.0" data-source="https://www.inaturalist.org/observations/416905693">
+                <img src="../assets/art/plants/atlas/gancao.webp" alt="甘草的羽状复叶和淡紫色花" loading="lazy">
+                <span>原植物实拍 <span aria-hidden="true">⤢</span></span>
+              </a>
+            </div>
+            <p>甘草片经蜜炙后称炙甘草。切面依然看得出放射状纹理，表面转为黄色至深黄色，有时带有焦斑，闻起来有焦香。</p>
+            <p class="plant-fact"><strong>性味</strong>　味甘，性平。</p>
+            <div class="plant-actions">
+              <a class="herb-record city-source" href="#rx-zhigancao">药方记录</a>
+              <a class="city-source" href="https://shennongalpha.westlake.edu.cn/knowledge/nmm-00n2" aria-label="炙甘草资料 · 西湖大学">西湖大学</a>
+              <button type="button" class="add-note" aria-label="记一笔，炙甘草" hidden>记一笔</button>
+            </div>
+          </article>
+          <article class="specimen" id="kuandonghua" data-part="leaf">
+            <h3>款冬花</h3>
+            <p class="plant-part">款冬 · 花蕾</p>
+            <div class="plant-pair">
+              <figure>
+                <div class="botanical plate-fruits middle" aria-hidden="true" style="background-position: 100% 49.4%"></div>
+                <figcaption>插画</figcaption>
+              </figure>
+              <a class="field-photo" href="../assets/art/plants/atlas/kuandonghua.webp" aria-label="放大实拍，款冬初开的黄色花朵和带鳞片的花茎"
+                 data-author="gwynmwilliams" data-license="by/4.0" data-source="https://www.inaturalist.org/observations/338002018">
+                <img src="../assets/art/plants/atlas/kuandonghua.webp" alt="款冬初开的黄色花朵和带鳞片的花茎" loading="lazy">
+                <span>原植物实拍 <span aria-hidden="true">⤢</span></span>
+              </a>
+            </div>
+            <p>款冬开花时能看到一圈黄色的舌状花。入药取尚未开放的花蕾，外形上粗下细，外层的苞片像鱼鳞一样重叠，有的两三枚连在一起。</p>
+            <p class="plant-fact"><strong>性味</strong>　味辛、微苦，性温。</p>
+            <div class="plant-actions">
+              <a class="herb-record city-source" href="#rx-kuandonghua">药方记录</a>
+              <a class="city-source" href="https://zybb.njucm.edu.cn/yaocai_info.asp?unid=407" aria-label="款冬花资料 · 标本馆">标本馆</a>
+              <button type="button" class="add-note" aria-label="记一笔，款冬花" hidden>记一笔</button>
+            </div>
+          </article>
+          <article class="specimen" id="miziwan" data-part="root">
+            <h3>蜜紫菀</h3>
+            <p class="plant-part">紫菀 · 根和根茎的蜜炙品</p>
+            <div class="plant-pair">
+              <figure>
+                <div class="botanical plate-roots middle" aria-hidden="true" style="background-position: 0% 49.4%"></div>
+                <figcaption>插画</figcaption>
+              </figure>
+              <a class="field-photo" href="../assets/art/plants/atlas/ziwan.webp" aria-label="放大实拍，紫菀茎顶成簇的浅紫色头状花序"
+                 data-author="Nina Filippova" data-license="by/4.0" data-source="https://www.inaturalist.org/observations/93999625">
+                <img src="../assets/art/plants/atlas/ziwan.webp" alt="紫菀茎顶成簇的浅紫色头状花序" loading="lazy">
+                <span>原植物实拍 <span aria-hidden="true">⤢</span></span>
+              </a>
+            </div>
+            <p>药名中的「蜜」说的是炮制方法。紫菀的根和根茎切成段后经蜜炙，表面颜色加深，带有蜜香。它和紫菀来自同一种植物。</p>
+            <p class="plant-fact"><strong>性味</strong>　味辛、苦，性温。</p>
+            <div class="plant-actions">
+              <a class="herb-record city-source" href="#rx-miziwan">药方记录</a>
+              <a class="city-source" href="https://shennongalpha.westlake.edu.cn/knowledge/nmm-01x1" aria-label="蜜紫菀资料 · 西湖大学">西湖大学</a>
+              <button type="button" class="add-note" aria-label="记一笔，蜜紫菀" hidden>记一笔</button>
+            </div>
+          </article>
+          <article class="specimen" id="gancao" data-part="root">
+            <h3>甘草</h3>
+            <p class="plant-part">甘草、胀果甘草、光果甘草 · 根和根茎</p>
+            <div class="plant-pair">
+              <figure>
+                <div class="botanical plate-roots" aria-hidden="true" style="background-position: 0% 98.5%"></div>
+                <figcaption>插画</figcaption>
+              </figure>
+              <a class="field-photo" href="../assets/art/plants/atlas/gancao.webp" aria-label="放大实拍，甘草的羽状复叶和淡紫色花"
+                 data-author="Oleg Kosterin" data-license="by/4.0" data-source="https://www.inaturalist.org/observations/416905693">
+                <img src="../assets/art/plants/atlas/gancao.webp" alt="甘草的羽状复叶和淡紫色花" loading="lazy">
+                <span>原植物实拍 <span aria-hidden="true">⤢</span></span>
+              </a>
+            </div>
+            <p>甘草常切成圆片或椭圆片。外圈留着红棕色或灰棕色的皮，浅黄色的切面上，细纹从中心向外散开，像车轮的辐条。</p>
+            <p class="plant-fact"><strong>性味</strong>　味甘，性平。</p>
+            <div class="plant-actions">
+              <a class="herb-record city-source" href="#rx-gancao">药方记录</a>
+              <a class="city-source" href="https://zybb.njucm.edu.cn/yaocai_info.asp?unid=21" aria-label="甘草资料 · 标本馆">标本馆</a>
+              <button type="button" class="add-note" aria-label="记一笔，甘草" hidden>记一笔</button>
+            </div>
+          </article>
+          <article class="specimen" id="chankuxingren" data-part="fruit">
+            <h3>燀苦杏仁</h3>
+            <p class="plant-part">山杏、杏等 · 种子的炮制品</p>
+            <div class="plant-pair">
+              <figure>
+                <div class="botanical plate-fruits" aria-hidden="true" style="background-position: 50% 98.5%"></div>
+                <figcaption>插画</figcaption>
+              </figure>
+              <a class="field-photo" href="../assets/art/plants/atlas/chankuxingren.webp" aria-label="放大实拍，杏树枝头的杏果"
+                 data-author="longwang" data-license="by/4.0" data-source="https://www.inaturalist.org/observations/375602093">
+                <img src="../assets/art/plants/atlas/chankuxingren.webp" alt="杏树枝头的杏果" loading="lazy">
+                <span>原植物实拍 <span aria-hidden="true">⤢</span></span>
+              </a>
+            </div>
+            <p>杏果中央是坚硬的核，核里才是杏仁。「燀」指一道便于去掉种皮的炮制工序。燀苦杏仁呈扁心形，表面多为乳白色，一端略尖。</p>
+            <p class="plant-fact"><strong>性味</strong>　味苦，性微温，有小毒。请勿自行食用。</p>
+            <div class="plant-actions">
+              <a class="herb-record city-source" href="#rx-chankuxingren">药方记录</a>
+              <a class="city-source" href="https://shennongalpha.westlake.edu.cn/knowledge/nmm-0175" aria-label="燀苦杏仁资料 · 西湖大学">西湖大学</a>
+              <button type="button" class="add-note" aria-label="记一笔，燀苦杏仁" hidden>记一笔</button>
+            </div>
+          </article>
+          <article class="specimen" id="jingjie" data-part="leaf">
+            <h3>荆芥</h3>
+            <p class="plant-part">荆芥 · 地上部分</p>
+            <div class="plant-pair">
+              <figure>
+                <div class="botanical plate-fruits" aria-hidden="true" style="background-position: 50% 0%"></div>
+                <figcaption>插画</figcaption>
+              </figure>
+              <a class="field-photo sheet-photo" href="../assets/art/plants/atlas/jingjie.webp" aria-label="放大实拍，荆芥的茎叶与花序（植物标本）"
+                 data-author="Royal Botanic Garden Edinburgh" data-license="zero/1.0" data-source="https://www.gbif.org/occurrence/4420488984">
+                <img src="../assets/art/plants/atlas/jingjie.webp" alt="荆芥的茎叶与花序（植物标本）" loading="lazy">
+                <span>标本实拍 <span aria-hidden="true">⤢</span></span>
+              </a>
+            </div>
+            <p>荆芥的茎有四条棱，叶片两两相对，每片叶子又分成几条细长的裂片。药材荆芥取地上部分，干燥后仍能见到茎段、碎叶和花穗。</p>
+            <p class="plant-fact"><strong>性味</strong>　味辛，性微温。</p>
+            <div class="plant-actions">
+              <a class="herb-record city-source" href="#rx-jingjie">药方记录</a>
+              <a class="city-source" href="https://zybb.njucm.edu.cn/yaocai_info.asp?unid=206" aria-label="荆芥资料 · 标本馆">标本馆</a>
+              <button type="button" class="add-note" aria-label="记一笔，荆芥" hidden>记一笔</button>
+            </div>
+          </article>
+          <article class="specimen" id="shegan" data-part="root">
+            <h3>射干</h3>
+            <p class="plant-part">射干 · 根茎</p>
+            <div class="plant-pair">
+              <figure>
+                <div class="botanical plate-stems" aria-hidden="true" style="background-position: 50% 0%"></div>
+                <figcaption>插画</figcaption>
+              </figure>
+              <a class="field-photo" href="../assets/art/plants/atlas/shegan.webp" aria-label="放大实拍，射干橙黄色的花被片上散布着红褐色斑点"
+                 data-author="Jhonatan Matheus" data-license="by/4.0" data-source="https://www.inaturalist.org/photos/615782339">
+                <img src="../assets/art/plants/atlas/shegan.webp" alt="射干橙黄色的花被片上散布着红褐色斑点" loading="lazy">
+                <span>原植物实拍 <span aria-hidden="true">⤢</span></span>
+              </a>
+            </div>
+            <p>射干开橙色的花，花被片上散着红褐色斑点。地下根茎呈不规则的结节状，上面留着圆盘状的茎痕，下面能看见细根留下的痕迹。</p>
+            <p class="plant-fact"><strong>性味</strong>　味苦，性寒。</p>
+            <div class="plant-actions">
+              <a class="herb-record city-source" href="#rx-shegan">药方记录</a>
+              <a class="city-source" href="https://zybb.njucm.edu.cn/yaocai_info.asp?unid=103" aria-label="射干资料 · 标本馆">标本馆</a>
+              <button type="button" class="add-note" aria-label="记一笔，射干" hidden>记一笔</button>
+            </div>
+          </article>
+          <article class="specimen" id="xixin" data-part="root">
+            <h3>细辛</h3>
+            <p class="plant-part">北细辛、汉城细辛、华细辛 · 根和根茎</p>
+            <div class="plant-pair">
+              <figure>
+                <div class="botanical plate-stems" aria-hidden="true" style="background-position: 100% 0%"></div>
+                <figcaption>插画</figcaption>
+              </figure>
+              <a class="field-photo" href="../assets/art/plants/atlas/xixin.webp" aria-label="放大实拍，华细辛在地面附近开出暗紫色的花"
+                 data-author="Yoshimasa Uchiyama" data-license="by/4.0" data-source="https://www.inaturalist.org/observations/81420874">
+                <img src="../assets/art/plants/atlas/xixin.webp" alt="华细辛在地面附近开出暗紫色的花" loading="lazy">
+                <span>原植物实拍 <span aria-hidden="true">⤢</span></span>
+              </a>
+            </div>
+            <p>细辛的花靠近地面，常藏在叶片下面。药用部分在土中，短而横走的根茎上长出许多细长的根，干后常卷曲成团。</p>
+            <p class="plant-fact"><strong>性味</strong>　味辛，性温，有小毒。请勿自行采服。</p>
+            <div class="plant-actions">
+              <a class="herb-record city-source" href="#rx-xixin">药方记录</a>
+              <a class="city-source" href="https://zybb.njucm.edu.cn/yaocai_info.asp?unid=14" aria-label="细辛资料 · 标本馆">标本馆</a>
+              <button type="button" class="add-note" aria-label="记一笔，细辛" hidden>记一笔</button>
+            </div>
+          </article>
+          <article class="specimen" id="mibaibu" data-part="root">
+            <h3>蜜百部</h3>
+            <p class="plant-part">百部 · 块根的蜜炙品</p>
+            <div class="plant-pair">
+              <figure>
+                <div class="botanical plate-roots middle" aria-hidden="true" style="background-position: 50% 49.4%"></div>
+                <figcaption>插画</figcaption>
+              </figure>
+              <a class="field-photo" href="../assets/art/plants/atlas/baibu.webp" aria-label="放大实拍，蔓生百部的叶片和花"
+                 data-author="王天明" data-license="by/4.0" data-source="https://www.inaturalist.org/observations/307908458">
+                <img src="../assets/art/plants/atlas/baibu.webp" alt="蔓生百部的叶片和花" loading="lazy">
+                <span>原植物实拍 <span aria-hidden="true">⤢</span></span>
+              </a>
+            </div>
+            <p>百部的块根切片后再经蜜炙，就有了蜜百部这个名字。饮片呈不规则的片状或斜切条状，表面比未经蜜炙的百部片颜色更深。</p>
+            <p class="plant-fact"><strong>性味</strong>　味甘、苦，性微温。</p>
+            <div class="plant-actions">
+              <a class="herb-record city-source" href="#rx-mibaibu">药方记录</a>
+              <a class="city-source" href="https://shennongalpha.westlake.edu.cn/knowledge/nmm-00vi" aria-label="蜜百部资料 · 西湖大学">西湖大学</a>
+              <button type="button" class="add-note" aria-label="记一笔，蜜百部" hidden>记一笔</button>
+            </div>
+          </article>
+          <article class="specimen" id="sangbaipi" data-part="root">
+            <h3>桑白皮</h3>
+            <p class="plant-part">桑 · 根皮</p>
+            <div class="plant-pair">
+              <figure>
+                <div class="botanical plate-stems" aria-hidden="true" style="background-position: 0% 0%"></div>
+                <figcaption>插画</figcaption>
+              </figure>
+              <a class="field-photo" href="../assets/art/plants/atlas/sangbaipi.webp" aria-label="放大实拍，桑树的叶片和枝条"
+                 data-author="Dave Richardson" data-license="by/4.0" data-source="https://www.inaturalist.org/photos/612991708">
+                <img src="../assets/art/plants/atlas/sangbaipi.webp" alt="桑树的叶片和枝条" loading="lazy">
+                <span>原植物实拍 <span aria-hidden="true">⤢</span></span>
+              </a>
+            </div>
+            <p>同一棵桑树能长出桑叶，也会结桑葚。桑白皮取地下的根皮。干燥后有的卷成筒，有的摊成片，内侧能看到细长的纤维纹。</p>
+            <p class="plant-fact"><strong>性味</strong>　味甘，性寒。</p>
+            <div class="plant-actions">
+              <a class="herb-record city-source" href="#rx-sangbaipi">药方记录</a>
+              <a class="city-source" href="https://zybb.njucm.edu.cn/yaocai_info.asp?unid=120" aria-label="桑白皮资料 · 标本馆">标本馆</a>
+              <button type="button" class="add-note" aria-label="记一笔，桑白皮" hidden>记一笔</button>
+            </div>
+          </article>
+          <article class="specimen" id="heye" data-part="leaf">
+            <h3>荷叶</h3>
+            <p class="plant-part">莲 · 叶</p>
+            <div class="plant-pair">
+              <figure>
+                <div class="botanical" aria-hidden="true" style="background-position: 0% 94%"></div>
+                <figcaption>插画</figcaption>
+              </figure>
+              <a class="field-photo" href="../assets/art/plants/atlas/heye.webp" aria-label="放大实拍，莲叶上从中央向四周散开的叶脉"
+                 data-author="H. Zell" data-license="by-sa/3.0" data-source="https://plants.ces.ncsu.edu/plants/nelumbo-nucifera/">
+                <img src="../assets/art/plants/atlas/heye.webp" alt="莲叶上从中央向四周散开的叶脉" loading="lazy">
+                <span>荷叶实拍 <span aria-hidden="true">⤢</span></span>
+              </a>
+            </div>
+            <p>莲的叶柄连在叶片下方的中央。翻到背面看，粗壮的叶脉从中央向四周散开，像撑开的伞骨。干燥的叶片常折成半圆形或扇形。</p>
+            <p class="plant-fact"><strong>性味</strong>　味苦，性平。</p>
+            <div class="plant-actions">
+              <a class="herb-record city-source" href="#rx-heye">药方记录</a>
+              <a class="city-source" href="https://wdbcy.hbmu.edu.cn/2026/0630/c2245a170102/page.htm" aria-label="荷叶资料 · 湖北医药学院">湖北医药学院</a>
+              <button type="button" class="add-note" aria-label="记一笔，荷叶" hidden>记一笔</button>
+            </div>
+          </article>
+          <article class="specimen" id="mahuang" data-part="leaf">
+            <h3>麻黄</h3>
+            <p class="plant-part">草麻黄、中麻黄、木贼麻黄 · 草质茎</p>
+            <div class="plant-pair">
+              <figure>
+                <div class="botanical plate-fruits middle" aria-hidden="true" style="background-position: 50% 49.4%"></div>
+                <figcaption>插画</figcaption>
+              </figure>
+              <a class="field-photo" href="../assets/art/plants/atlas/mahuang.webp" aria-label="放大实拍，草麻黄的绿色枝条与球果"
+                 data-author="Jane Charlen" data-license="by/4.0" data-source="https://www.inaturalist.org/observations/219477427">
+                <img src="../assets/art/plants/atlas/mahuang.webp" alt="草麻黄的绿色枝条与球果" loading="lazy">
+                <span>原植物实拍 <span aria-hidden="true">⤢</span></span>
+              </a>
+            </div>
+            <p>麻黄看起来像一丛细细的绿枝。留意枝上的节，每个节都能找到贴着茎的鳞片状小叶。药用的是这些细长、带节的草质茎。</p>
+            <p class="plant-fact"><strong>性味</strong>　味辛、微苦，性温。</p>
+            <div class="plant-actions">
+              <a class="herb-record city-source" href="#rx-mahuang">药方记录</a>
+              <a class="city-source" href="https://zybb.njucm.edu.cn/yaocai_info.asp?unid=192" aria-label="麻黄资料 · 标本馆">标本馆</a>
+              <button type="button" class="add-note" aria-label="记一笔，麻黄" hidden>记一笔</button>
+            </div>
+          </article>
+          <article class="specimen" id="wuweizi" data-part="fruit" data-alias="北五味子">
+            <h3>五味子</h3>
+            <p class="plant-part">五味子 · 成熟果实</p>
+            <div class="plant-pair">
+              <figure>
+                <div class="botanical plate-fruits" aria-hidden="true" style="background-position: 0% 98.5%"></div>
+                <figcaption>插画</figcaption>
+              </figure>
+              <a class="field-photo" href="../assets/art/plants/atlas/wuweizi.webp" aria-label="放大实拍，五味子藤上成串的果实，正由青绿转红"
+                 data-author="Eugene Popov" data-license="by/4.0" data-source="https://www.inaturalist.org/observations/58129182">
+                <img src="../assets/art/plants/atlas/wuweizi.webp" alt="五味子藤上成串的果实，正由青绿转红" loading="lazy">
+                <span>原植物实拍 <span aria-hidden="true">⤢</span></span>
+              </a>
+            </div>
+            <p>五味子是藤本植物，果实沿着一根果轴排成下垂的串。干果常呈暗红色或紫红色，果皮皱缩，里面通常有一两枚肾形种子。</p>
+            <p class="plant-fact"><strong>性味</strong>　味酸、甘，性温。</p>
+            <div class="plant-actions">
+              <a class="herb-record city-source" href="#rx-wuweizi">药方记录</a>
+              <a class="city-source" href="https://zybb.njucm.edu.cn/yaocai_info.asp?unid=142" aria-label="五味子资料 · 标本馆">标本馆</a>
+              <button type="button" class="add-note" aria-label="记一笔，五味子" hidden>记一笔</button>
+            </div>
+          </article>
+          <article class="specimen" id="heizao" data-part="fruit">
+            <h3>黑枣</h3>
+            <p class="plant-part">同名辨析 · 原单只写「黑枣」</p>
+            <div class="plant-pair">
+              <figure>
+                <div class="botanical plate-dishes" aria-hidden="true" style="background-position: 0% 0%"></div>
+                <figcaption>插画</figcaption>
+              </figure>
+              <a class="field-photo" href="../assets/art/plants/atlas/heizao.webp" aria-label="放大实拍，枣的成熟果实，供对照熏枣的植物来源"
+                 data-author="INRA DIST" data-license="by/2.0" data-source="https://plants.ces.ncsu.edu/plants/ziziphus-jujuba/">
+                <img src="../assets/art/plants/atlas/heizao.webp" alt="枣的成熟果实，供对照熏枣的植物来源" loading="lazy">
+                <span>枣果实拍 <span aria-hidden="true">⤢</span></span>
+              </a>
+            </div>
+            <p>广东药材中，黑枣常指经熏焙的大枣，也叫乌枣。另有一种植物君迁子，俗名也叫黑枣。这里用枣果作对照，仅凭原单上的两个字无法确定品种。</p>
+            <p class="plant-fact"><strong>辨别</strong>　配图以枣为例，具体品种待确认。</p>
+            <div class="plant-actions">
+              <a class="herb-record city-source" href="#rx-heizao">药方记录</a>
+              <a class="city-source" href="https://static.nfnews.com/content/202312/05/c8371578.html" aria-label="黑枣资料 · 熏枣">熏枣</a>
+              <a class="city-source" href="https://plant.sdut.edu.cn/2023/1226/c11784a507591/page.htm">君迁子</a>
+              <button type="button" class="add-note" aria-label="记一笔，黑枣" hidden>记一笔</button>
+            </div>
+          </article>
+          <article class="specimen" id="fabanxia" data-part="root">
+            <h3>法半夏</h3>
+            <p class="plant-part">半夏 · 块茎的炮制品</p>
+            <div class="plant-pair">
+              <figure>
+                <div class="botanical plate-stems middle" aria-hidden="true" style="background-position: 0% 49.4%"></div>
+                <figcaption>插画</figcaption>
+              </figure>
+              <a class="field-photo" href="../assets/art/plants/atlas/fabanxia.webp" aria-label="放大实拍，半夏的叶片分成三枚小叶"
+                 data-author="angryphyco" data-license="by/4.0" data-source="https://www.inaturalist.org/photos/647683882">
+                <img src="../assets/art/plants/atlas/fabanxia.webp" alt="半夏的叶片分成三枚小叶" loading="lazy">
+                <span>原植物实拍 <span aria-hidden="true">⤢</span></span>
+              </a>
+            </div>
+            <p>半夏的叶常分成三枚小叶。地下近球形的块茎经专门炮制后才制成法半夏。法半夏、清半夏与姜半夏的名称分别对应不同的炮制方法。</p>
+            <p class="plant-fact"><strong>性味</strong>　味辛，性温。生半夏有毒，请勿自行加工。</p>
+            <div class="plant-actions">
+              <a class="herb-record city-source" href="#rx-fabanxia">药方记录</a>
+              <a class="city-source" href="https://zybb.njucm.edu.cn/yaocai_pic_list.asp?leibie=2&amp;ycid=44" aria-label="法半夏资料 · 半夏图集">半夏图集</a>
+              <button type="button" class="add-note" aria-label="记一笔，法半夏" hidden>记一笔</button>
+            </div>
+          </article>
+          <article class="specimen" id="tianhuafen" data-part="root">
+            <h3>天花粉</h3>
+            <p class="plant-part">栝楼、双边栝楼 · 根</p>
+            <div class="plant-pair">
+              <figure>
+                <div class="botanical plate-stems middle" aria-hidden="true" style="background-position: 50% 49.4%"></div>
+                <figcaption>插画</figcaption>
+              </figure>
+              <a class="field-photo" href="../assets/art/plants/atlas/tianhuafen.webp" aria-label="放大实拍，栝楼沿树干攀援生长的藤蔓和裂叶"
+                 data-author="Mark Clarke" data-license="by/4.0" data-source="https://www.inaturalist.org/photos/758637628">
+                <img src="../assets/art/plants/atlas/tianhuafen.webp" alt="栝楼沿树干攀援生长的藤蔓和裂叶" loading="lazy">
+                <span>原植物实拍 <span aria-hidden="true">⤢</span></span>
+              </a>
+            </div>
+            <p>栝楼的白花边缘像细密的流苏，天花粉取的却是地下的根。干燥根块的断面白而有粉性，还能看到淡黄色的小孔。</p>
+            <p class="plant-fact"><strong>性味</strong>　味甘、微苦，性微寒。</p>
+            <div class="plant-actions">
+              <a class="herb-record city-source" href="#rx-tianhuafen">药方记录</a>
+              <a class="city-source" href="https://zybb.njucm.edu.cn/yaocai_info.asp?unid=36" aria-label="天花粉资料 · 标本馆">标本馆</a>
+              <button type="button" class="add-note" aria-label="记一笔，天花粉" hidden>记一笔</button>
+            </div>
+          </article>
+          <article class="specimen" id="chantui" data-part="animal">
+            <h3>蝉蜕</h3>
+            <p class="plant-part">黑蚱 · 若虫羽化时留下的蜕壳</p>
+            <div class="plant-pair">
+              <figure>
+                <div class="botanical plate-stems" aria-hidden="true" style="background-position: 50% 98.5%"></div>
+                <figcaption>插画</figcaption>
+              </figure>
+              <a class="field-photo" href="../assets/art/plants/atlas/chantui.webp" aria-label="放大实拍，黑蚱羽化后留在树干上的蜕壳"
+                 data-author="Martin Kalfatovic" data-license="by/4.0" data-source="https://www.inaturalist.org/observations/386456611">
+                <img src="../assets/art/plants/atlas/chantui.webp" alt="黑蚱羽化后留在树干上的蜕壳" loading="lazy">
+                <span>蜕壳实拍 <span aria-hidden="true">⤢</span></span>
+              </a>
+            </div>
+            <p>夏天在树干上能见到空的蝉壳。观察背部，常能发现一道裂口，成蝉从这里钻出。壳上还保留着眼部轮廓和抓住树皮的前足。</p>
+            <p class="plant-fact"><strong>性味</strong>　味甘，性寒。</p>
+            <div class="plant-actions">
+              <a class="herb-record city-source" href="#rx-chantui">药方记录</a>
+              <a class="city-source" href="https://zybb.njucm.edu.cn/yaocai_info.asp?unid=251" aria-label="蝉蜕资料 · 标本馆">标本馆</a>
+              <button type="button" class="add-note" aria-label="记一笔，蝉蜕" hidden>记一笔</button>
+            </div>
+          </article>
+          <article class="specimen" id="gangmeigen" data-part="root">
+            <h3>岗梅根</h3>
+            <p class="plant-part">梅叶冬青 · 根</p>
+            <div class="plant-pair">
+              <figure>
+                <div class="botanical plate-stems middle" aria-hidden="true" style="background-position: 100% 49.4%"></div>
+                <figcaption>插画</figcaption>
+              </figure>
+              <a class="field-photo" href="../assets/art/plants/atlas/gangmeigen.webp" aria-label="放大实拍，岗梅枝条上互生的绿色叶片"
+                 data-author="黃美滿" data-license="by/4.0" data-source="https://www.inaturalist.org/photos/609673898">
+                <img src="../assets/art/plants/atlas/gangmeigen.webp" alt="岗梅枝条上互生的绿色叶片" loading="lazy">
+                <span>原植物实拍 <span aria-hidden="true">⤢</span></span>
+              </a>
+            </div>
+            <p>岗梅也叫梅叶冬青。绿叶在细枝两侧交错长出，边缘有细锯齿。药名中的「根」点出了取用的部位，认植物时可以看枝叶，认药材时则要看根。</p>
+            <p class="plant-fact"><strong>性味</strong>　味苦、甘，性寒。</p>
+            <div class="plant-actions">
+              <a class="herb-record city-source" href="#rx-gangmeigen">药方记录</a>
+              <a class="city-source" href="https://zybb.njucm.edu.cn/yaocai_info.asp?unid=492" aria-label="岗梅根资料 · 标本馆">标本馆</a>
+              <button type="button" class="add-note" aria-label="记一笔，岗梅根" hidden>记一笔</button>
+            </div>
+          </article>
+          <article class="specimen" id="baizhi" data-part="root">
+            <h3>白芷</h3>
+            <p class="plant-part">白芷、杭白芷 · 根</p>
+            <div class="plant-pair">
+              <figure>
+                <div class="botanical plate-roots" aria-hidden="true" style="background-position: 50% 98.5%"></div>
+                <figcaption>插画</figcaption>
+              </figure>
+              <a class="field-photo" href="../assets/art/plants/atlas/baizhi.webp" aria-label="放大实拍，白芷粗壮的茎与白色复伞形花序"
+                 data-author="Oleg Kosterin" data-license="by/4.0" data-source="https://www.inaturalist.org/observations/62533985">
+                <img src="../assets/art/plants/atlas/baizhi.webp" alt="白芷粗壮的茎与白色复伞形花序" loading="lazy">
+                <span>原植物实拍 <span aria-hidden="true">⤢</span></span>
+              </a>
+            </div>
+            <p>白芷的白色小花在枝头组成伞形。它的根呈长圆锥形，表面有一条条横向突起，像短小的疙瘩。切面通常接近白色。</p>
+            <p class="plant-fact"><strong>性味</strong>　味辛，性温。</p>
+            <div class="plant-actions">
+              <a class="herb-record city-source" href="#rx-baizhi">药方记录</a>
+              <a class="city-source" href="https://zybb.njucm.edu.cn/yaocai_info.asp?unid=25" aria-label="白芷资料 · 标本馆">标本馆</a>
+              <button type="button" class="add-note" aria-label="记一笔，白芷" hidden>记一笔</button>
+            </div>
+          </article>
+          <article class="specimen" id="qianghuo" data-part="root">
+            <h3>羌活</h3>
+            <p class="plant-part">羌活、宽叶羌活 · 根茎和根</p>
+            <div class="plant-pair">
+              <figure>
+                <div class="botanical plate-roots" aria-hidden="true" style="background-position: 100% 98.5%"></div>
+                <figcaption>插画</figcaption>
+              </figure>
+              <a class="field-photo sheet-photo" href="../assets/art/plants/atlas/qianghuo.webp" aria-label="放大实拍，羌活的腊叶标本和分裂的叶片"
+                 data-author="Dennis Strid (S), Swedish Museum of Natural History" data-license="by/4.0" data-source="https://www.gbif.org/occurrence/1095990950">
+                <img src="../assets/art/plants/atlas/qianghuo.webp" alt="羌活的腊叶标本和分裂的叶片" loading="lazy">
+                <span>标本实拍 <span aria-hidden="true">⤢</span></span>
+              </a>
+            </div>
+            <p>看羌活的根茎，可以留意节与节之间的距离。有的环节挨得很近，外形像一条蚕，称为「蚕羌」。也有节间较长、像竹节的。</p>
+            <p class="plant-fact"><strong>性味</strong>　味辛、苦，性温。</p>
+            <div class="plant-actions">
+              <a class="herb-record city-source" href="#rx-qianghuo">药方记录</a>
+              <a class="city-source" href="https://zybb.njucm.edu.cn/yaocai_info.asp?unid=79" aria-label="羌活资料 · 标本馆">标本馆</a>
+              <button type="button" class="add-note" aria-label="记一笔，羌活" hidden>记一笔</button>
+            </div>
+          </article>
+          <article class="specimen" id="chuanxiong" data-part="root">
+            <h3>川芎</h3>
+            <p class="plant-part">川芎 · 根茎</p>
+            <div class="plant-pair">
+              <figure>
+                <div class="botanical plate-stems" aria-hidden="true" style="background-position: 0% 98.5%"></div>
+                <figcaption>插画</figcaption>
+              </figure>
+              <a class="field-photo" href="../assets/art/plants/atlas/chuanxiong.webp" aria-label="放大实拍，川芎根茎切面和外皮，图 1 右侧"
+                 data-author="Wang 等，Frontiers in Pharmacology（2025），图 1 局部" data-license="by/4.0" data-source="https://www.frontiersin.org/journals/pharmacology/articles/10.3389/fphar.2025.1523176/full#F1">
+                <span class="rhizome-detail">
+                  <img src="../assets/art/plants/atlas/chuanxiong.webp" alt="川芎根茎切面和外皮，图 1 右侧" loading="lazy">
+                </span>
+                <span>根茎实拍 <span aria-hidden="true">⤢</span></span>
+              </a>
+            </div>
+            <p>川芎的根茎膨大，表面有一圈圈隆起的轮节，形状像几个结节挤在一起。切片边缘常有起伏，切面散布着黄棕色的小油点。</p>
+            <p class="plant-fact"><strong>性味</strong>　味辛，性温。</p>
+            <div class="plant-actions">
+              <a class="herb-record city-source" href="#rx-chuanxiong">药方记录</a>
+              <a class="city-source" href="https://zybb.njucm.edu.cn/yaocai_info.asp?unid=27" aria-label="川芎资料 · 标本馆">标本馆</a>
+              <button type="button" class="add-note" aria-label="记一笔，川芎" hidden>记一笔</button>
+            </div>
+          </article>
+          <article class="specimen" id="huajuhongtai" data-part="fruit">
+            <h3>化橘红胎</h3>
+            <p class="plant-part">化橘红 · 幼果</p>
+            <div class="plant-pair">
+              <figure>
+                <div class="botanical plate-fruits" aria-hidden="true" style="background-position: 100% 98.5%"></div>
+                <figcaption>插画</figcaption>
+              </figure>
+              <a class="field-photo" href="../assets/art/plants/atlas/huajuhongtai.webp" aria-label="放大实拍，柚树枝头的果实（原植物参考）"
+                 data-author="scaup" data-license="by/4.0" data-source="https://www.inaturalist.org/observations/259343578">
+                <img src="../assets/art/plants/atlas/huajuhongtai.webp" alt="柚树枝头的果实（原植物参考）" loading="lazy">
+                <span>原植物实拍 <span aria-hidden="true">⤢</span></span>
+              </a>
+            </div>
+            <p>「胎」指化州柚等的果实很小时就采下的幼果。整颗胎果保留了幼果的形态，切成片后能看到内部结构。常见的五爪、七爪化橘红则是外层果皮。</p>
+            <p class="plant-fact"><strong>辨别</strong>　留意幼果的横切面和切瓣果皮的区别。</p>
+            <div class="plant-actions">
+              <a class="herb-record city-source" href="#rx-huajuhongtai">药方记录</a>
+              <a class="city-source" href="https://bowuguan.bucm.edu.cn/bwgxw/221c2958cb364266b42c5ba41737bbf1.htm" aria-label="化橘红胎资料 · 北中医博物馆">北中医博物馆</a>
+              <button type="button" class="add-note" aria-label="记一笔，化橘红胎" hidden>记一笔</button>
+            </div>
+          </article>
+          <article class="specimen" id="honeysuckle" data-part="leaf">
             <h3>金银花</h3>
             <p class="plant-part">忍冬 · 花蕾</p>
             <div class="plant-pair">
               <figure>
                 <div class="botanical" aria-hidden="true" style="background-position: 50% 0%"></div>
-                <figcaption>Q 版</figcaption>
+                <figcaption>插画</figcaption>
               </figure>
               <a class="field-photo" href="../assets/art/plants/honeysuckle.webp" aria-label="放大实拍，忍冬同一枝上的黄色与白色花朵"
                  data-author="Cathy Dewitt" data-license="by/4.0" data-source="https://plants.ces.ncsu.edu/plants/lonicera-japonica/">
@@ -179,35 +950,13 @@
               <button type="button" class="add-note" aria-label="记一笔，金银花" hidden>记一笔</button>
             </div>
           </article>
-          <article class="specimen" id="mint">
-            <h3>薄荷</h3>
-            <p class="plant-part">薄荷 · 地上部分</p>
-            <div class="plant-pair">
-              <figure>
-                <div class="botanical" aria-hidden="true" style="background-position: 100% 0%"></div>
-                <figcaption>Q 版</figcaption>
-              </figure>
-              <a class="field-photo" href="../assets/art/plants/mint.webp" aria-label="放大实拍，薄荷的对生叶片和淡紫色花簇"
-                 data-author="Alex Abair" data-license="by/4.0" data-source="https://www.inaturalist.org/photos/566086169">
-                <img src="../assets/art/plants/mint.webp" alt="薄荷的对生叶片和淡紫色花簇" loading="lazy">
-                <span>实拍 <span aria-hidden="true">⤢</span></span>
-              </a>
-            </div>
-            <p>看茎和叶的位置。茎有四条棱，每一节上两片叶子相对而生。药材取干燥的地上部分，茎和叶都在其中。</p>
-            <p class="plant-fact"><strong>性味</strong>　味辛，性凉。</p>
-            <div class="plant-actions">
-              <a class="city-source" href="#rx-mint">薄荷记录</a>
-              <a class="city-source" href="https://zybb.njucm.edu.cn/yaocai_info.asp?unid=3" aria-label="薄荷资料 · 南京中医药大学中药标本馆">标本馆</a>
-              <button type="button" class="add-note" aria-label="记一笔，薄荷" hidden>记一笔</button>
-            </div>
-          </article>
-          <article class="specimen" id="lotus">
+          <article class="specimen" id="lotus" data-part="fruit">
             <h3>莲子与莲子心</h3>
             <p class="plant-part">莲 · 种子</p>
             <div class="plant-pair">
               <figure>
                 <div class="botanical" aria-hidden="true" style="background-position: 0% 94%"></div>
-                <figcaption>Q 版</figcaption>
+                <figcaption>插画</figcaption>
               </figure>
               <a class="field-photo" href="../assets/art/plants/lotus.webp" aria-label="放大实拍，莲蓬内的绿色果实"
                  data-author="Peripitus" data-license="by-sa/4.0" data-source="https://plants.ces.ncsu.edu/plants/nelumbo-nucifera/">
@@ -223,13 +972,13 @@
               <button type="button" class="add-note" aria-label="记一笔，莲子与莲子心" hidden>记一笔</button>
             </div>
           </article>
-          <article class="specimen" id="ginger">
+          <article class="specimen" id="ginger" data-part="root">
             <h3>生姜与干姜</h3>
             <p class="plant-part">姜 · 根茎</p>
             <div class="plant-pair">
               <figure>
                 <div class="botanical" aria-hidden="true" style="background-position: 50% 94%"></div>
-                <figcaption>Q 版</figcaption>
+                <figcaption>插画</figcaption>
               </figure>
               <a class="field-photo" href="../assets/art/plants/ginger.webp" aria-label="放大实拍，有节与芽的姜根茎"
                  data-author="Forest &amp; Kim Starr" data-license="by/2.0" data-source="https://plants.ces.ncsu.edu/plants/zingiber-officinale/">
@@ -244,13 +993,13 @@
               <button type="button" class="add-note" aria-label="记一笔，生姜与干姜" hidden>记一笔</button>
             </div>
           </article>
-          <article class="specimen" id="chrysanthemum">
+          <article class="specimen" id="chrysanthemum" data-part="leaf">
             <h3>菊花</h3>
             <p class="plant-part">菊 · 头状花序</p>
             <div class="plant-pair">
               <figure>
                 <div class="botanical" aria-hidden="true" style="background-position: 100% 94%"></div>
-                <figcaption>Q 版</figcaption>
+                <figcaption>插画</figcaption>
               </figure>
               <a class="field-photo" href="../assets/art/plants/chrysanthemum.webp" aria-label="放大实拍，菊花外围的舌状花和中央的管状花"
                  data-author="Cathy DeWitt" data-license="by/4.0" data-source="https://plants.ces.ncsu.edu/plants/chrysanthemum-x-morifolium/">
@@ -284,180 +1033,180 @@
         <section id="rx-herbs" aria-labelledby="rx-herbs-title">
           <h3 id="rx-herbs-title">中药</h3>
           <ul class="rx-list" role="list">
-            <li>
+            <li id="rx-jiegeng">
               <div class="rx-name"><strong>桔梗</strong></div>
               <div class="rx-codes"><span>LanWC-1</span><span>LanWC-2</span><span>LanWC-3</span><span>LanWC-4</span><span>LanWC-5</span><span>LanWC-6</span><span>LanWC-7</span></div>
-              <div class="rx-actions"><a class="city-source" href="https://zybb.njucm.edu.cn/yaocai_info.asp?unid=37" target="_blank" rel="noreferrer" aria-label="桔梗，图鉴（新窗口）">图鉴 ↗</a><button type="button" class="add-note" aria-label="记一笔，桔梗" hidden>记一笔</button></div>
+              <div class="rx-actions"><a class="city-source" href="#jiegeng" aria-label="查看桔梗图鉴">图鉴 ↑</a><button type="button" class="add-note" aria-label="记一笔，桔梗" hidden>记一笔</button></div>
             </li>
             <li id="rx-mint">
               <div class="rx-name"><strong>薄荷</strong></div>
               <div class="rx-codes"><span>LanWC-1</span><span>LanWC-2</span><span>LanWC-4</span><span>LanWC-5</span><span>LanWC-6</span><span>LanWC-7</span></div>
-              <div class="rx-actions"><a class="city-source" href="https://zybb.njucm.edu.cn/yaocai_info.asp?unid=3" target="_blank" rel="noreferrer" aria-label="薄荷，图鉴（新窗口）">图鉴 ↗</a><button type="button" class="add-note" aria-label="记一笔，薄荷" hidden>记一笔</button></div>
+              <div class="rx-actions"><a class="city-source" href="#mint" aria-label="查看薄荷图鉴">图鉴 ↑</a><button type="button" class="add-note" aria-label="记一笔，薄荷" hidden>记一笔</button></div>
             </li>
-            <li>
+            <li id="rx-fangfeng">
               <div class="rx-name"><strong>防风</strong></div>
               <div class="rx-codes"><span>LanWC-1</span><span>LanWC-2</span><span>LanWC-4</span><span>LanWC-5</span><span>LanWC-6</span><span>LanWC-7</span></div>
-              <div class="rx-actions"><a class="city-source" href="https://zybb.njucm.edu.cn/yaocai_info.asp?unid=28" target="_blank" rel="noreferrer" aria-label="防风，图鉴（新窗口）">图鉴 ↗</a><button type="button" class="add-note" aria-label="记一笔，防风" hidden>记一笔</button></div>
+              <div class="rx-actions"><a class="city-source" href="#fangfeng" aria-label="查看防风图鉴">图鉴 ↑</a><button type="button" class="add-note" aria-label="记一笔，防风" hidden>记一笔</button></div>
             </li>
-            <li>
+            <li id="rx-yiyiren">
               <div class="rx-name"><strong>薏苡仁</strong><small>苡米</small></div>
               <div class="rx-codes"><span>LanWC-1</span><span>LanWC-2</span><span>LanWC-3</span><span>LanWC-4</span><span>LanWC-5</span><span>LanWC-7</span></div>
-              <div class="rx-actions"><a class="city-source" href="https://zybb.njucm.edu.cn/yaocai_info.asp?unid=187" target="_blank" rel="noreferrer" aria-label="薏苡仁，图鉴（新窗口）">图鉴 ↗</a><button type="button" class="add-note" aria-label="记一笔，薏苡仁" hidden>记一笔</button></div>
+              <div class="rx-actions"><a class="city-source" href="#yiyiren" aria-label="查看薏苡仁图鉴">图鉴 ↑</a><button type="button" class="add-note" aria-label="记一笔，薏苡仁" hidden>记一笔</button></div>
             </li>
-            <li>
+            <li id="rx-baiqian">
               <div class="rx-name"><strong>白前</strong></div>
               <div class="rx-codes"><span>LanWC-1</span><span>LanWC-2</span><span>LanWC-4</span><span>LanWC-5</span><span>LanWC-7</span></div>
-              <div class="rx-actions"><a class="city-source" href="https://zybb.njucm.edu.cn/yaocai_info.asp?unid=84" target="_blank" rel="noreferrer" aria-label="白前，图鉴（新窗口）">图鉴 ↗</a><button type="button" class="add-note" aria-label="记一笔，白前" hidden>记一笔</button></div>
+              <div class="rx-actions"><a class="city-source" href="#baiqian" aria-label="查看白前图鉴">图鉴 ↑</a><button type="button" class="add-note" aria-label="记一笔，白前" hidden>记一笔</button></div>
             </li>
             <li id="rx-chenpi">
               <div class="rx-name"><strong>陈皮</strong></div>
               <div class="rx-codes"><span>LanWC-1</span><span>LanWC-2</span><span>LanWC-4</span><span>LanWC-5</span><span>LanWC-6</span></div>
-              <div class="rx-actions"><a class="city-source" href="https://zybb.njucm.edu.cn/yaocai_info.asp?unid=167" target="_blank" rel="noreferrer" aria-label="陈皮，图鉴（新窗口）">图鉴 ↗</a><button type="button" class="add-note" aria-label="记一笔，陈皮" hidden>记一笔</button></div>
+              <div class="rx-actions"><a class="city-source" href="#mandarin" aria-label="查看陈皮图鉴">图鉴 ↑</a><button type="button" class="add-note" aria-label="记一笔，陈皮" hidden>记一笔</button></div>
             </li>
-            <li>
+            <li id="rx-jiangcan">
               <div class="rx-name"><strong>僵蚕</strong></div>
               <div class="rx-codes"><span>LanWC-1<small>姜僵蚕</small></span><span>LanWC-4</span><span>LanWC-6</span><span>LanWC-7<small>姜僵蚕</small></span></div>
-              <div class="rx-actions"><a class="city-source" href="https://zybb.njucm.edu.cn/yaocai_info.asp?unid=252" target="_blank" rel="noreferrer" aria-label="僵蚕，图鉴（新窗口）">图鉴 ↗</a><button type="button" class="add-note" aria-label="记一笔，僵蚕" hidden>记一笔</button></div>
+              <div class="rx-actions"><a class="city-source" href="#jiangcan" aria-label="查看僵蚕图鉴">图鉴 ↑</a><button type="button" class="add-note" aria-label="记一笔，僵蚕" hidden>记一笔</button></div>
             </li>
-            <li>
+            <li id="rx-mujingzi">
               <div class="rx-name"><strong>牡荆子</strong><small>黄荆子</small></div>
               <div class="rx-codes"><span>LanWC-1</span><span>LanWC-2</span><span>LanWC-3</span><span>LanWC-7</span></div>
-              <div class="rx-actions"><a class="city-source" href="https://sioc.cas.cn/kxcb/kxtp/tryw/201508/t20150831_4418184.html" target="_blank" rel="noreferrer" aria-label="牡荆子，图鉴（新窗口）">图鉴 ↗</a><button type="button" class="add-note" aria-label="记一笔，牡荆子" hidden>记一笔</button></div>
+              <div class="rx-actions"><a class="city-source" href="#mujingzi" aria-label="查看牡荆子图鉴">图鉴 ↑</a><button type="button" class="add-note" aria-label="记一笔，牡荆子" hidden>记一笔</button></div>
             </li>
-            <li>
+            <li id="rx-ziwan">
               <div class="rx-name"><strong>紫菀</strong></div>
               <div class="rx-codes"><span>LanWC-1</span><span>LanWC-2</span><span>LanWC-3</span><span>LanWC-7</span></div>
-              <div class="rx-actions"><a class="city-source" href="https://zybb.njucm.edu.cn/yaocai_info.asp?unid=92" target="_blank" rel="noreferrer" aria-label="紫菀，图鉴（新窗口）">图鉴 ↗</a><button type="button" class="add-note" aria-label="记一笔，紫菀" hidden>记一笔</button></div>
+              <div class="rx-actions"><a class="city-source" href="#ziwan" aria-label="查看紫菀图鉴">图鉴 ↑</a><button type="button" class="add-note" aria-label="记一笔，紫菀" hidden>记一笔</button></div>
             </li>
-            <li>
+            <li id="rx-baibiandou">
               <div class="rx-name"><strong>白扁豆</strong><small>炒白扁豆</small></div>
               <div class="rx-codes"><span>LanWC-1</span><span>LanWC-2</span><span>LanWC-3</span><span>LanWC-7</span></div>
-              <div class="rx-actions"><a class="city-source" href="https://zybb.njucm.edu.cn/yaocai_info.asp?unid=745" target="_blank" rel="noreferrer" aria-label="白扁豆，图鉴（新窗口）">图鉴 ↗</a><button type="button" class="add-note" aria-label="记一笔，白扁豆" hidden>记一笔</button></div>
+              <div class="rx-actions"><a class="city-source" href="#baibiandou" aria-label="查看白扁豆图鉴">图鉴 ↑</a><button type="button" class="add-note" aria-label="记一笔，白扁豆" hidden>记一笔</button></div>
             </li>
-            <li>
+            <li id="rx-lugen">
               <div class="rx-name"><strong>芦根</strong></div>
               <div class="rx-codes"><span>LanWC-1</span><span>LanWC-2</span><span>LanWC-3</span><span>LanWC-7</span></div>
-              <div class="rx-actions"><a class="city-source" href="https://portal.smu.edu.cn/lnzcykpjd/info/1048/1066.htm" target="_blank" rel="noreferrer" aria-label="芦根，图鉴（新窗口）">图鉴 ↗</a><button type="button" class="add-note" aria-label="记一笔，芦根" hidden>记一笔</button></div>
+              <div class="rx-actions"><a class="city-source" href="#lugen" aria-label="查看芦根图鉴">图鉴 ↑</a><button type="button" class="add-note" aria-label="记一笔，芦根" hidden>记一笔</button></div>
             </li>
-            <li>
+            <li id="rx-jingjiesui">
               <div class="rx-name"><strong>荆芥穗</strong><small>荆芥</small></div>
               <div class="rx-codes"><span>LanWC-1</span><span>LanWC-2</span><span>LanWC-7</span></div>
-              <div class="rx-actions"><a class="city-source" href="https://www.cmro.gov.hk/files/hkcmms/vol4/pdf_c/Schizonepetae_Spica_v4_c.pdf#page=1" target="_blank" rel="noreferrer" aria-label="荆芥穗，图鉴（新窗口）">图鉴 ↗</a><button type="button" class="add-note" aria-label="记一笔，荆芥穗" hidden>记一笔</button></div>
+              <div class="rx-actions"><a class="city-source" href="#jingjiesui" aria-label="查看荆芥穗图鉴">图鉴 ↑</a><button type="button" class="add-note" aria-label="记一笔，荆芥穗" hidden>记一笔</button></div>
             </li>
-            <li>
+            <li id="rx-baibu">
               <div class="rx-name"><strong>百部</strong></div>
               <div class="rx-codes"><span>LanWC-1</span><span>LanWC-2</span><span>LanWC-7</span></div>
-              <div class="rx-actions"><a class="city-source" href="https://zybb.njucm.edu.cn/yaocai_info.asp?unid=97" target="_blank" rel="noreferrer" aria-label="百部，图鉴（新窗口）">图鉴 ↗</a><button type="button" class="add-note" aria-label="记一笔，百部" hidden>记一笔</button></div>
+              <div class="rx-actions"><a class="city-source" href="#baibu" aria-label="查看百部图鉴">图鉴 ↑</a><button type="button" class="add-note" aria-label="记一笔，百部" hidden>记一笔</button></div>
             </li>
-            <li>
+            <li id="rx-zhigancao">
               <div class="rx-name"><strong>炙甘草</strong></div>
               <div class="rx-codes"><span>LanWC-1</span><span>LanWC-2</span><span>LanWC-7</span></div>
-              <div class="rx-actions"><a class="city-source" href="https://zybb.njucm.edu.cn/yaocai_info.asp?unid=21" target="_blank" rel="noreferrer" aria-label="炙甘草，甘草图（新窗口）">甘草图 ↗</a><button type="button" class="add-note" aria-label="记一笔，炙甘草" hidden>记一笔</button></div>
+              <div class="rx-actions"><a class="city-source" href="#zhigancao" aria-label="查看炙甘草图鉴">图鉴 ↑</a><button type="button" class="add-note" aria-label="记一笔，炙甘草" hidden>记一笔</button></div>
             </li>
-            <li>
+            <li id="rx-kuandonghua">
               <div class="rx-name"><strong>款冬花</strong><small>冬花</small></div>
               <div class="rx-codes"><span>LanWC-3</span><span>LanWC-4</span><span>LanWC-5</span></div>
-              <div class="rx-actions"><a class="city-source" href="https://zybb.njucm.edu.cn/yaocai_info.asp?unid=407" target="_blank" rel="noreferrer" aria-label="款冬花，图鉴（新窗口）">图鉴 ↗</a><button type="button" class="add-note" aria-label="记一笔，款冬花" hidden>记一笔</button></div>
+              <div class="rx-actions"><a class="city-source" href="#kuandonghua" aria-label="查看款冬花图鉴">图鉴 ↑</a><button type="button" class="add-note" aria-label="记一笔，款冬花" hidden>记一笔</button></div>
             </li>
-            <li>
+            <li id="rx-miziwan">
               <div class="rx-name"><strong>蜜紫菀</strong></div>
               <div class="rx-codes"><span>LanWC-4</span><span>LanWC-5</span><span>LanWC-6</span></div>
-              <div class="rx-actions"><a class="city-source" href="https://zybb.njucm.edu.cn/yaocai_info.asp?unid=92" target="_blank" rel="noreferrer" aria-label="蜜紫菀，紫菀图（新窗口）">紫菀图 ↗</a><button type="button" class="add-note" aria-label="记一笔，蜜紫菀" hidden>记一笔</button></div>
+              <div class="rx-actions"><a class="city-source" href="#miziwan" aria-label="查看蜜紫菀图鉴">图鉴 ↑</a><button type="button" class="add-note" aria-label="记一笔，蜜紫菀" hidden>记一笔</button></div>
             </li>
-            <li>
+            <li id="rx-gancao">
               <div class="rx-name"><strong>甘草</strong></div>
               <div class="rx-codes"><span>LanWC-4</span><span>LanWC-5</span><span>LanWC-6<small>甘草片</small></span></div>
-              <div class="rx-actions"><a class="city-source" href="https://zybb.njucm.edu.cn/yaocai_info.asp?unid=21" target="_blank" rel="noreferrer" aria-label="甘草，图鉴（新窗口）">图鉴 ↗</a><button type="button" class="add-note" aria-label="记一笔，甘草" hidden>记一笔</button></div>
+              <div class="rx-actions"><a class="city-source" href="#gancao" aria-label="查看甘草图鉴">图鉴 ↑</a><button type="button" class="add-note" aria-label="记一笔，甘草" hidden>记一笔</button></div>
             </li>
-            <li>
+            <li id="rx-chankuxingren">
               <div class="rx-name"><strong>燀苦杏仁</strong><small>北杏</small></div>
               <div class="rx-codes"><span>LanWC-4</span><span>LanWC-5</span><span>LanWC-6</span></div>
-              <div class="rx-actions"><a class="city-source" href="https://zybb.njucm.edu.cn/yaocai_info.asp?unid=143" target="_blank" rel="noreferrer" aria-label="燀苦杏仁，苦杏仁图（新窗口）">苦杏仁图 ↗</a><button type="button" class="add-note" aria-label="记一笔，燀苦杏仁" hidden>记一笔</button></div>
+              <div class="rx-actions"><a class="city-source" href="#chankuxingren" aria-label="查看燀苦杏仁图鉴">图鉴 ↑</a><button type="button" class="add-note" aria-label="记一笔，燀苦杏仁" hidden>记一笔</button></div>
             </li>
-            <li>
+            <li id="rx-jingjie">
               <div class="rx-name"><strong>荆芥</strong></div>
               <div class="rx-codes"><span>LanWC-4</span><span>LanWC-5</span><span>LanWC-6</span></div>
-              <div class="rx-actions"><a class="city-source" href="https://zybb.njucm.edu.cn/yaocai_info.asp?unid=206" target="_blank" rel="noreferrer" aria-label="荆芥，图鉴（新窗口）">图鉴 ↗</a><button type="button" class="add-note" aria-label="记一笔，荆芥" hidden>记一笔</button></div>
+              <div class="rx-actions"><a class="city-source" href="#jingjie" aria-label="查看荆芥图鉴">图鉴 ↑</a><button type="button" class="add-note" aria-label="记一笔，荆芥" hidden>记一笔</button></div>
             </li>
-            <li>
+            <li id="rx-shegan">
               <div class="rx-name"><strong>射干</strong></div>
               <div class="rx-codes"><span>LanWC-3<small>川射干</small></span><span>LanWC-7</span></div>
-              <div class="rx-actions"><a class="city-source" href="https://zybb.njucm.edu.cn/yaocai_info.asp?unid=103" target="_blank" rel="noreferrer" aria-label="射干，图鉴（新窗口）">图鉴 ↗</a><button type="button" class="add-note" aria-label="记一笔，射干" hidden>记一笔</button></div>
+              <div class="rx-actions"><a class="city-source" href="#shegan" aria-label="查看射干图鉴">图鉴 ↑</a><button type="button" class="add-note" aria-label="记一笔，射干" hidden>记一笔</button></div>
             </li>
-            <li>
+            <li id="rx-xixin">
               <div class="rx-name"><strong>细辛</strong></div>
               <div class="rx-codes"><span>LanWC-3</span><span>LanWC-6</span></div>
-              <div class="rx-actions"><a class="city-source" href="https://zybb.njucm.edu.cn/yaocai_info.asp?unid=14" target="_blank" rel="noreferrer" aria-label="细辛，图鉴（新窗口）">图鉴 ↗</a><button type="button" class="add-note" aria-label="记一笔，细辛" hidden>记一笔</button></div>
+              <div class="rx-actions"><a class="city-source" href="#xixin" aria-label="查看细辛图鉴">图鉴 ↑</a><button type="button" class="add-note" aria-label="记一笔，细辛" hidden>记一笔</button></div>
             </li>
-            <li>
+            <li id="rx-mibaibu">
               <div class="rx-name"><strong>蜜百部</strong><small>炙百部</small></div>
               <div class="rx-codes"><span>LanWC-4</span><span>LanWC-5</span></div>
-              <div class="rx-actions"><a class="city-source" href="https://zybb.njucm.edu.cn/yaocai_info.asp?unid=97" target="_blank" rel="noreferrer" aria-label="蜜百部，百部图（新窗口）">百部图 ↗</a><button type="button" class="add-note" aria-label="记一笔，蜜百部" hidden>记一笔</button></div>
+              <div class="rx-actions"><a class="city-source" href="#mibaibu" aria-label="查看蜜百部图鉴">图鉴 ↑</a><button type="button" class="add-note" aria-label="记一笔，蜜百部" hidden>记一笔</button></div>
             </li>
-            <li>
+            <li id="rx-sangbaipi">
               <div class="rx-name"><strong>桑白皮</strong></div>
               <div class="rx-codes"><span>LanWC-2</span></div>
-              <div class="rx-actions"><a class="city-source" href="https://zybb.njucm.edu.cn/yaocai_info.asp?unid=120" target="_blank" rel="noreferrer" aria-label="桑白皮，图鉴（新窗口）">图鉴 ↗</a><button type="button" class="add-note" aria-label="记一笔，桑白皮" hidden>记一笔</button></div>
+              <div class="rx-actions"><a class="city-source" href="#sangbaipi" aria-label="查看桑白皮图鉴">图鉴 ↑</a><button type="button" class="add-note" aria-label="记一笔，桑白皮" hidden>记一笔</button></div>
             </li>
-            <li>
+            <li id="rx-heye">
               <div class="rx-name"><strong>荷叶</strong><small>莲叶</small></div>
               <div class="rx-codes"><span>LanWC-2</span></div>
-              <div class="rx-actions"><a class="city-source" href="https://wdbcy.hbmu.edu.cn/2026/0630/c2245a170102/page.htm" target="_blank" rel="noreferrer" aria-label="荷叶，图鉴（新窗口）">图鉴 ↗</a><button type="button" class="add-note" aria-label="记一笔，荷叶" hidden>记一笔</button></div>
+              <div class="rx-actions"><a class="city-source" href="#heye" aria-label="查看荷叶图鉴">图鉴 ↑</a><button type="button" class="add-note" aria-label="记一笔，荷叶" hidden>记一笔</button></div>
             </li>
-            <li>
+            <li id="rx-mahuang">
               <div class="rx-name"><strong>麻黄</strong></div>
               <div class="rx-codes"><span>LanWC-3</span></div>
-              <div class="rx-actions"><a class="city-source" href="https://zybb.njucm.edu.cn/yaocai_info.asp?unid=192" target="_blank" rel="noreferrer" aria-label="麻黄，图鉴（新窗口）">图鉴 ↗</a><button type="button" class="add-note" aria-label="记一笔，麻黄" hidden>记一笔</button></div>
+              <div class="rx-actions"><a class="city-source" href="#mahuang" aria-label="查看麻黄图鉴">图鉴 ↑</a><button type="button" class="add-note" aria-label="记一笔，麻黄" hidden>记一笔</button></div>
             </li>
-            <li>
+            <li id="rx-wuweizi">
               <div class="rx-name"><strong>五味子</strong></div>
               <div class="rx-codes"><span>LanWC-3</span></div>
-              <div class="rx-actions"><a class="city-source" href="https://zybb.njucm.edu.cn/yaocai_info.asp?unid=142" target="_blank" rel="noreferrer" aria-label="五味子，图鉴（新窗口）">图鉴 ↗</a><button type="button" class="add-note" aria-label="记一笔，五味子" hidden>记一笔</button></div>
+              <div class="rx-actions"><a class="city-source" href="#wuweizi" aria-label="查看五味子图鉴">图鉴 ↑</a><button type="button" class="add-note" aria-label="记一笔，五味子" hidden>记一笔</button></div>
             </li>
-            <li>
+            <li id="rx-heizao">
               <div class="rx-name"><strong>黑枣</strong></div>
               <div class="rx-codes"><span>LanWC-3</span></div>
-              <div class="rx-actions"><a class="city-source" href="https://static.nfnews.com/content/202312/05/c8371578.html" target="_blank" rel="noreferrer" aria-label="黑枣，辨析（新窗口）">辨析 ↗</a><button type="button" class="add-note" aria-label="记一笔，黑枣" hidden>记一笔</button></div>
+              <div class="rx-actions"><a class="city-source" href="#heizao" aria-label="查看黑枣图鉴">图鉴 ↑</a><button type="button" class="add-note" aria-label="记一笔，黑枣" hidden>记一笔</button></div>
             </li>
-            <li>
+            <li id="rx-fabanxia">
               <div class="rx-name"><strong>法半夏</strong></div>
               <div class="rx-codes"><span>LanWC-3</span></div>
-              <div class="rx-actions"><a class="city-source" href="https://zybb.njucm.edu.cn/yaocai_pic_list.asp?leibie=2&amp;ycid=44" target="_blank" rel="noreferrer" aria-label="法半夏，图鉴（新窗口）">图鉴 ↗</a><button type="button" class="add-note" aria-label="记一笔，法半夏" hidden>记一笔</button></div>
+              <div class="rx-actions"><a class="city-source" href="#fabanxia" aria-label="查看法半夏图鉴">图鉴 ↑</a><button type="button" class="add-note" aria-label="记一笔，法半夏" hidden>记一笔</button></div>
             </li>
-            <li>
+            <li id="rx-tianhuafen">
               <div class="rx-name"><strong>天花粉</strong><small>花粉</small></div>
               <div class="rx-codes"><span>LanWC-4</span></div>
-              <div class="rx-actions"><a class="city-source" href="https://zybb.njucm.edu.cn/yaocai_info.asp?unid=36" target="_blank" rel="noreferrer" aria-label="天花粉，图鉴（新窗口）">图鉴 ↗</a><button type="button" class="add-note" aria-label="记一笔，天花粉" hidden>记一笔</button></div>
+              <div class="rx-actions"><a class="city-source" href="#tianhuafen" aria-label="查看天花粉图鉴">图鉴 ↑</a><button type="button" class="add-note" aria-label="记一笔，天花粉" hidden>记一笔</button></div>
             </li>
-            <li>
+            <li id="rx-chantui">
               <div class="rx-name"><strong>蝉蜕</strong><small>蝉退、蝉衣</small></div>
               <div class="rx-codes"><span>LanWC-5</span></div>
-              <div class="rx-actions"><a class="city-source" href="https://zybb.njucm.edu.cn/yaocai_info.asp?unid=251" target="_blank" rel="noreferrer" aria-label="蝉蜕，图鉴（新窗口）">图鉴 ↗</a><button type="button" class="add-note" aria-label="记一笔，蝉蜕" hidden>记一笔</button></div>
+              <div class="rx-actions"><a class="city-source" href="#chantui" aria-label="查看蝉蜕图鉴">图鉴 ↑</a><button type="button" class="add-note" aria-label="记一笔，蝉蜕" hidden>记一笔</button></div>
             </li>
-            <li>
+            <li id="rx-gangmeigen">
               <div class="rx-name"><strong>岗梅根</strong></div>
               <div class="rx-codes"><span>LanWC-5</span></div>
-              <div class="rx-actions"><a class="city-source" href="https://zybb.njucm.edu.cn/yaocai_info.asp?unid=492" target="_blank" rel="noreferrer" aria-label="岗梅根，图鉴（新窗口）">图鉴 ↗</a><button type="button" class="add-note" aria-label="记一笔，岗梅根" hidden>记一笔</button></div>
+              <div class="rx-actions"><a class="city-source" href="#gangmeigen" aria-label="查看岗梅根图鉴">图鉴 ↑</a><button type="button" class="add-note" aria-label="记一笔，岗梅根" hidden>记一笔</button></div>
             </li>
-            <li>
+            <li id="rx-baizhi">
               <div class="rx-name"><strong>白芷</strong></div>
               <div class="rx-codes"><span>LanWC-6</span></div>
-              <div class="rx-actions"><a class="city-source" href="https://zybb.njucm.edu.cn/yaocai_info.asp?unid=25" target="_blank" rel="noreferrer" aria-label="白芷，图鉴（新窗口）">图鉴 ↗</a><button type="button" class="add-note" aria-label="记一笔，白芷" hidden>记一笔</button></div>
+              <div class="rx-actions"><a class="city-source" href="#baizhi" aria-label="查看白芷图鉴">图鉴 ↑</a><button type="button" class="add-note" aria-label="记一笔，白芷" hidden>记一笔</button></div>
             </li>
-            <li>
+            <li id="rx-qianghuo">
               <div class="rx-name"><strong>羌活</strong></div>
               <div class="rx-codes"><span>LanWC-6</span></div>
-              <div class="rx-actions"><a class="city-source" href="https://zybb.njucm.edu.cn/yaocai_info.asp?unid=79" target="_blank" rel="noreferrer" aria-label="羌活，图鉴（新窗口）">图鉴 ↗</a><button type="button" class="add-note" aria-label="记一笔，羌活" hidden>记一笔</button></div>
+              <div class="rx-actions"><a class="city-source" href="#qianghuo" aria-label="查看羌活图鉴">图鉴 ↑</a><button type="button" class="add-note" aria-label="记一笔，羌活" hidden>记一笔</button></div>
             </li>
-            <li>
+            <li id="rx-chuanxiong">
               <div class="rx-name"><strong>川芎</strong></div>
               <div class="rx-codes"><span>LanWC-6</span></div>
-              <div class="rx-actions"><a class="city-source" href="https://zybb.njucm.edu.cn/yaocai_info.asp?unid=27" target="_blank" rel="noreferrer" aria-label="川芎，图鉴（新窗口）">图鉴 ↗</a><button type="button" class="add-note" aria-label="记一笔，川芎" hidden>记一笔</button></div>
+              <div class="rx-actions"><a class="city-source" href="#chuanxiong" aria-label="查看川芎图鉴">图鉴 ↑</a><button type="button" class="add-note" aria-label="记一笔，川芎" hidden>记一笔</button></div>
             </li>
-            <li>
+            <li id="rx-huajuhongtai">
               <div class="rx-name"><strong>化橘红胎</strong><small>化橘红</small></div>
               <div class="rx-codes"><span>LanWC-7</span></div>
-              <div class="rx-actions"><a class="city-source" href="https://bowuguan.bucm.edu.cn/bwgxw/221c2958cb364266b42c5ba41737bbf1.htm" target="_blank" rel="noreferrer" aria-label="化橘红胎，图鉴（新窗口）">图鉴 ↗</a><button type="button" class="add-note" aria-label="记一笔，化橘红胎" hidden>记一笔</button></div>
+              <div class="rx-actions"><a class="city-source" href="#huajuhongtai" aria-label="查看化橘红胎图鉴">图鉴 ↑</a><button type="button" class="add-note" aria-label="记一笔，化橘红胎" hidden>记一笔</button></div>
             </li>
           </ul>
         </section>
@@ -476,7 +1225,7 @@
             </li>
           </ul>
         </section>
-        <p class="plant-caution">图鉴链接供对照原药材，具体炮制品以药名为准。药方仅作记录，请勿照方用药。</p>
+        <p class="plant-caution">选择药名旁的「图鉴」可查看对应药材。药方仅作记录，请勿照方用药。</p>
       </section>
       <section class="city-culture" id="notes" aria-labelledby="notes-title" hidden>
         <div class="notes-heading">
@@ -504,7 +1253,7 @@
         <form method="dialog"><button type="submit" class="btn">关闭</button></form>
       </header>
       <img alt="">
-      <p>摄影　<a id="photo-source" target="_blank" rel="noreferrer"></a> · <a id="photo-license" target="_blank" rel="noreferrer"></a> · 已缩放并转为 WebP</p>
+      <p>图源　<a id="photo-source" target="_blank" rel="noreferrer"></a> · <a id="photo-license" target="_blank" rel="noreferrer"></a> · 缩放转为 WebP，缩略图局部取景</p>
     </dialog>
     <footer class="city-footer">
       <a href="../#plants-and-herbs">返回植物与中药栏目</a>
