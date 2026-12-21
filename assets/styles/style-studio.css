@@ -738,44 +738,20 @@
   font-size: .82rem;
 }
 
-.studio-wardrobe-keyword-results {
+.studio-wardrobe-bing-results {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.4rem), 1fr));
-  gap: .45rem;
-  margin: 0 0 .45rem;
-  padding: 0;
-  list-style: none;
+  gap: .5rem;
+  justify-items: start;
+  margin-top: .55rem;
 }
 
-.studio-wardrobe-keyword [hidden] { display: none; }
+.studio-wardrobe-bing-results[hidden] { display: none; }
 
-.studio-keyword-card {
-  display: flex;
-  flex-direction: column;
-  gap: .3rem;
-  min-width: 0;
-  padding: .42rem;
-  border: 1px solid var(--line);
-  border-radius: .4rem;
-  background: var(--paper);
-  overflow-wrap: anywhere;
-}
-
-.studio-keyword-card img {
+#studio-wardrobe-bing-frame {
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: contain;
-  border-radius: .24rem;
-  background: var(--soft);
-}
-
-.studio-keyword-card strong { font-size: .78rem; }
-.studio-keyword-card .city-source { font-size: .72rem; }
-
-.studio-keyword-card .btn {
-  min-height: 2.05rem;
-  margin-top: auto;
-  padding: .2rem .38rem;
-  font-size: .77rem;
+  height: clamp(20rem, 55vh, 33rem);
+  border: 1px solid var(--line);
+  border-radius: .45rem;
+  background: var(--paper);
 }

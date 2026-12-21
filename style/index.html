@@ -8,11 +8,11 @@
   <title>穿搭和配色 | Life Coach</title>
   <link rel="stylesheet" href="../assets/styles/site.css?v=20261220-map-palette">
   <link rel="stylesheet" href="../assets/styles/chongqing-history.css?v=20261216-industry-context">
-  <link rel="stylesheet" href="../assets/styles/style-studio.css?v=bing-image-paste">
+  <link rel="stylesheet" href="../assets/styles/style-studio.css?v=bing-inline">
   <script src="../assets/scripts/daylight-theme.js?v=daylight-compass" defer></script>
-  <script src="../assets/scripts/style-wardrobe.js?v=bing-image-paste" defer></script>
+  <script src="../assets/scripts/style-wardrobe.js?v=bing-inline" defer></script>
   <script src="../assets/scripts/style-measurements.js?v=garment-import" defer></script>
-  <script src="../assets/scripts/style-garment-import.js?v=bing-image-paste" defer></script>
+  <script src="../assets/scripts/style-garment-import.js?v=bing-inline" defer></script>
   <script src="../assets/scripts/style-studio.js?v=wardrobe-image-search" defer></script>
 </head>
 <body class="city-history">
@@ -370,14 +370,14 @@
                   <label for="studio-wardrobe-keyword">用关键词找衣物</label>
                   <div class="studio-import-row">
                     <input id="studio-wardrobe-keyword" type="search" maxlength="100" placeholder="例如始祖鸟冲锋衣、拉夫劳伦毛衣" autocomplete="off" required>
-                    <div class="studio-actions">
-                      <button class="btn" type="submit">搜索参考图</button>
-                      <a class="btn ghost" id="studio-wardrobe-keyword-bing" href="https://www.bing.com/images" target="_blank" rel="noopener noreferrer">去 Bing 选图</a>
-                    </div>
+                    <button class="btn" type="submit">搜索 Bing 图片</button>
                   </div>
                 </form>
-                <p class="studio-status" id="studio-wardrobe-keyword-status" role="status" aria-atomic="true"></p>
-                <ul class="studio-wardrobe-keyword-results" id="studio-wardrobe-keyword-results" role="list" aria-label="参考图片" hidden></ul>
+                <div class="studio-wardrobe-bing-results" id="studio-wardrobe-bing-results" hidden>
+                  <iframe id="studio-wardrobe-bing-frame" title="Bing 图片搜索结果" loading="lazy"
+                    referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"></iframe>
+                  <a class="btn ghost" id="studio-wardrobe-keyword-bing" href="https://www.bing.com/images" target="_blank" rel="noopener noreferrer">在 Bing 看更多</a>
+                </div>
               </div>
               <div class="studio-wardrobe-import-sources">
                 <form id="studio-wardrobe-import-url-form">
