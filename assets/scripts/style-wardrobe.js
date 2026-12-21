@@ -98,14 +98,16 @@
     const urlSubmit = urlForm.querySelector('button[type="submit"]');
     const keywordForm = document.getElementById('studio-wardrobe-keyword-form');
     const keyword = document.getElementById('studio-wardrobe-keyword');
-    const keywordReferences = importer.querySelectorAll('[data-wardrobe-reference]');
-    const bingResults = document.getElementById('studio-wardrobe-bing-results');
-    const bingFrame = document.getElementById('studio-wardrobe-bing-frame');
+    const keywordStatus = document.getElementById('studio-wardrobe-keyword-status');
+    const keywordResults = document.getElementById('studio-wardrobe-keyword-results');
+    const keywordSamples = document.getElementById('studio-wardrobe-keyword-samples').content;
     const bing = document.getElementById('studio-wardrobe-keyword-bing');
+    const brand = document.getElementById('studio-wardrobe-keyword-brand');
     const { readSource, match, photoCanvas, bingImageSource, uploadLimit } = window.styleGarmentImport;
     const imageType = /^image\/(?:jpeg|png|webp)$/i;
     const copyFromBing = '在 Bing 右键复制这张图片，再回来点「粘贴图片」。';
     let bingKeywords = '';
+    let searchRequest;
     let activeRequest;
     let draft;
     let saving = false;
@@ -140,7 +142,7 @@
       showPreview();
     }
 
-    async function importPiece({ file, link, keywords }) {
+    async function importPiece({ file, link, keywords, sourcePage }) {
       if (saving) return;
       clearDraft();
       if (file && file.size > uploadLimit) {
@@ -177,7 +179,7 @@
             : '这个链接读不到衣物图片。可以复制图片再粘贴，或上传截图。';
           return;
         }
-        draft = { sourceUrl: link };
+        draft = { sourceUrl: sourcePage || link };
         garment.value = detected.garment;
         color.value = detected.color || current.color;
         result.hidden = false;
@@ -202,37 +204,115 @@
       'montbell-shell': /^(?:mont[\s-]*bell|モンベル|蒙贝尔|梦倍路)\s*(?:冲锋衣|衝鋒衣|防[雨水]外套|(?:storm cruiser|rain|shell)(?: jacket)?)$/i,
     };
 
-    for (const shortcut of keywordForm.querySelectorAll('[data-wardrobe-keyword]')) {
-      shortcut.addEventListener('click', () => {
-        keyword.value = shortcut.dataset.wardrobeKeyword;
-        keywordForm.requestSubmit();
-      });
+    function updateBing() {
+      const terms = keyword.value.trim();
+      const target = new URL('https://www.bing.com/images');
+      if (terms) {
+        target.pathname += '/search';
+        target.searchParams.set('q', terms);
+      }
+      bing.href = target.href;
     }
 
-    for (const reference of keywordReferences) {
-      const image = reference.querySelector('[data-reference-image]');
-      reference.querySelector('button')?.addEventListener('click', async () => {
-        await importPiece({ link: image.src, keywords: reference.querySelector('strong').textContent });
-        if (!result.hidden) result.scrollIntoView({ block: 'nearest' });
-      });
+    function showSearchCards(candidates, keywords) {
+      keywordResults.replaceChildren(...candidates.map(candidate => {
+        const card = document.createElement('li');
+        card.className = 'studio-keyword-card';
+
+        const pick = document.createElement('button');
+        pick.className = 'studio-keyword-pick';
+        pick.type = 'button';
+        pick.setAttribute('aria-label', '用这张图：' + candidate.title);
+        const image = document.createElement('img');
+        image.alt = '';
+        image.loading = 'lazy';
+        image.decoding = 'async';
+        image.referrerPolicy = 'no-referrer';
+        image.src = candidate.image;
+        const title = document.createElement('span');
+        title.textContent = candidate.title;
+        pick.append(image, title);
+        pick.addEventListener('click', async () => {
+          await importPiece({
+            link: image.src,
+            keywords: keywords + ' ' + candidate.title,
+            sourcePage: candidate.source,
+          });
+          if (!result.hidden) result.scrollIntoView({ block: 'nearest' });
+        });
+
+        const attribution = document.createElement('div');
+        attribution.className = 'studio-keyword-attribution';
+        const source = document.createElement('a');
+        source.className = 'city-source';
+        source.href = candidate.source;
+        source.target = '_blank';
+        source.rel = 'noopener noreferrer';
+        source.textContent = [candidate.provider, candidate.creator].filter(Boolean).join(' · ');
+        attribution.append(source);
+        if (candidate.license) {
+          const license = document.createElement(candidate.licenseUrl ? 'a' : 'span');
+          if (candidate.licenseUrl) {
+            license.href = candidate.licenseUrl;
+            license.target = '_blank';
+            license.rel = 'noopener noreferrer';
+          }
+          license.textContent = candidate.license;
+          attribution.append(license);
+        }
+        card.append(pick, attribution);
+        return card;
+      }));
+      keywordResults.hidden = candidates.length === 0;
     }
 
-    keywordForm.addEventListener('submit', event => {
+    keyword.addEventListener('input', updateBing);
+    bing.addEventListener('click', () => {
+      updateBing();
+      bingKeywords = keyword.value.trim();
+      status.textContent = copyFromBing;
+    });
+
+    keywordForm.addEventListener('submit', async event => {
       event.preventDefault();
       const keywords = keyword.value.trim();
       if (!keywords || saving) return;
 
-      const target = new URL('https://www.bing.com/images/search');
-      target.searchParams.set('q', keywords);
       bingKeywords = keywords;
-      bing.href = target.href;
-      for (const reference of keywordReferences) {
-        reference.hidden = !referencePatterns[reference.dataset.wardrobeReference].test(keywords);
-        const image = reference.querySelector('[data-reference-image]');
-        if (!reference.hidden && image && !image.hasAttribute('src')) image.src = image.dataset.referenceImage;
+      updateBing();
+      brand.hidden = !referencePatterns['montbell-shell'].test(keywords);
+      searchRequest?.abort();
+      const request = new AbortController();
+      searchRequest = request;
+      const sample = Array.from(keywordSamples.querySelectorAll('[data-reference]'))
+        .find(link => referencePatterns[link.dataset.reference].test(keywords));
+      const samples = sample ? [{
+        image: new URL(sample.dataset.image, location.href).href,
+        title: sample.textContent,
+        source: sample.href,
+        provider: 'Wikimedia Commons',
+        creator: 'Posywulausilsma LUOA',
+        license: 'CC BY-SA 4.0 · WebP 转存',
+        licenseUrl: sample.dataset.license,
+      }] : [];
+      showSearchCards(samples, keywords);
+      keywordStatus.textContent = '正在搜索参考图…';
+      try {
+        const matches = await window.styleGarmentSearch.search(keywords, request.signal);
+        if (request.signal.aborted) return;
+        const cards = [...samples, ...matches.filter(match => match.source !== sample?.href)].slice(0, 8);
+        if (matches.length) showSearchCards(cards, keywords);
+        keywordStatus.textContent = cards.length
+          ? '点一张图生成 Q 版预览。'
+          : '没找到匹配的参考图。可以换个关键词，或去 Bing 查找后粘贴图片。';
+      } catch {
+        if (request.signal.aborted) return;
+        keywordStatus.textContent = samples.length
+          ? '可先点这张参考图。'
+          : '图片搜索暂时不可用。可以去 Bing 查找后粘贴图片。';
+      } finally {
+        if (searchRequest === request) searchRequest = null;
       }
-      bingResults.hidden = false;
-      if (bingFrame.getAttribute('src') !== target.href) bingFrame.src = target.href;
     });
 
     urlForm.addEventListener('submit', event => {
