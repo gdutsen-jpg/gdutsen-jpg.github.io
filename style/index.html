@@ -8,11 +8,11 @@
   <title>穿搭和配色 | Life Coach</title>
   <link rel="stylesheet" href="../assets/styles/site.css?v=20261220-map-palette">
   <link rel="stylesheet" href="../assets/styles/chongqing-history.css?v=20261216-industry-context">
-  <link rel="stylesheet" href="../assets/styles/style-studio.css?v=bing-inline">
+  <link rel="stylesheet" href="../assets/styles/style-studio.css?v=wardrobe-brand-shortcuts">
   <script src="../assets/scripts/daylight-theme.js?v=daylight-compass" defer></script>
-  <script src="../assets/scripts/style-wardrobe.js?v=bing-inline" defer></script>
+  <script src="../assets/scripts/style-wardrobe.js?v=wardrobe-brand-shortcuts" defer></script>
   <script src="../assets/scripts/style-measurements.js?v=garment-import" defer></script>
-  <script src="../assets/scripts/style-garment-import.js?v=bing-inline" defer></script>
+  <script src="../assets/scripts/style-garment-import.js?v=wardrobe-brand-shortcuts" defer></script>
   <script src="../assets/scripts/style-studio.js?v=wardrobe-image-search" defer></script>
 </head>
 <body class="city-history">
@@ -372,7 +372,37 @@
                     <input id="studio-wardrobe-keyword" type="search" maxlength="100" placeholder="例如始祖鸟冲锋衣、拉夫劳伦毛衣" autocomplete="off" required>
                     <button class="btn" type="submit">搜索 Bing 图片</button>
                   </div>
+                  <div class="studio-actions studio-keyword-shortcuts" role="group" aria-label="常用关键词">
+                    <button class="btn ghost" type="button" data-wardrobe-keyword="优衣库 T 恤">优衣库 T 恤</button>
+                    <button class="btn ghost" type="button" data-wardrobe-keyword="优衣库衬衫">优衣库衬衫</button>
+                    <button class="btn ghost" type="button" data-wardrobe-keyword="Montbell 冲锋衣">Montbell 冲锋衣</button>
+                  </div>
                 </form>
+                <div class="studio-keyword-reference" data-wardrobe-reference="uniqlo-tee" hidden>
+                  <img data-reference-image="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/HK_TKO_%E5%B0%87%E8%BB%8D%E6%BE%B3_Tseung_Kwan_O_PopCorn_mall_shop_Uniqlo_Clothing_color_code_74_Purple_Crew_neck_Short_sleeve_Tee-shirt_China_July_2022_Px3.jpg/330px-HK_TKO_%E5%B0%87%E8%BB%8D%E6%BE%B3_Tseung_Kwan_O_PopCorn_mall_shop_Uniqlo_Clothing_color_code_74_Purple_Crew_neck_Short_sleeve_Tee-shirt_China_July_2022_Px3.jpg" alt="" loading="lazy" width="64" height="64">
+                  <div>
+                    <strong>优衣库紫色圆领短袖 T 恤</strong>
+                    <div class="studio-actions">
+                      <button class="btn ghost" type="button">用这张图</button>
+                      <a class="city-source" href="https://commons.wikimedia.org/wiki/File:HK_TKO_%E5%B0%87%E8%BB%8D%E6%BE%B3_Tseung_Kwan_O_PopCorn_mall_shop_Uniqlo_Clothing_color_code_74_Purple_Crew_neck_Short_sleeve_Tee-shirt_China_July_2022_Px3.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons · Posywulausilsma LUOA</a>
+                      <a class="city-source" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>
+                    </div>
+                  </div>
+                </div>
+                <div class="studio-keyword-reference" data-wardrobe-reference="uniqlo-shirt" hidden>
+                  <img data-reference-image="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/HK_TKO_%E5%B0%87%E8%BB%8D%E6%BE%B3_Tseung_Kwan_O_PopCorn_mall_shop_Uniqlo_Clothing_color_code_64_Blue_Boradcloth_Long_sleeve_shirt_China_vertical_striped_July_2022_Px3.jpg/330px-HK_TKO_%E5%B0%87%E8%BB%8D%E6%BE%B3_Tseung_Kwan_O_PopCorn_mall_shop_Uniqlo_Clothing_color_code_64_Blue_Boradcloth_Long_sleeve_shirt_China_vertical_striped_July_2022_Px3.jpg" alt="" loading="lazy" width="64" height="64">
+                  <div>
+                    <strong>优衣库蓝色竖条纹长袖衬衫</strong>
+                    <div class="studio-actions">
+                      <button class="btn ghost" type="button">用这张图</button>
+                      <a class="city-source" href="https://commons.wikimedia.org/wiki/File:HK_TKO_%E5%B0%87%E8%BB%8D%E6%BE%B3_Tseung_Kwan_O_PopCorn_mall_shop_Uniqlo_Clothing_color_code_64_Blue_Boradcloth_Long_sleeve_shirt_China_vertical_striped_July_2022_Px3.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons · Posywulausilsma LUOA</a>
+                      <a class="city-source" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>
+                    </div>
+                  </div>
+                </div>
+                <div class="studio-keyword-reference" data-wardrobe-reference="montbell-shell" hidden>
+                  <a class="city-source" href="https://www.montbell.com/_assets/manual/newsletter/2025/0905/storm-cruiser_us.html" target="_blank" rel="noopener noreferrer">Montbell 官网 · Storm Cruiser 冲锋衣</a>
+                </div>
                 <div class="studio-wardrobe-bing-results" id="studio-wardrobe-bing-results" hidden>
                   <iframe id="studio-wardrobe-bing-frame" title="Bing 图片搜索结果" loading="lazy"
                     referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"></iframe>

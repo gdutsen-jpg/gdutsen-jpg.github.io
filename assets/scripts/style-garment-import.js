@@ -6,7 +6,7 @@
   const photoExtension = /\.(?:jpe?g|png|webp|avif|gif|bmp)$/i;
 
   const styleHints = [
-    ['outerwear', 'hardshell', /冲锋衣|硬壳|\b(?:hard\s*shell|rain\s*shell|shell\s+jacket|gore\s*tex)\b/i],
+    ['outerwear', 'hardshell', /冲锋衣|衝鋒衣|硬壳|防[雨水]外套|\b(?:hard\s*shell|rain\s*(?:shell|jacket)|shell\s+jacket|storm cruiser|gore\s*tex)\b/i],
     ['top', 'cable-sweater', /绞花|麻花(?:针织|毛衣)|\bcable\s*(?:knit|knitted)\b/i],
     ['outerwear', 'knit-zip', /拉链针织|针织[^，。]{0,10}拉链|(?:zip(?:pered)?|zip up)\s+(?:knit|cardigan)|(?:knit|cardigan)\b.{0,18}\bzip/i],
     ['pants', 'pinstripe-wide', /细条纹阔腿裤|条纹(?:西裤|长裤)|\bpinstripe(?:d|s)?\b/i],

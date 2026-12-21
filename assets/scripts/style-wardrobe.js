@@ -98,6 +98,7 @@
     const urlSubmit = urlForm.querySelector('button[type="submit"]');
     const keywordForm = document.getElementById('studio-wardrobe-keyword-form');
     const keyword = document.getElementById('studio-wardrobe-keyword');
+    const keywordReferences = importer.querySelectorAll('[data-wardrobe-reference]');
     const bingResults = document.getElementById('studio-wardrobe-bing-results');
     const bingFrame = document.getElementById('studio-wardrobe-bing-frame');
     const bing = document.getElementById('studio-wardrobe-keyword-bing');
@@ -195,6 +196,26 @@
     }
 
 
+    const referencePatterns = {
+      'uniqlo-tee': /^(?:优衣库|優衣庫|uniqlo|ユニクロ)\s*(?:t\s*-?\s*(?:恤|shirts?)|短袖)$/i,
+      'uniqlo-shirt': /^(?:优衣库|優衣庫|uniqlo|ユニクロ)\s*(?:衬衫|襯衫|shirts?)$/i,
+      'montbell-shell': /^(?:mont[\s-]*bell|モンベル|蒙贝尔|梦倍路)\s*(?:冲锋衣|衝鋒衣|防[雨水]外套|(?:storm cruiser|rain|shell)(?: jacket)?)$/i,
+    };
+
+    for (const shortcut of keywordForm.querySelectorAll('[data-wardrobe-keyword]')) {
+      shortcut.addEventListener('click', () => {
+        keyword.value = shortcut.dataset.wardrobeKeyword;
+        keywordForm.requestSubmit();
+      });
+    }
+
+    for (const reference of keywordReferences) {
+      const image = reference.querySelector('[data-reference-image]');
+      reference.querySelector('button')?.addEventListener('click', () => {
+        importPiece({ link: image.dataset.referenceImage, keywords: reference.querySelector('strong').textContent });
+      });
+    }
+
     keywordForm.addEventListener('submit', event => {
       event.preventDefault();
       const keywords = keyword.value.trim();
@@ -204,6 +225,11 @@
       target.searchParams.set('q', keywords);
       bingKeywords = keywords;
       bing.href = target.href;
+      for (const reference of keywordReferences) {
+        reference.hidden = !referencePatterns[reference.dataset.wardrobeReference].test(keywords);
+        const image = reference.querySelector('[data-reference-image]');
+        if (!reference.hidden && image && !image.hasAttribute('src')) image.src = image.dataset.referenceImage;
+      }
       bingResults.hidden = false;
       if (bingFrame.getAttribute('src') !== target.href) bingFrame.src = target.href;
     });

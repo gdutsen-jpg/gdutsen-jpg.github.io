@@ -738,6 +738,32 @@
   font-size: .82rem;
 }
 
+.studio-keyword-shortcuts { margin-top: .4rem; }
+
+#studio-wardrobe-keyword-form .studio-keyword-shortcuts .btn {
+  min-height: 2rem;
+  padding: .22rem .5rem;
+  font-size: .78rem;
+}
+
+.studio-keyword-reference {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  margin-top: .6rem;
+  font-size: .82rem;
+}
+
+.studio-keyword-reference[hidden] { display: none; }
+
+.studio-keyword-reference img {
+  flex: none;
+  object-fit: cover;
+  border-radius: .3rem;
+}
+
+.studio-keyword-reference .city-source { font-size: .75rem; }
+
 .studio-wardrobe-bing-results {
   display: grid;
   gap: .5rem;
