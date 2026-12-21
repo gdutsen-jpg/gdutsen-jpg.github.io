@@ -5,7 +5,13 @@
   if (!root) return;
   const byId = id => document.getElementById(id);
   const apiOrigin = 'https://gomoku-album-admin.gomoku-admin-sync-29856e6495364ba9b60860d816411c48.workers.dev';
-  const publishedOrigins = new Set(['http://www.wzqls.online', 'https://www.wzqls.online', 'https://gdutsen-jpg.github.io']);
+  const publishedOrigins = new Set([
+    'http://www.lifcoach.online',
+    'https://www.lifcoach.online',
+    'http://www.wzqls.online',
+    'https://www.wzqls.online',
+    'https://gdutsen-jpg.github.io',
+  ]);
   const storageKey = 'gomoku-album-game';
   const pendingKey = storageKey + '-joining';
   const roomPattern = /^[0-9a-f]{24}$/;

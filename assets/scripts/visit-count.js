@@ -2,6 +2,8 @@
   'use strict';
 
   const origins = new Set([
+    'http://www.lifcoach.online',
+    'https://www.lifcoach.online',
     'http://www.wzqls.online',
     'https://www.wzqls.online',
     'https://gdutsen-jpg.github.io',
