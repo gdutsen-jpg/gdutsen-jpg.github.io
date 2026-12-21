@@ -8,12 +8,12 @@
   <title>穿搭和配色 | Life Coach</title>
   <link rel="stylesheet" href="../assets/styles/site.css?v=20261220-map-palette">
   <link rel="stylesheet" href="../assets/styles/chongqing-history.css?v=20261216-industry-context">
-  <link rel="stylesheet" href="../assets/styles/style-studio.css?v=wardrobe-layers">
+  <link rel="stylesheet" href="../assets/styles/style-studio.css?v=wardrobe-direct-import">
   <script src="../assets/scripts/daylight-theme.js?v=daylight-compass" defer></script>
-  <script src="../assets/scripts/style-wardrobe.js?v=wardrobe-layers" defer></script>
+  <script src="../assets/scripts/style-wardrobe.js?v=wardrobe-direct-import" defer></script>
   <script src="../assets/scripts/style-measurements.js?v=garment-import" defer></script>
-  <script src="../assets/scripts/style-garment-import.js?v=shoe-styles" defer></script>
-  <script src="../assets/scripts/style-studio.js?v=save-try-on" defer></script>
+  <script src="../assets/scripts/style-garment-import.js?v=wardrobe-direct-import" defer></script>
+  <script src="../assets/scripts/style-studio.js?v=wardrobe-direct-import" defer></script>
 </head>
 <body class="city-history">
   <div class="city-shell city-with-toc">
@@ -330,6 +330,38 @@
         <section class="studio-card studio-wardrobe" id="wardrobe" aria-labelledby="studio-wardrobe-title">
           <h3 id="studio-wardrobe-title">电子衣橱</h3>
           <p class="studio-muted">点「试穿」把单品穿到小人身上。内搭和外套可以同时穿，同类单品会互相替换。</p>
+          <details id="wardrobe-import" class="studio-wardrobe-import">
+            <summary>导入图片或链接</summary>
+            <div class="studio-wardrobe-import-body">
+              <div class="studio-wardrobe-import-sources">
+                <form id="studio-wardrobe-import-url-form">
+                  <label for="studio-wardrobe-import-url">商品链接或图片地址</label>
+                  <div class="studio-import-row">
+                    <input id="studio-wardrobe-import-url" type="url" placeholder="https://…" autocomplete="url" required>
+                    <button class="btn" type="submit">导入链接</button>
+                  </div>
+                </form>
+                <div class="studio-actions">
+                  <input class="studio-upload" id="studio-wardrobe-import-photo" type="file" accept="image/jpeg,image/png,image/webp">
+                  <label class="btn" for="studio-wardrobe-import-photo">导入图片</label>
+                </div>
+              </div>
+              <p class="studio-status" id="studio-wardrobe-import-status" role="status" aria-atomic="true">每次导入一件衣物，适合单品照或商品截图。</p>
+              <form id="studio-wardrobe-import-result" class="studio-wardrobe-import-result" hidden>
+                <img class="studio-item-preview" id="studio-wardrobe-import-preview" width="104" height="104" alt="Q 版单品预览">
+                <div class="studio-wardrobe-fields studio-wardrobe-import-fields">
+                  <label>部位 <select id="studio-wardrobe-import-garment" required></select></label>
+                  <label>款式 <select id="studio-wardrobe-import-style" required></select></label>
+                  <label>颜色 <input id="studio-wardrobe-import-color" type="color" value="#fafafa"></label>
+                  <label>单品名称（选填） <input id="studio-wardrobe-import-name" type="text" maxlength="60" autocomplete="off"></label>
+                </div>
+                <div class="studio-actions studio-wardrobe-import-actions">
+                  <button class="btn ghost" id="studio-wardrobe-import-cancel" type="button">取消</button>
+                  <button class="btn primary" id="studio-wardrobe-import-save" type="submit">存入衣橱</button>
+                </div>
+              </form>
+            </div>
+          </details>
           <div class="studio-wardrobe-picking">
             <div class="studio-wardrobe-preview" id="studio-wardrobe-preview">
               <svg viewBox="0 -44 216 364" role="img" aria-label="当前叠穿的小人预览">

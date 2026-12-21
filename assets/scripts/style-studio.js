@@ -161,19 +161,12 @@
 
   async function showPhoto(blob, resizeUpload = false, signal) {
     const version = ++referenceVersion;
-    const image = new Image();
-    const source = blob ? URL.createObjectURL(blob) : '../assets/images/style/outfit-reference.webp';
+    const source = blob || '../assets/images/style/outfit-reference.webp';
     loadingPhoto = true;
     updateSaveButton();
     studio.dispatchEvent(new Event('style-studio-photo-change'));
     try {
-      image.src = source;
-      await image.decode();
-      const scale = Math.min(1, 1200 / Math.max(image.naturalWidth, image.naturalHeight));
-      const preview = document.createElement('canvas');
-      preview.width = Math.max(1, Math.round(image.naturalWidth * scale));
-      preview.height = Math.max(1, Math.round(image.naturalHeight * scale));
-      preview.getContext('2d').drawImage(image, 0, 0, preview.width, preview.height);
+      const preview = await window.styleGarmentImport.photoCanvas(source);
       const storedPhoto = resizeUpload
         ? await new Promise(resolve => preview.toBlob(resolve, 'image/webp', 0.86))
         : blob;
@@ -191,7 +184,6 @@
         : 'AI 生成的衣物示例图。点照片可以取色。';
       return true;
     } finally {
-      if (blob) URL.revokeObjectURL(source);
       if (version === referenceVersion) {
         loadingPhoto = false;
         updateSaveButton();
@@ -266,7 +258,7 @@
     const [file] = photoInput.files;
     photoInput.value = '';
     if (!file) return;
-    if (file.size > 24 * 1024 * 1024) {
+    if (file.size > window.styleGarmentImport.uploadLimit) {
       reportImport('请选择小于 24 MB 的图片。');
       return;
     }

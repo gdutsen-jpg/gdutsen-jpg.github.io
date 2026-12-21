@@ -1,10 +1,13 @@
 (() => {
   const photoLimit = 12 * 1024 * 1024;
+  const uploadLimit = 24 * 1024 * 1024;
   const pageLimit = 2 * 1024 * 1024;
   const photoType = /^image\/(?:jpeg|png|webp|avif|gif|bmp)$/i;
   const photoExtension = /\.(?:jpe?g|png|webp|avif|gif|bmp)$/i;
 
   const styleHints = [
+    ['outerwear', 'knit-zip', /拉链针织|针织[^，。]{0,10}拉链|(?:zip(?:pered)?|zip up)\s+(?:knit|cardigan)|(?:knit|cardigan)\b.{0,18}\bzip/i],
+    ['pants', 'pinstripe-wide', /细条纹阔腿裤|条纹(?:西裤|长裤)|\bpinstripe(?:d|s)?\b/i],
     ['outerwear', 'coat', /大衣|风衣|羽绒服|\b(?:trench\s*coat|overcoat|long\s+coat|puffer\s+coat|coats?)\b/i],
     ['outerwear', 'jacket', /夹克|外套|冲锋衣|\b(?:jackets?|blazers?|windbreakers?|parkas?|overshirts?)\b/i],
     ['hat', 'beanie', /针织帽|毛线帽|冷帽|\b(?:beanies?|knit\s+hats?|watch\s+caps?)\b/i],
@@ -360,5 +363,22 @@
     return { garment, style, color: color || namedColor(source), styleMatched: Boolean(styleMatch) };
   }
 
-  window.styleGarmentImport = { readSource, match };
+  async function photoCanvas(input) {
+    const objectUrl = input instanceof Blob ? URL.createObjectURL(input) : null;
+    const image = new Image();
+    try {
+      image.src = objectUrl || input;
+      await image.decode();
+      const scale = Math.min(1, 1200 / Math.max(image.naturalWidth, image.naturalHeight));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+      canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+      canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
+      return canvas;
+    } finally {
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+    }
+  }
+
+  window.styleGarmentImport = { readSource, match, photoCanvas, uploadLimit };
 })();

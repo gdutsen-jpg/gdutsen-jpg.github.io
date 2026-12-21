@@ -80,6 +80,152 @@
     await downloadImage(image, name);
   };
 
+  function initWardrobeImport({ studio, garmentNames, garmentStyles, getCurrentGarment, saveItem }) {
+    const urlForm = document.getElementById('studio-wardrobe-import-url-form');
+    const url = document.getElementById('studio-wardrobe-import-url');
+    const photo = document.getElementById('studio-wardrobe-import-photo');
+    const status = document.getElementById('studio-wardrobe-import-status');
+    const result = document.getElementById('studio-wardrobe-import-result');
+    const preview = document.getElementById('studio-wardrobe-import-preview');
+    const garment = document.getElementById('studio-wardrobe-import-garment');
+    const style = document.getElementById('studio-wardrobe-import-style');
+    const color = document.getElementById('studio-wardrobe-import-color');
+    const name = document.getElementById('studio-wardrobe-import-name');
+    const cancel = document.getElementById('studio-wardrobe-import-cancel');
+    const save = document.getElementById('studio-wardrobe-import-save');
+    const urlSubmit = urlForm.querySelector('button[type="submit"]');
+    const { readSource, match, photoCanvas, uploadLimit } = window.styleGarmentImport;
+    let activeRequest;
+    let draft;
+    let saving = false;
+
+    for (const [key, label] of Object.entries(garmentNames)) garment.add(new Option(label, key));
+
+    function pickedGarment() {
+      return { garment: garment.value, style: style.value, color: color.value };
+    }
+
+    function clearDraft() {
+      activeRequest?.abort();
+      activeRequest = null;
+      draft = null;
+      result.hidden = true;
+      preview.removeAttribute('src');
+      name.value = '';
+    }
+
+    function showPreview() {
+      name.placeholder = garmentStyles[garment.value][style.value] || '';
+      const image = garmentImage(studio, pickedGarment());
+      if (image) preview.src = image;
+      else preview.removeAttribute('src');
+      save.disabled = saving || !image;
+    }
+
+    function updateStyles(selected) {
+      style.replaceChildren(...Object.entries(garmentStyles[garment.value])
+        .filter(([key]) => key !== 'none').map(([key, label]) => new Option(label, key)));
+      if (selected) style.value = selected;
+      showPreview();
+    }
+
+    async function importPiece({ file, link }) {
+      if (saving) return;
+      clearDraft();
+      if (file && file.size > uploadLimit) {
+        status.textContent = '请选择小于 24 MB 的图片。';
+        return;
+      }
+      if (file?.type && !/^image\/(?:jpeg|png|webp)$/i.test(file.type)) {
+        status.textContent = '请选择 JPG、PNG 或 WebP 图片。';
+        return;
+      }
+      const request = new AbortController();
+      activeRequest = request;
+      status.textContent = '正在生成 Q 版预览…';
+      const current = getCurrentGarment();
+      try {
+        const source = file ? { photo: file, caption: file.name } : await readSource(link, request.signal);
+        if (request.signal.aborted) return;
+        const canvas = source.photo && await photoCanvas(source.photo).catch(error => {
+          if (file) throw error;
+          return null;
+        });
+        if (request.signal.aborted) return;
+        const detected = match(canvas, garmentStyles, current, source.caption);
+        if (!canvas && !detected.styleMatched && !detected.color) {
+          status.textContent = '这个链接读不到衣物资料。可以上传商品图或截图继续。';
+          return;
+        }
+        draft = { sourceUrl: link };
+        garment.value = detected.garment;
+        color.value = detected.color || current.color;
+        result.hidden = false;
+        updateStyles(detected.style);
+        status.textContent = canvas
+          ? '检查部位、款式和颜色，再存入衣橱。'
+          : '链接里的图片无法读取。当前预览参考链接文字，可以调整，或上传商品图取色。';
+      } catch {
+        if (request.signal.aborted) return;
+        status.textContent = link
+          ? '暂时无法使用这个链接。请试试商品图或截图。'
+          : '无法打开这张图。请选择 JPG、PNG 或 WebP 图片。';
+      } finally {
+        if (activeRequest === request) activeRequest = null;
+      }
+    }
+
+    urlForm.addEventListener('submit', event => {
+      event.preventDefault();
+      const link = sourceHref(url.value.trim());
+      if (link) importPiece({ link });
+      else {
+        clearDraft();
+        status.textContent = '请输入完整的 HTTP 或 HTTPS 链接。';
+        url.focus();
+      }
+    });
+    photo.addEventListener('change', () => {
+      const [file] = photo.files;
+      photo.value = '';
+      if (file) importPiece({ file });
+    });
+    garment.addEventListener('change', () => updateStyles());
+    style.addEventListener('change', showPreview);
+    color.addEventListener('input', showPreview);
+    color.addEventListener('change', showPreview);
+    cancel.addEventListener('click', () => {
+      clearDraft();
+      status.textContent = '';
+      url.focus();
+    });
+    result.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (!draft || saving || save.disabled) return;
+      const item = pickedGarment();
+      const entry = {
+        ...item,
+        name: name.value.trim() || garmentStyles[item.garment][item.style],
+        brand: '', model: '', photo: null,
+      };
+      if (draft.sourceUrl) entry.sourceUrl = draft.sourceUrl;
+      saving = true;
+      save.disabled = cancel.disabled = url.disabled = urlSubmit.disabled = photo.disabled = true;
+      try {
+        await saveItem(entry);
+        clearDraft();
+        url.value = '';
+        status.textContent = '已将「' + entry.name + '」存入衣橱，可在下方试穿。';
+      } catch {
+        status.textContent = '无法存入衣橱，请检查浏览器的本地存储设置后重试。';
+      } finally {
+        saving = false;
+        save.disabled = cancel.disabled = url.disabled = urlSubmit.disabled = photo.disabled = false;
+        if (!draft) url.focus();
+      }
+    });
+  }
+
   window.initStyleWardrobe = ({ studio, garmentNames, garmentStyles, getCurrentGarment, applyGarment, wardrobeData, say }) => {
     const form = document.getElementById('studio-wardrobe-form');
     const nameInput = document.getElementById('studio-wardrobe-name');
@@ -220,6 +366,17 @@
       renderItems();
     }
 
+    async function saveItem(entry, id = null) {
+      const savedId = await wardrobeData('readwrite', store => id === null ? store.add(entry) : store.put({ ...entry, id }));
+      if (filter.value !== 'all') filter.value = entry.garment;
+      try {
+        await readItems();
+      } catch {
+        items = [{ ...entry, id: savedId }, ...items.filter(item => item.id !== savedId)];
+        renderItems();
+      }
+    }
+
     form.addEventListener('submit', async event => {
       event.preventDefault();
       const { garment, style, color, photo, loading, sourceUrl } = getCurrentGarment();
@@ -234,9 +391,7 @@
       busy = true;
       syncForm();
       try {
-        await wardrobeData('readwrite', store => id === null ? store.add(entry) : store.put({ ...entry, id }));
-        if (filter.value !== 'all') filter.value = garment;
-        await readItems();
+        await saveItem(entry, id);
         resetForm();
         say(id === null ? '已将「' + name + '」存入衣橱。' : '已更新「' + name + '」。');
       } catch {
@@ -266,6 +421,7 @@
     studio.addEventListener('style-studio-photo-change', syncForm);
     studio.addEventListener('style-studio-garment-change', syncForm);
     syncForm();
+    initWardrobeImport({ studio, garmentNames, garmentStyles, getCurrentGarment, saveItem });
     readItems().catch(() => { list.textContent = '此浏览器暂时无法读取本地衣橱。'; });
   };
 })();
