@@ -49,6 +49,65 @@
     return 'rgb(' + channels.map(value => value.toFixed(2)).join(', ') + ')';
   }
 
+  let favicon;
+  let faviconContext;
+  let lastFaviconColors;
+
+  function drawFaviconNeedle(context, tipX, tipY, color) {
+    context.beginPath();
+    context.moveTo(tipX, tipY);
+    context.lineTo(13.25, 13.25);
+    context.lineTo(18.75, 18.75);
+    context.closePath();
+    context.fillStyle = color;
+    context.fill();
+  }
+
+  function showFavicon(accent, petal) {
+    const background = cssColor(accent.map(Math.round));
+    const ring = cssColor(mixColors(accent, petal, .68).map(Math.round));
+    const iconColors = background + ' ' + ring;
+    if (iconColors === lastFaviconColors) return;
+
+    if (!faviconContext) {
+      const canvas = document.createElement('canvas');
+      canvas.width = canvas.height = 48;
+      faviconContext = canvas.getContext('2d');
+      if (!faviconContext) return;
+      faviconContext.scale(1.5, 1.5);
+    }
+
+    const context = faviconContext;
+    context.clearRect(0, 0, 32, 32);
+    context.beginPath();
+    context.moveTo(7.2, .9);
+    context.arcTo(31.1, .9, 31.1, 31.1, 6.3);
+    context.arcTo(31.1, 31.1, .9, 31.1, 6.3);
+    context.arcTo(.9, 31.1, .9, .9, 6.3);
+    context.arcTo(.9, .9, 31.1, .9, 6.3);
+    context.closePath();
+    context.fillStyle = background;
+    context.fill();
+
+    context.beginPath();
+    context.arc(16, 16, 11.1, 0, 2 * Math.PI);
+    context.strokeStyle = ring;
+    context.lineWidth = 1.64;
+    context.stroke();
+    drawFaviconNeedle(context, 9.2, 22.8, '#e1b468');
+    drawFaviconNeedle(context, 22.8, 9.2, '#fff6df');
+
+    if (!favicon) {
+      favicon = document.querySelector('link[rel~="icon"]') || document.createElement('link');
+      favicon.rel = 'icon';
+      favicon.type = 'image/png';
+      favicon.sizes = '48x48';
+    }
+    favicon.href = context.canvas.toDataURL('image/png');
+    if (!favicon.isConnected) document.head.append(favicon);
+    lastFaviconColors = iconColors;
+  }
+
   function applyDaylight() {
     const now = new Date();
     const hour = now.getHours() + now.getMinutes() / 60 + now.getSeconds() / 3600;
@@ -57,10 +116,12 @@
     const [end, nextPetal, nextAccent] = palette[nextIndex];
     const fraction = (hour - start) / (end - start);
     const currentPetal = mixColors(petal, nextPetal, fraction);
+    const currentAccent = mixColors(accent, nextAccent, fraction);
     root.style.setProperty('--daylight-paper', cssColor(mixColors(neutralPaper, currentPetal, .09)));
     root.style.setProperty('--daylight-tint', cssColor(mixColors(neutralPaper, currentPetal, .38)));
-    root.style.setProperty('--daylight-accent', cssColor(mixColors(accent, nextAccent, fraction)));
+    root.style.setProperty('--daylight-accent', cssColor(currentAccent));
     showDaylightProgress(now, hour);
+    showFavicon(currentAccent, currentPetal);
   }
 
   let timer;

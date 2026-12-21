@@ -9,7 +9,7 @@
     'assets/scripts/notebook.js?v=20261130-album-notebooks',
     'assets/scripts/birthday.js?v=20261214-simpler-dates',
     appScript,
-    'assets/scripts/daylight-theme.js?v=20261211-reverse-daylight',
+    'assets/scripts/daylight-theme.js?v=daylight-compass',
     'data/site-content.js?v=20261218-hunan-anhui-visit',
     'assets/scripts/browser-backup.js',
     'assets/scripts/weekend-wheel.js?v=20261211-cafeteria-power',
