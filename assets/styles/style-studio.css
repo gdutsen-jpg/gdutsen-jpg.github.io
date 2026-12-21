@@ -15,11 +15,62 @@
   background: var(--paper);
 }
 
+.studio-measurements {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: .35rem .25rem .95rem;
+  min-width: 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.studio-measurements legend {
+  padding: 0;
+  font-weight: 700;
+}
+
+.studio-fit-fields {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) auto;
+  align-items: end;
+  gap: .5rem;
+}
+
+.studio-fit-fields label {
+  min-width: 0;
+  font-size: .875rem;
+}
+
+.studio-fit-fields span {
+  color: var(--muted);
+  font-size: .78rem;
+}
+
+.studio-fit-fields input {
+  display: block;
+  margin-top: .25rem;
+  font: 1rem/1.4 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.studio-fit-fields .btn {
+  min-height: 2.4rem;
+  padding: .35rem .6rem;
+  font-size: .85rem;
+}
+
+#fit-status {
+  margin: .45rem 0 0;
+  font-size: .85rem;
+}
+
+#fit-status:empty { display: none; }
+
 .studio-mannequin {
   display: grid;
   min-width: 0;
   min-height: 17.5rem;
-  padding: .55rem;
+  padding: .25rem;
   place-items: center;
   border-radius: .55rem;
   background: var(--soft);
@@ -28,9 +79,9 @@
 
 .studio-mannequin svg {
   display: block;
-  width: auto;
-  max-width: 100%;
-  height: 18rem;
+  width: 100%;
+  height: auto;
+  max-height: 22rem;
 }
 
 .studio-mannequin [hidden] { display: none; }
@@ -39,22 +90,25 @@
 .studio-model-top,
 .studio-model-pants,
 .studio-model-shoes {
-  stroke: #5b4239;
-  stroke-opacity: .72;
-  stroke-width: 1.65;
+  stroke: #51372e;
+  stroke-opacity: .82;
+  stroke-width: 1.8;
   stroke-linejoin: round;
 }
 
-.studio-model-skin { fill: #e4ad92; }
+.studio-model-skin {
+  fill: #e2a489;
+  stroke-opacity: .95;
+}
 .studio-model-top { fill: var(--outfit-top); }
 .studio-model-pants { fill: var(--outfit-pants); }
 .studio-model-shoes { fill: var(--outfit-shoes); }
 
 .studio-model-seams {
   fill: none;
-  stroke: #5b4239;
-  stroke-opacity: .43;
-  stroke-width: 1.5;
+  stroke: #51372e;
+  stroke-opacity: .46;
+  stroke-width: 1.35;
   stroke-linecap: round;
 }
 
@@ -200,6 +254,7 @@
 .studio-rgb label,
 #studio-save-form > label { display: block; }
 
+.studio-fit-fields input,
 .studio-rgb input,
 .studio-save-row input,
 .studio-wardrobe-fields input {
@@ -422,9 +477,15 @@
   background: var(--swatch);
 }
 
+@media (max-width: 775px) {
+  .studio-fit-fields { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
 @media (max-width: 620px) {
   .studio-board { grid-template-columns: minmax(0, 1fr); }
   .studio-mannequin { min-height: 0; }
+  .studio-mannequin svg { max-height: 19rem; }
+  .studio-fit-fields .btn { padding-inline: .15rem; }
   .studio-wardrobe-fields { grid-template-columns: minmax(0, 1fr); }
   #studio-wardrobe-items > article { grid-template-columns: 3.7rem minmax(0, 1fr); }
   #studio-wardrobe-items .studio-saved-actions { grid-column: 2; }
