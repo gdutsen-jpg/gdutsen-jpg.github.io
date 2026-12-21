@@ -81,9 +81,11 @@
   };
 
   function initWardrobeImport({ studio, garmentNames, garmentStyles, getCurrentGarment, saveItem }) {
+    const importer = document.getElementById('wardrobe-import');
     const urlForm = document.getElementById('studio-wardrobe-import-url-form');
     const url = document.getElementById('studio-wardrobe-import-url');
     const photo = document.getElementById('studio-wardrobe-import-photo');
+    const paste = document.getElementById('studio-wardrobe-import-paste');
     const status = document.getElementById('studio-wardrobe-import-status');
     const result = document.getElementById('studio-wardrobe-import-result');
     const preview = document.getElementById('studio-wardrobe-import-preview');
@@ -99,7 +101,10 @@
     const keywordStatus = document.getElementById('studio-wardrobe-keyword-status');
     const keywordResults = document.getElementById('studio-wardrobe-keyword-results');
     const bing = document.getElementById('studio-wardrobe-keyword-bing');
-    const { readSource, match, photoCanvas, searchImages, uploadLimit } = window.styleGarmentImport;
+    const { readSource, match, photoCanvas, searchImages, bingImageSource, uploadLimit } = window.styleGarmentImport;
+    const imageType = /^image\/(?:jpeg|png|webp)$/i;
+    const copyFromBing = '在 Bing 右键复制这张图片，再回来点「粘贴图片」。';
+    let bingKeywords = '';
     let keywordRequest;
     let activeRequest;
     let draft;
@@ -125,7 +130,6 @@
       keywordRequest = null;
       keywordResults.replaceChildren();
       keywordResults.hidden = true;
-      bing.hidden = true;
       keywordStatus.textContent = '';
     }
 
@@ -152,10 +156,16 @@
         status.textContent = '请选择小于 24 MB 的图片。';
         return;
       }
-      if (file?.type && !/^image\/(?:jpeg|png|webp)$/i.test(file.type)) {
+      if (file?.type && !imageType.test(file.type)) {
         status.textContent = '请选择 JPG、PNG 或 WebP 图片。';
         return;
       }
+      const bingSource = link && bingImageSource(link);
+      if (bingSource && !bingSource.imageUrl) {
+        status.textContent = '请先在 Bing 选中一张图片。' + copyFromBing;
+        return;
+      }
+
       const request = new AbortController();
       activeRequest = request;
       status.textContent = '正在生成 Q 版预览…';
@@ -171,7 +181,9 @@
         const caption = [keywords, reference?.title, source.caption].filter(Boolean).join(' ');
         const detected = match(canvas, garmentStyles, current, caption);
         if (!canvas && !detected.styleMatched && !detected.color) {
-          status.textContent = '这个链接读不到衣物资料。可以上传商品图或截图继续。';
+          status.textContent = bingSource
+            ? '原图无法读取。' + copyFromBing
+            : '这个链接读不到衣物图片。可以复制图片再粘贴，或上传截图。';
           return;
         }
         draft = { sourceUrl: reference?.source || link };
@@ -183,12 +195,12 @@
         const clues = reference ? '关键词和图片标题' : '链接文字';
         status.textContent = canvas
           ? '检查部位、款式和颜色，再存入衣橱。'
-          : '图片无法读取。当前预览参考' + clues + '，可以调整，或上传截图取色。';
+          : '图片无法读取。当前预览参考' + clues + '，可手动改色。' + (bingSource ? copyFromBing : '也可以直接粘贴图片取色。');
         if (reference) result.scrollIntoView({ block: 'nearest' });
       } catch {
         if (request.signal.aborted) return;
         status.textContent = link
-          ? '暂时无法使用这个链接。请试试商品图或截图。'
+          ? '暂时无法使用这个链接。可以复制图片再粘贴，或上传截图。'
           : '无法打开这张图。请选择 JPG、PNG 或 WebP 图片。';
       } finally {
         if (activeRequest === request) activeRequest = null;
@@ -240,6 +252,23 @@
       keywordResults.hidden = candidates.length === 0;
     }
 
+    function updateBingLink() {
+      const keywords = keyword.value.trim();
+      const target = new URL('https://www.bing.com/images');
+      if (keywords) {
+        target.pathname += '/search';
+        target.searchParams.set('q', keywords);
+      }
+      bing.href = target.href;
+    }
+
+    keyword.addEventListener('input', updateBingLink);
+    bing.addEventListener('click', () => {
+      updateBingLink();
+      bingKeywords = keyword.value.trim();
+      status.textContent = copyFromBing;
+    });
+
     keywordForm.addEventListener('submit', async event => {
       event.preventDefault();
       const keywords = keyword.value.trim();
@@ -249,10 +278,7 @@
 
       const request = new AbortController();
       keywordRequest = request;
-      const bingUrl = new URL('https://www.bing.com/images/search');
-      bingUrl.searchParams.set('q', keywords);
-      bing.href = bingUrl.href;
-      bing.hidden = false;
+      updateBingLink();
       keywordStatus.textContent = '正在搜索参考图片…';
       status.textContent = '';
       try {
@@ -278,7 +304,7 @@
     urlForm.addEventListener('submit', event => {
       event.preventDefault();
       const link = sourceHref(url.value.trim());
-      if (link) importPiece({ link });
+      if (link) importPiece({ link, keywords: bingKeywords || keyword.value.trim() });
       else {
         clearDraft();
         status.textContent = '请输入完整的 HTTP 或 HTTPS 链接。';
@@ -289,6 +315,37 @@
       const [file] = photo.files;
       photo.value = '';
       if (file) importPiece({ file });
+    });
+    importer.addEventListener('paste', event => {
+      const image = [...(event.clipboardData?.files || [])].find(file => imageType.test(file.type));
+      if (!image || saving) return;
+      event.preventDefault();
+      importPiece({ file: image, keywords: bingKeywords || keyword.value.trim() });
+    });
+    paste.addEventListener('click', async () => {
+      if (saving) return;
+      if (!navigator.clipboard?.read) {
+        status.textContent = '点一下链接框，再用 Ctrl+V 或浏览器的粘贴操作。';
+        url.focus();
+        return;
+      }
+      paste.disabled = true;
+      try {
+        const items = await navigator.clipboard.read();
+        for (const item of items) {
+          const type = item.types.find(type => imageType.test(type));
+          if (!type) continue;
+          const image = await item.getType(type);
+          await importPiece({ file: image, keywords: bingKeywords || keyword.value.trim() });
+          return;
+        }
+        status.textContent = '剪贴板里没有图片。' + copyFromBing;
+      } catch {
+        status.textContent = '无法读取剪贴板。点一下链接框，再用 Ctrl+V 或浏览器的粘贴操作。';
+        url.focus();
+      } finally {
+        paste.disabled = saving;
+      }
     });
     garment.addEventListener('change', () => updateStyles());
     style.addEventListener('change', showPreview);
@@ -310,7 +367,7 @@
       };
       if (draft.sourceUrl) entry.sourceUrl = draft.sourceUrl;
       saving = true;
-      save.disabled = cancel.disabled = url.disabled = urlSubmit.disabled = photo.disabled = true;
+      save.disabled = cancel.disabled = url.disabled = urlSubmit.disabled = photo.disabled = paste.disabled = true;
       try {
         await saveItem(entry);
         clearDraft();
@@ -320,7 +377,7 @@
         status.textContent = '无法存入衣橱，请检查浏览器的本地存储设置后重试。';
       } finally {
         saving = false;
-        save.disabled = cancel.disabled = url.disabled = urlSubmit.disabled = photo.disabled = false;
+        save.disabled = cancel.disabled = url.disabled = urlSubmit.disabled = photo.disabled = paste.disabled = false;
         if (!draft) url.focus();
       }
     });

@@ -8,11 +8,11 @@
   <title>穿搭和配色 | Life Coach</title>
   <link rel="stylesheet" href="../assets/styles/site.css?v=20261220-map-palette">
   <link rel="stylesheet" href="../assets/styles/chongqing-history.css?v=20261216-industry-context">
-  <link rel="stylesheet" href="../assets/styles/style-studio.css?v=wardrobe-image-search">
+  <link rel="stylesheet" href="../assets/styles/style-studio.css?v=bing-image-paste">
   <script src="../assets/scripts/daylight-theme.js?v=daylight-compass" defer></script>
-  <script src="../assets/scripts/style-wardrobe.js?v=wardrobe-image-search-refs" defer></script>
+  <script src="../assets/scripts/style-wardrobe.js?v=bing-image-paste" defer></script>
   <script src="../assets/scripts/style-measurements.js?v=garment-import" defer></script>
-  <script src="../assets/scripts/style-garment-import.js?v=wardrobe-image-search-refs2" defer></script>
+  <script src="../assets/scripts/style-garment-import.js?v=bing-image-paste" defer></script>
   <script src="../assets/scripts/style-studio.js?v=wardrobe-image-search" defer></script>
 </head>
 <body class="city-history">
@@ -370,16 +370,18 @@
                   <label for="studio-wardrobe-keyword">用关键词找衣物</label>
                   <div class="studio-import-row">
                     <input id="studio-wardrobe-keyword" type="search" maxlength="100" placeholder="例如始祖鸟冲锋衣、拉夫劳伦毛衣" autocomplete="off" required>
-                    <button class="btn" type="submit">搜索图片</button>
+                    <div class="studio-actions">
+                      <button class="btn" type="submit">搜索参考图</button>
+                      <a class="btn ghost" id="studio-wardrobe-keyword-bing" href="https://www.bing.com/images" target="_blank" rel="noopener noreferrer">去 Bing 选图</a>
+                    </div>
                   </div>
                 </form>
                 <p class="studio-status" id="studio-wardrobe-keyword-status" role="status" aria-atomic="true"></p>
                 <ul class="studio-wardrobe-keyword-results" id="studio-wardrobe-keyword-results" role="list" aria-label="参考图片" hidden></ul>
-                <a class="city-source" id="studio-wardrobe-keyword-bing" target="_blank" rel="noopener noreferrer" hidden>去 Bing 图片查找</a>
               </div>
               <div class="studio-wardrobe-import-sources">
                 <form id="studio-wardrobe-import-url-form">
-                  <label for="studio-wardrobe-import-url">商品链接或图片地址</label>
+                  <label for="studio-wardrobe-import-url">图片地址或商品链接</label>
                   <div class="studio-import-row">
                     <input id="studio-wardrobe-import-url" type="url" placeholder="https://…" autocomplete="url" required>
                     <button class="btn" type="submit">导入链接</button>
@@ -388,9 +390,10 @@
                 <div class="studio-actions">
                   <input class="studio-upload" id="studio-wardrobe-import-photo" type="file" accept="image/jpeg,image/png,image/webp">
                   <label class="btn" for="studio-wardrobe-import-photo">导入图片</label>
+                  <button class="btn" id="studio-wardrobe-import-paste" type="button">粘贴图片</button>
                 </div>
               </div>
-              <p class="studio-status" id="studio-wardrobe-import-status" role="status" aria-atomic="true">每次导入一件衣物，适合单品照或商品截图。</p>
+              <p class="studio-status" id="studio-wardrobe-import-status" role="status" aria-atomic="true">在 Bing 选中单品图后，可以复制图片地址，或右键复制图片再回来粘贴。</p>
               <form id="studio-wardrobe-import-result" class="studio-wardrobe-import-result" hidden>
                 <img class="studio-item-preview" id="studio-wardrobe-import-preview" width="104" height="104" alt="Q 版单品预览">
                 <div class="studio-wardrobe-fields studio-wardrobe-import-fields">

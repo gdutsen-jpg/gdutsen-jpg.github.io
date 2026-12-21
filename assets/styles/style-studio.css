@@ -696,7 +696,8 @@
 
 @media (max-width: 500px) {
   .studio-wardrobe-import-sources,
-  .studio-wardrobe-import-result {
+  .studio-wardrobe-import-result,
+  #studio-wardrobe-keyword-form .studio-import-row {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -732,6 +733,7 @@
 
 #studio-wardrobe-keyword-form .btn {
   min-height: 2.4rem;
+  white-space: nowrap;
   padding: .32rem .65rem;
   font-size: .82rem;
 }

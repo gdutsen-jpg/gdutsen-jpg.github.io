@@ -65,6 +65,34 @@
     return [path, ...params].join(' ');
   }
 
+  function bingImageSource(value) {
+    let url;
+    try {
+      url = new URL(value);
+    } catch {
+      return null;
+    }
+    if (!['https:', 'http:'].includes(url.protocol) || url.username || url.password) return null;
+    if (url.hostname !== 'bing.com' && !url.hostname.endsWith('.bing.com')) return null;
+    if (!/^\/images(?:\/(?:search|detail))?\/?$/i.test(url.pathname)) return null;
+
+    const params = new Map([...url.searchParams].map(([key, value]) => [key.toLowerCase(), value]));
+    const caption = [params.get('title'), params.get('q')].filter(Boolean).join(' ');
+    for (const key of ['mediaurl', 'imgurl', 'murl']) {
+      const address = params.get(key);
+      if (!address) continue;
+      let image;
+      try {
+        image = new URL(address);
+      } catch {
+        continue;
+      }
+      if (!['https:', 'http:'].includes(image.protocol) || image.username || image.password) continue;
+      return { imageUrl: image.href, caption: [caption, urlCaption(image)].filter(Boolean).join(' ') };
+    }
+    return { imageUrl: '', caption };
+  }
+
   async function readBody(response, limit, type) {
     if (Number(response.headers.get('content-length')) > limit || !response.body) {
       throw new Error('Import response is unavailable or too large');
@@ -134,6 +162,10 @@
       return { photo: null, caption: '' };
     }
     if (signal?.aborted) throw signal.reason;
+    const bing = bingImageSource(url);
+    if (bing && !bing.imageUrl) return { photo: null, caption: '' };
+    const target = bing ? new URL(bing.imageUrl) : url;
+    if (bing) caption = bing.caption;
     const controller = new AbortController();
     const abort = () => controller.abort();
     const timer = setTimeout(abort, 12000);
@@ -152,10 +184,11 @@
     }
 
     try {
-      const response = await request(url);
+      const response = await request(target);
       if (!response.ok) return { photo: null, caption };
-      const type = imageType(response, url);
+      const type = imageType(response, target);
       if (type !== null) return { photo: await readBody(response, photoLimit, type), caption };
+      if (bing) return { photo: null, caption };
 
       if (!/^text\/html\b|^application\/xhtml\+xml\b/i.test(response.headers.get('content-type') || '')) {
         return { photo: null, caption };
@@ -540,5 +573,5 @@
     return candidates.length || !sample ? candidates : [sample];
   }
 
-  window.styleGarmentImport = { readSource, match, photoCanvas, searchImages, uploadLimit };
+  window.styleGarmentImport = { readSource, bingImageSource, match, photoCanvas, searchImages, uploadLimit };
 })();
