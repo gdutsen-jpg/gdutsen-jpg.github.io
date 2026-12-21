@@ -14,7 +14,7 @@ GITHUB_REPOSITORY = "gdutsen-jpg/gdutsen-jpg.github.io"
 GITHUB_REPOSITORY_ID = "1473086930"
 GITHUB_OWNER_ID = "360918283"
 GITHUB_BRANCH = "main"
-ALBUM_URL = "http://www.lifcoach.online/"
+ALBUM_URL = "https://www.lifcoach.online/"
 ADMIN_ORIGIN = "https://gomoku-album-admin.gomoku-admin-sync-29856e6495364ba9b60860d816411c48.workers.dev"
 VISIT_ORIGINS = "http://www.wzqls.online,https://www.wzqls.online,https://gdutsen-jpg.github.io,http://www.lifcoach.online,https://www.lifcoach.online"
 
