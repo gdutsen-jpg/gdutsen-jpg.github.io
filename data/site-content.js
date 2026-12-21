@@ -14,7 +14,6 @@ globalThis.GomokuPublishedContent = {
     "打坐冥想",
     "台球",
     "下棋",
-    "滑雪",
     "地心公园",
     "cooking!!"
   ],
@@ -64,10 +63,22 @@ globalThis.GomokuPublishedContent = {
     "潮汕特色"
   ],
   "cafeterias": [
-    { "label": "均园", "weight": 3 },
-    { "label": "柳园", "weight": 3 },
-    { "label": "格物园", "weight": 3 },
-    { "label": "出去吃", "weight": 1 }
+    {
+      "label": "均园",
+      "weight": 3
+    },
+    {
+      "label": "柳园",
+      "weight": 3
+    },
+    {
+      "label": "格物园",
+      "weight": 3
+    },
+    {
+      "label": "出去吃",
+      "weight": 1
+    }
   ],
   "ingredients": [
     "猪肉",
