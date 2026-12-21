@@ -8,11 +8,11 @@
   <title>穿搭和配色 | Life Coach</title>
   <link rel="stylesheet" href="../assets/styles/site.css?v=20261220-map-palette">
   <link rel="stylesheet" href="../assets/styles/chongqing-history.css?v=20261216-industry-context">
-  <link rel="stylesheet" href="../assets/styles/style-studio.css?v=20261221-fit">
+  <link rel="stylesheet" href="../assets/styles/style-studio.css?v=neutral-colors">
   <script src="../assets/scripts/daylight-theme.js?v=daylight-compass" defer></script>
   <script src="../assets/scripts/style-wardrobe.js" defer></script>
   <script src="../assets/scripts/style-measurements.js?v=20261221-fit" defer></script>
-  <script src="../assets/scripts/style-studio.js" defer></script>
+  <script src="../assets/scripts/style-studio.js?v=neutral-colors" defer></script>
 </head>
 <body class="city-history">
   <div class="city-shell city-with-toc">
@@ -141,20 +141,24 @@
               </select>
             </label>
             <div class="studio-color-row">
-              <label class="studio-color-picker" for="studio-color"><input type="color" id="studio-color" value="#f0e7d6">自定义颜色</label>
-              <output id="studio-hex" for="studio-color">#F0E7D6</output>
+              <label class="studio-color-picker" for="studio-color"><input type="color" id="studio-color" value="#fafafa">自定义颜色</label>
+              <output id="studio-hex" for="studio-color">#FAFAFA</output>
             </div>
             <fieldset class="studio-rgb">
               <legend>RGB 数值</legend>
-              <label>R <input id="studio-red" type="number" min="0" max="255" step="1" inputmode="numeric" value="240" aria-label="红色 R"></label>
-              <label>G <input id="studio-green" type="number" min="0" max="255" step="1" inputmode="numeric" value="231" aria-label="绿色 G"></label>
-              <label>B <input id="studio-blue" type="number" min="0" max="255" step="1" inputmode="numeric" value="214" aria-label="蓝色 B"></label>
+              <label>R <input id="studio-red" type="number" min="0" max="255" step="1" inputmode="numeric" value="250" aria-label="红色 R"></label>
+              <label>G <input id="studio-green" type="number" min="0" max="255" step="1" inputmode="numeric" value="250" aria-label="绿色 G"></label>
+              <label>B <input id="studio-blue" type="number" min="0" max="255" step="1" inputmode="numeric" value="250" aria-label="蓝色 B"></label>
             </fieldset>
             <div class="studio-presets" role="group" aria-label="常用颜色">
+              <button type="button" data-studio-color="#222222" style="--swatch: #222222">黑色</button>
+              <button type="button" data-studio-color="#fafafa" style="--swatch: #fafafa">白色</button>
+              <button type="button" data-studio-color="#d2d2d2" style="--swatch: #d2d2d2">浅灰</button>
+              <button type="button" data-studio-color="#808080" style="--swatch: #808080">中灰</button>
+              <button type="button" data-studio-color="#45474f" style="--swatch: #45474f">炭灰</button>
               <button type="button" data-studio-color="#f0e7d6" style="--swatch: #f0e7d6">米白</button>
               <button type="button" data-studio-color="#273650" style="--swatch: #273650">海军蓝</button>
               <button type="button" data-studio-color="#76503b" style="--swatch: #76503b">棕色</button>
-              <button type="button" data-studio-color="#45474f" style="--swatch: #45474f">炭灰</button>
               <button type="button" data-studio-color="#792d45" style="--swatch: #792d45">酒红</button>
               <button type="button" data-studio-color="#666e48" style="--swatch: #666e48">橄榄绿</button>
             </div>

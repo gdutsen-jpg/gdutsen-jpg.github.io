@@ -8,7 +8,7 @@
   };
   const defaultStyles = { top: 'tee', pants: 'straight', shoes: 'loafers' };
   const styles = { ...defaultStyles };
-  const colors = { top: '#f0e7d6', pants: '#273650', shoes: '#76503b' };
+  const colors = { top: '#fafafa', pants: '#45474f', shoes: '#222222' };
   const garmentButtons = [...studio.querySelectorAll('button[data-garment]')];
   const garmentStyle = document.getElementById('studio-garment-style');
   const variants = studio.querySelectorAll('[data-model-garment][data-model-style]');
