@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Explore WZHong’s school timeline and circle of friends.">
+  <title>WZHong和Ta的朋友们 | Life Coach</title>
+  <link rel="icon" href="../favicon.ico?v=1" sizes="16x16 32x32 48x48" type="image/x-icon">
+  <link rel="stylesheet" href="../assets/styles/site.css?v=20261220-map-palette">
+  <link rel="stylesheet" href="../assets/styles/friends-network.css?v=friends">
+  <script src="../assets/scripts/daylight-theme.js?v=daylight-compass" defer></script>
+  <script src="../assets/scripts/friends-network.js?v=friends" defer></script>
+</head>
+<body>
+  <main class="wrap people-page">
+    <nav class="people-nav" aria-label="Breadcrumb">
+      <a href="../#friends-connections"><span aria-hidden="true">←</span> Life Coach</a>
+      <span>Friends &amp; Connections</span>
+    </nav>
+
+    <header class="people-header">
+      <h1 lang="zh-Hans">WZHong和Ta的朋友们</h1>
+    </header>
+
+    <section class="people-map-section" id="relationship-map" aria-labelledby="map-title">
+      <div class="people-section-heading">
+        <h2 id="map-title">Friendship Map</h2>
+        <p>Select a person to see more. Friends are listed by their abbreviated names.</p>
+      </div>
+      <div class="people-map" id="people-map">
+        <svg class="people-edges" aria-hidden="true"></svg>
+
+        <a class="people-node people-focus" data-person="wzhong" href="#bio-wzhong">
+          <span class="people-portrait" aria-hidden="true">WZ</span>
+          <span><strong>WZHong</strong><small>School timeline</small></span>
+        </a>
+
+        <section class="people-cluster people-primary people-map-left" aria-labelledby="primary-title">
+          <h3 id="primary-title">Primary School</h3>
+          <a class="people-node" data-person="qiny" href="#bio-qiny">
+            <span class="people-portrait" aria-hidden="true">QY</span>
+            <span><strong>QinY</strong><small>Primary school and university</small></span>
+          </a>
+          <a class="people-node" data-person="ky" href="#bio-ky">
+            <span class="people-portrait" aria-hidden="true">KY</span>
+            <span><strong>KY</strong><small>Primary school</small></span>
+          </a>
+          <a class="people-node" data-person="ss" href="#bio-ss">
+            <span class="people-portrait" aria-hidden="true">SS</span>
+            <span><strong>SS</strong><small>Primary school</small></span>
+          </a>
+        </section>
+
+        <section class="people-cluster people-junior people-map-right" aria-labelledby="junior-title">
+          <h3 id="junior-title">Junior High School</h3>
+          <a class="people-node" data-person="xn" href="#bio-xn">
+            <span class="people-portrait" aria-hidden="true">XN</span>
+            <span><strong>XN</strong><small>Junior high school</small></span>
+          </a>
+        </section>
+      </div>
+    </section>
+
+    <section class="people-details" id="people-details" aria-label="Friend profiles and school timeline">
+      <article id="bio-wzhong" tabindex="-1">
+        <h2>WZHong</h2>
+        <ol class="people-timeline" aria-label="School timeline">
+          <li><span class="people-years">2007–2013 <small>Estimated</small></span><strong>No. 1 Primary School</strong></li>
+          <li><span class="people-years">2013–2016 <small>Estimated</small></span><strong>No. 1 Junior High School</strong></li>
+          <li><span class="people-years">2016–2018</span><strong>Jieyang No. 1 High School</strong></li>
+          <li><span class="people-years">2018–2022</span><strong>Huashi</strong></li>
+        </ol>
+      </article>
+      <article id="bio-qiny" tabindex="-1">
+        <h2>QinY</h2>
+        <p class="people-context">Primary school and university</p>
+        <p>Primary school music teacher.</p>
+      </article>
+      <article id="bio-ky" tabindex="-1">
+        <h2>KY</h2>
+        <p class="people-context">Primary school</p>
+        <p>Teacher.</p>
+      </article>
+      <article id="bio-ss" tabindex="-1">
+        <h2>SS</h2>
+        <p class="people-context">Primary school</p>
+        <p>Works in the public sector.</p>
+      </article>
+      <article id="bio-xn" tabindex="-1">
+        <h2>XN</h2>
+        <p class="people-context">Junior high school</p>
+        <p>Works in technology outsourcing.</p>
+      </article>
+      <a class="people-back" href="#relationship-map"><span aria-hidden="true">↑</span> Back to the Map</a>
+    </section>
+  </main>
+</body>
+</html>
