@@ -28,6 +28,14 @@
     width: auto;
     height: clamp(5.25rem, 10vw, 6.25rem);
   }
+  #plants-and-herbs .guide-entry img { image-rendering: pixelated; }
+  @supports (color: oklch(from red .6 .1 calc(h + 180))) {
+    #plants-and-herbs .guide-entry img { filter: url(#guide-flower); }
+    #guide-flower {
+      --petal: oklch(from var(--daylight-tint) .67 .17 h);
+      --leaf: oklch(from var(--daylight-tint) .60 .11 calc(h + 180));
+    }
+  }
   /* Keep the original illustrations as fallbacks. The page theme already
      interpolates these colors throughout the day. */
   @supports (color: color-mix(in srgb, white, black)) {
@@ -92,6 +100,24 @@
 </defs></svg>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
   <defs>
+    <!-- Key magenta petals by blue minus green and leaves by green minus red.
+         The original pixel values supply shading. Keep yellow centers and the brown stem. -->
+    <filter id="guide-flower" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feColorMatrix in="SourceGraphic" result="petals"
+        values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 -18 18 0 -.6"/>
+      <feFlood style="flood-color:var(--petal)"/>
+      <feComposite in2="petals" operator="in" result="bloom"/>
+      <feColorMatrix in="SourceGraphic" result="leaves"
+        values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -16 16 0 0 -.25"/>
+      <feFlood style="flood-color:var(--leaf)"/>
+      <feComposite in2="leaves" operator="in"/>
+      <feComposite in2="bloom" operator="over" result="inks"/>
+      <feColorMatrix in="SourceGraphic" result="shade"
+        values=".5 .54 0 0 0  .5 .54 0 0 0  .5 .54 0 0 0  0 0 0 1 0"/>
+      <feBlend in="shade" in2="inks" mode="hard-light"/>
+      <feComposite in2="inks" operator="in"/>
+      <feComposite in2="SourceGraphic" operator="atop"/>
+    </filter>
     <!-- Key the navy fabric by blue minus red, and the turquoise patches by
          green minus red. Leave the face, skin, shoes and transparency intact. -->
     <filter id="guide-training" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
@@ -223,7 +249,7 @@
   <p>Recognize local flowers, learn about Chinese herbs, and keep field notes.</p>
   <a class="guide-entry" href="plants/" data-online-page>
     <span class="btn">Explore plants <span aria-hidden="true">→</span></span>
-    <img src="assets/art/bougainvillea.webp" width="384" height="384" alt="">
+    <img src="assets/art/bougainvillea-pixel.webp" width="50" height="50" alt="">
   </a>
 </section>
 <section class="album-module" id="travel-maps" aria-labelledby="travel-title">
