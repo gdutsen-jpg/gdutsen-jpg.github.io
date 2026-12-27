@@ -8,9 +8,9 @@
   <title>WZHong和Ta的朋友们 | Life Coach</title>
   <link rel="icon" href="../favicon.ico?v=1" sizes="16x16 32x32 48x48" type="image/x-icon">
   <link rel="stylesheet" href="../assets/styles/site.css?v=20261220-map-palette">
-  <link rel="stylesheet" href="../assets/styles/friends-network.css?v=friends">
+  <link rel="stylesheet" href="../assets/styles/friends-network.css?v=friends-high-school">
   <script src="../assets/scripts/daylight-theme.js?v=daylight-compass" defer></script>
-  <script src="../assets/scripts/friends-network.js?v=friends" defer></script>
+  <script src="../assets/scripts/friends-network.js?v=friends-high-school" defer></script>
 </head>
 <body>
   <main class="wrap people-page">
@@ -36,7 +36,7 @@
           <span><strong>WZHong</strong><small>School timeline</small></span>
         </a>
 
-        <section class="people-cluster people-primary people-map-left" aria-labelledby="primary-title">
+        <section class="people-cluster people-primary people-map-left" data-school="primary" aria-labelledby="primary-title">
           <h3 id="primary-title">Primary School</h3>
           <a class="people-node" data-person="qiny" href="#bio-qiny">
             <span class="people-portrait" aria-hidden="true">QY</span>
@@ -52,13 +52,22 @@
           </a>
         </section>
 
-        <section class="people-cluster people-junior people-map-right" aria-labelledby="junior-title">
-          <h3 id="junior-title">Junior High School</h3>
-          <a class="people-node" data-person="xn" href="#bio-xn">
-            <span class="people-portrait" aria-hidden="true">XN</span>
-            <span><strong>XN</strong><small>Junior high school</small></span>
-          </a>
-        </section>
+        <div class="people-map-right">
+          <section class="people-cluster people-junior" data-school="junior" aria-labelledby="junior-title">
+            <h3 id="junior-title">Junior High School</h3>
+            <a class="people-node" data-person="xn" href="#bio-xn">
+              <span class="people-portrait" aria-hidden="true">XN</span>
+              <span><strong>XN</strong><small>Junior high school</small></span>
+            </a>
+          </section>
+          <section class="people-cluster people-high" data-school="high" aria-labelledby="high-title">
+            <h3 id="high-title">High School</h3>
+            <a class="people-node" data-person="mg" href="#bio-mg">
+              <span class="people-portrait" aria-hidden="true">MG</span>
+              <span><strong>MG</strong><small>High school classmate</small></span>
+            </a>
+          </section>
+        </div>
       </div>
     </section>
 
@@ -91,6 +100,11 @@
         <h2>XN</h2>
         <p class="people-context">Junior high school</p>
         <p>Works in technology outsourcing.</p>
+      </article>
+      <article id="bio-mg" tabindex="-1">
+        <h2>MG</h2>
+        <p class="people-context">High school classmate</p>
+        <p>Teaches Chinese at a primary school.</p>
       </article>
       <a class="people-back" href="#relationship-map"><span aria-hidden="true">↑</span> Back to the Map</a>
     </section>

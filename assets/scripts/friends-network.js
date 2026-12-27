@@ -37,7 +37,7 @@
       }
 
       const edge = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-      const category = node.closest('.people-primary') ? 'primary' : 'junior';
+      const category = node.closest('[data-school]').dataset.school;
       const active = id === current;
       edge.setAttribute('class', 'people-edge people-' + category + '-edge' + (active ? ' active' : ''));
       edge.setAttribute('d', path);
