@@ -50,6 +50,7 @@
   --primary-edge: color-mix(in srgb, var(--accent) 77%, #596998);
   --junior-edge: color-mix(in srgb, var(--accent) 30%, #517567);
   --high-edge: color-mix(in srgb, var(--accent) 32%, #987341);
+  --university-edge: color-mix(in srgb, var(--accent) 48%, #626790);
   position: relative;
   isolation: isolate;
   display: grid;
@@ -101,6 +102,7 @@
 .people-primary { --edge-color: var(--primary-edge); }
 .people-junior { --edge-color: var(--junior-edge); }
 .people-high { --edge-color: var(--high-edge); }
+.people-university, .people-university-edge { --edge-color: var(--university-edge); }
 
 .people-cluster h3 {
   width: fit-content;
