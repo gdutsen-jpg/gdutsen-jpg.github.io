@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="用短练习提高日常表达和倾听能力，练习即兴发言，并准备三分钟演讲。">
+  <meta name="description" content="练习日常表达与倾听、即兴发言和三分钟演讲。新入职的高校青年教师还可以练习在系里见面会和第一堂课上做自我介绍。">
   <meta name="color-scheme" content="light">
   <title>口才练习 | Life Coach</title>
   <style>
@@ -44,6 +44,7 @@
     }
 
     :where(.speaking-guide) .city-toc { margin-top: 1rem; }
+    .speaking-guide .city-toc-group:only-child { grid-column: 1 / -1; }
     :where(.speaking-guide) .city-toc summary { cursor: pointer; padding: .65rem .85rem; font-weight: 650; }
     :where(.speaking-guide) .city-toc ul { margin: 0; padding: 0 .85rem .75rem; list-style: none; }
     :where(.speaking-guide) .city-toc a { display: inline-block; padding-block: .2rem; font-size: .875rem; }
@@ -53,6 +54,13 @@
     :where(.speaking-guide) .city-culture-entry { min-width: 0; padding: 1rem 1.05rem; }
     :where(.speaking-guide) .city-culture-entry h3 { margin: 0 0 .55rem; color: var(--accent-dark, #593d64); font-size: 1.05rem; }
     :where(.speaking-guide) .city-culture-entry p { margin: .45rem 0 .7rem; }
+    .speaking-guide .city-culture-entry summary {
+      width: fit-content;
+      padding-block: .25rem;
+      color: var(--accent-dark, #593d64);
+      cursor: pointer;
+      font-size: .9rem;
+    }
 
     @media (min-width: 581px) {
       :where(.speaking-guide) .city-culture-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -88,6 +96,7 @@
           <div class="city-toc-group">
             <ul>
               <li><a href="#conversation">日常表达与倾听</a></li>
+              <li><a href="#faculty-intro">高校青年教师自我介绍</a></li>
               <li><a href="#impromptu">即兴发言</a></li>
               <li><a href="#speech">上台演讲</a></li>
             </ul>
@@ -98,7 +107,7 @@
     <main>
       <div class="city-intro">
         <h1>口才练习</h1>
-        <p>选一道题开口练习。日常对话可以找人轮流说和听，即兴发言和演讲可以用手机计时或录音。</p>
+        <p>选一道题开口练习。日常对话可以找人轮流说和听，自我介绍、即兴发言和演讲可以用手机计时或录音。</p>
       </div>
       <section class="city-culture" id="conversation" aria-labelledby="conversation-title">
         <h2 id="conversation-title">日常表达与倾听</h2>
@@ -112,6 +121,28 @@
             <h3>先复述，再追问</h3>
             <p>等对方把话说完，用自己的话复述你听到的重点，再问一个能让对方补充细节的问题。让对方确认你有没有理解对。</p>
             <p><strong>练习题</strong>　对方说周末想出门，但觉得原计划太赶。试着问「你还想出门，只是希望行程轻松一点，对吗？哪一段最想省掉？」</p>
+          </article>
+        </div>
+      </section>
+      <section class="city-culture" id="faculty-intro" aria-labelledby="faculty-intro-title">
+        <h2 id="faculty-intro-title">高校青年教师自我介绍</h2>
+        <p>以刚入职的林舟老师为例。先读一遍，再收起讲稿，换成自己的姓名、研究方向和课程试试。</p>
+        <div class="city-culture-grid">
+          <article class="city-culture-entry">
+            <h3>系里见面会 · 30 秒</h3>
+            <details open>
+              <summary>参考讲稿</summary>
+              <blockquote>各位老师好，我叫林舟，今年刚加入自动化系。我研究机器人抓取，最近在琢磨一个问题，怎么让机械手拿稳纸杯，又不把它捏扁？这学期我教《机器人导论》，想把这个问题做成一次课堂实验。如果您带过类似的实验，散会后我想向您请教。</blockquote>
+            </details>
+            <p><strong>练习题</strong>　用一个生活中的例子讲清你的研究。结尾说一件想和同事一起做的事，让对方知道会后可以找你聊什么。</p>
+          </article>
+          <article class="city-culture-entry">
+            <h3>第一堂课 · 45 秒</h3>
+            <details open>
+              <summary>参考讲稿</summary>
+              <blockquote>同学们好，我叫林舟，大家叫我林老师就好。我刚来自动化系，这学期和大家一起上《机器人导论》。我平时研究怎么让机器人拿东西。有一回，我调了半天程序，机械手终于把纸杯拿起来了。我一看，杯口都快合上了。大家想想，平时拿水杯，杯子刚要往下滑，你就知道该握紧一点。换成机械手，咱们怎么让它也知道呢？</blockquote>
+            </details>
+            <p><strong>练习题</strong>　讲一次和课程有关的小经历，再问一个学生凭日常经验就能回答的问题。问完停三秒，给大家留点思考时间。</p>
           </article>
         </div>
       </section>
